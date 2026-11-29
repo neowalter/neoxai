@@ -1,0 +1,121 @@
+{
+  "date": "2026-11-29",
+  "generated_at": "2026-11-28T22:28:47.023Z",
+  "item_count": 2,
+  "types": {
+    "Project": 1,
+    "Tutorial": 1
+  },
+  "highlights": [
+    {
+      "title_zh": "开源肌电手环 neurband 上线实时「意念打字」：EMG+IMU CTC 全栈＋录制数据集＋训练好的模型",
+      "title_en": "Open sEMG Wristband neurband Ships Live EMG+IMU Typing: Full CTC Stack, Recorded Dataset and Trained Models",
+      "url": "https://github.com/jlcjak/neurband/commit/f68c73dcdb",
+      "brief": "开源 sEMG 手环 **neurband**（8 路双极肌电、24 位前端、BLE，rev C 板＋C2 打印外壳）11-28 连发两次大提交：**「Add live EMG+IMU typing (CTC) ML stack, web app, demo studio, and guide」＋「Add recorded EMG+IMU typing dataset and trained CTC models」**——从硬件到录制数据、CTC 训练模型、实时推理 Web 演示**全链条开源**。腕带肌电打字曾是 Meta 研究的招牌（闭源设备）；如今人人可打壳、焊板、录数据重训。对国内做假手/康复交互/人机输入的团队：这是目前最完整的**可自建 sEMG 基线平台**，数据集＋预训练模型可直接做迁移实验；也给了消费级「意念打字」宣传一把尺子：敢不敢把 BOM、数据与权重一起放出来。"
+    },
+    {
+      "title_zh": "NeuroTechX BCI 工作坊升级 v2.0：零硬件 LSL 模拟器＋18 种开源板卡，新增 EEG-图像检索实验",
+      "title_en": "NeuroTechX BCI Workshop Hits v2.0: Zero-Hardware LLS Simulator Mode, 18+ Boards, New EEG-to-Image Retrieval Lab",
+      "url": "https://github.com/NeuroTechX/bci-workshop/pull/31",
+      "brief": "NeuroTechX 官方 **BCI Workshop 升级到 v2.0**（PR #31「v2-modernization-2026」合并）：一套 **2.5 小时、即拿即用、设备无关**的动手 BCI 工作坊，为城市分会/学生社团/hacknight 设计——**没硬件也能开**（内置高仿真 LSL 模拟器与文件回放），有硬件支持 **18+ 消费级与开源 EEG 板卡**。本轮新增：**EEG-to-Image 检索实验**（把「想图-解码」前沿任务做成教学单元）、2026 挑战赛、Exercise 05 的 HTTP-Range 分片流式加载（大数据集课堂分发方案）。对国内高校社团与科普活动：这是目前最省事的标准化课程包——slides＋练习＋模拟器齐备，可直接中文化复用；也适合企业开放日「零风险」演示（不依赖真实被试）。"
+    }
+  ],
+  "github_path": "docs/bci-cn-daily/2026-11-29.md",
+  "items": [
+    {
+      "type": "Project",
+      "level": "Intermediate",
+      "title_zh": "开源肌电手环 neurband 上线实时「意念打字」：EMG+IMU CTC 全栈＋录制数据集＋训练好的模型",
+      "title_en": "Open sEMG Wristband neurband Ships Live EMG+IMU Typing: Full CTC Stack, Recorded Dataset and Trained Models",
+      "bullets_zh": [
+        "11-28 单日连发：**实时 EMG+IMU 打字（CTC）ML 栈、Web 应用、演示工作室与指南**，随后**录制数据集＋训练好的 CTC 模型**一并入库。",
+        "硬件本体：腕部 **8 路双极 sEMG＋24 位生物电位前端＋BLE**，rev C 板卡＋C2 两件式打印外壳——「好到能训手势模型、便宜到说做就做」。",
+        "136 星开源（10-26 建库）：从 PCB 到训练模型的**完整可复现链条**，Meta 腕带研究的平民化替代。"
+      ],
+      "bullets_en": [
+        "Shipped in one day: a live EMG+IMU typing (CTC) ML stack with web app, demo studio and guide, followed by the recorded dataset and trained CTC models in-repo.",
+        "Hardware: eight bipolar surface-EMG channels around the wrist, a 24-bit biopotential front end and BLE; rev C boards plus a two-piece printed case — good enough to train gesture models, cheap enough to just build.",
+        "136 stars (created Oct 26): a full reproducible chain from PCB to trained model — an affordable alternative to Meta's wristband research."
+      ],
+      "url": "https://github.com/jlcjak/neurband/commit/f68c73dcdb",
+      "published": "2026-11-28T21:41:00Z",
+      "source": "github",
+      "language": "en",
+      "brief": "开源 sEMG 手环 **neurband**（8 路双极肌电、24 位前端、BLE，rev C 板＋C2 打印外壳）11-28 连发两次大提交：**「Add live EMG+IMU typing (CTC) ML stack, web app, demo studio, and guide」＋「Add recorded EMG+IMU typing dataset and trained CTC models」**——从硬件到录制数据、CTC 训练模型、实时推理 Web 演示**全链条开源**。腕带肌电打字曾是 Meta 研究的招牌（闭源设备）；如今人人可打壳、焊板、录数据重训。对国内做假手/康复交互/人机输入的团队：这是目前最完整的**可自建 sEMG 基线平台**，数据集＋预训练模型可直接做迁移实验；也给了消费级「意念打字」宣传一把尺子：敢不敢把 BOM、数据与权重一起放出来。",
+      "brief_en": "Open sEMG wristband neurband shipped live EMG+IMU typing in one day: CTC ML stack, web app, demo studio and guide (f68c73dcdb), then the recorded dataset plus trained models — a full PCB-to-model reproducible chain rivaling closed consumer claims.",
+      "tags": [
+        "semg",
+        "wearable",
+        "open-hardware",
+        "ctc",
+        "typing"
+      ],
+      "raw_excerpt": "Commits 2026-11-28: \"Add live EMG+IMU typing (CTC) ML stack, web app, demo studio, and guide\"; \"Add recorded EMG+IMU typing dataset and trained CTC models\". README: \"An open, minimal sEMG wristband. Eight bipolar surface-EMG channels around the wrist, a 24-bit biopotential front end, Bluetooth LE… Current version (Nov 2026): rev C boards + housing rev C2\".",
+      "fetched_at": "2026-11-28T23:55:00Z",
+      "platform": "github",
+      "content_type": "repo",
+      "upstream_id": "jlcjak/neurband@f68c73dcdb",
+      "author_handle": "jlcjak",
+      "metrics": {
+        "play": null,
+        "like": 136,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 8,
+      "why_valuable": "腕带打字从闭源演示变可自建全链条：BOM＋数据＋权重齐发，可直接迁移研究。"
+    },
+    {
+      "type": "Tutorial",
+      "level": "Beginner",
+      "title_zh": "NeuroTechX BCI 工作坊升级 v2.0：零硬件 LSL 模拟器＋18 种开源板卡，新增 EEG-图像检索实验",
+      "title_en": "NeuroTechX BCI Workshop Hits v2.0: Zero-Hardware LLS Simulator Mode, 18+ Boards, New EEG-to-Image Retrieval Lab",
+      "bullets_zh": [
+        "PR #31「v2-modernization-2026」合并：**2.5 小时动手 BCI 工作坊全面现代化**——面向城市分会/学生社团/hacknight。",
+        "**零硬件模式内置高仿真 LSL 模拟器与文件回放**；有硬件时支持 **18+ 消费级/开源 EEG 板卡**。",
+        "新增 **EEG-to-Image 检索实验**、2026 挑战赛与 HTTP-Range 分片流式加载（Exercise 05）——教学素材直接对接前沿任务。"
+      ],
+      "bullets_en": [
+        "PR #31 'v2-modernization-2026' merged: the 2.5-hour hands-on BCI workshop fully modernized for city chapters, student clubs and hacknights.",
+        "Zero-hardware mode ships a realistic LSL simulator and file replay; with hardware it supports 18+ consumer/open EEG boards.",
+        "New additions include an EEG-to-image retrieval lab, a 2026 challenge and HTTP-range shard streaming for Exercise 05 — teaching materials wired to frontier tasks."
+      ],
+      "url": "https://github.com/NeuroTechX/bci-workshop/pull/31",
+      "published": "2026-11-28T20:59:00Z",
+      "source": "github",
+      "language": "en",
+      "brief": "NeuroTechX 官方 **BCI Workshop 升级到 v2.0**（PR #31「v2-modernization-2026」合并）：一套 **2.5 小时、即拿即用、设备无关**的动手 BCI 工作坊，为城市分会/学生社团/hacknight 设计——**没硬件也能开**（内置高仿真 LSL 模拟器与文件回放），有硬件支持 **18+ 消费级与开源 EEG 板卡**。本轮新增：**EEG-to-Image 检索实验**（把「想图-解码」前沿任务做成教学单元）、2026 挑战赛、Exercise 05 的 HTTP-Range 分片流式加载（大数据集课堂分发方案）。对国内高校社团与科普活动：这是目前最省事的标准化课程包——slides＋练习＋模拟器齐备，可直接中文化复用；也适合企业开放日「零风险」演示（不依赖真实被试）。",
+      "brief_en": "NeuroTechX's turnkey 2.5-hour BCI workshop reached v2.0 (PR #31): zero-hardware mode with a realistic LSL simulator, 18+ supported boards, plus a new EEG-to-image retrieval lab and 2026 challenge — the most plug-and-play course pack for clubs and outreach.",
+      "tags": [
+        "workshop",
+        "neurotechx",
+        "education",
+        "lsl",
+        "zero-hardware"
+      ],
+      "raw_excerpt": "README: \"A turnkey, device-agnostic 2.5-hour hands-on Brain–Computer Interface (BCI) workshop built for NeuroTechX city chapters… usable with zero hardware (built-in realistic LSL simulator & file replay) or with 18+ consumer and open-hardware EEG/biosignal boards.\" Commits: \"feat: add Probabl sklearn resources, EEG-to-Image retrieval lab, and 2026 challenge\"; merge of PR #31 'feat/v2-modernization-2026'.",
+      "fetched_at": "2026-11-28T23:55:00Z",
+      "platform": "github",
+      "content_type": "repo",
+      "upstream_id": "NeuroTechX/bci-workshop#31",
+      "author_handle": "neurotechx",
+      "metrics": {
+        "play": null,
+        "like": 94,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 7,
+      "why_valuable": "零硬件即可开课的标准课程包，EEG-图像检索进教学单元，可直接中文化复用。"
+    }
+  ],
+  "stats": {
+    "fetched": 132,
+    "prefiltered": 95,
+    "llm_rows": 12,
+    "kept": 2,
+    "llm_failed": false,
+    "llm_skipped_batches": 0,
+    "conflicts_dropped": 0
+  }
+}
