@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T13:36:04.309Z",
+  "generatedAt": "2026-11-29T13:46:02.526Z",
   "sources": [
     {
       "id": "huggingface",
@@ -117,7 +117,7 @@
         "electroencephalography (EEG)"
       ],
       "license": "cc-by-4.0",
-      "downloads": 22202,
+      "downloads": 22210,
       "likes": null,
       "updatedAt": "2026-11-23T00:00:00.000Z",
       "modality": [
@@ -411,7 +411,7 @@
         "bci-competition"
       ],
       "license": "cc-by-nd-4.0",
-      "downloads": 6097,
+      "downloads": 6649,
       "likes": 0,
       "updatedAt": "2026-09-24T11:39:18.000Z",
       "modality": [
@@ -436,7 +436,7 @@
         "clinical reports"
       ],
       "license": null,
-      "downloads": 6700,
+      "downloads": 7472,
       "likes": null,
       "updatedAt": "2026-11-24T00:00:00.000Z",
       "modality": [
@@ -461,7 +461,7 @@
         "arxiv:2609.31167"
       ],
       "license": "cc-by-4.0",
-      "downloads": 463,
+      "downloads": 467,
       "likes": 2,
       "updatedAt": "2026-11-06T08:56:21.000Z",
       "modality": [
@@ -482,7 +482,7 @@
         "brain-computer-interface"
       ],
       "license": "cc0-1.0",
-      "downloads": 552,
+      "downloads": 548,
       "likes": 0,
       "updatedAt": "2026-10-28T02:30:49.000Z",
       "modality": [
@@ -507,7 +507,7 @@
         "neuroscience"
       ],
       "license": "other",
-      "downloads": 201,
+      "downloads": 203,
       "likes": 0,
       "updatedAt": "2026-11-09T14:31:28.000Z",
       "modality": [
@@ -531,7 +531,7 @@
         "medical"
       ],
       "license": null,
-      "downloads": 41,
+      "downloads": 98,
       "likes": 0,
       "updatedAt": "2026-11-28T11:58:12.000Z",
       "modality": [
@@ -580,7 +580,7 @@
         "brain-computer-interface"
       ],
       "license": "odc-by",
-      "downloads": 63,
+      "downloads": 64,
       "likes": 0,
       "updatedAt": "2026-11-15T08:12:29.000Z",
       "modality": [
@@ -596,7 +596,7 @@
       "description": "DEEP_LEARNING_FOR_BCI BCI-ToolBox is deep learning pipeline for motor-imagery classification. This repo contains five models: ShallowConvNet, DeepConvNet, EEGNet, FBCNet, BCI2021. (BCI2021 is not an official name.) Category: BRAIN_COMPUTER_INTERFACE · Ecosystem: unknown · Vendor…",
       "tags": [],
       "license": null,
-      "downloads": 37,
+      "downloads": 38,
       "likes": 0,
       "updatedAt": "2026-11-17T11:46:12.000Z",
       "modality": [
@@ -620,7 +620,7 @@
         "bciciv-2a"
       ],
       "license": "other",
-      "downloads": 76,
+      "downloads": 75,
       "likes": 0,
       "updatedAt": "2026-09-24T06:21:41.000Z",
       "modality": [
@@ -645,7 +645,7 @@
         "french"
       ],
       "license": "apache-2.0",
-      "downloads": 33,
+      "downloads": 32,
       "likes": 0,
       "updatedAt": "2026-09-27T13:07:27.000Z",
       "modality": [
@@ -670,7 +670,7 @@
         "desktop-application"
       ],
       "license": "mit",
-      "downloads": 105,
+      "downloads": 107,
       "likes": 0,
       "updatedAt": "2026-09-09T17:57:01.000Z",
       "modality": [
@@ -678,22 +678,26 @@
       ]
     },
     {
-      "id": "hf:THULab/bci_grid_movement_v1",
-      "name": "bci_grid_movement_v1",
-      "owner": "THULab",
-      "url": "https://huggingface.co/datasets/THULab/bci_grid_movement_v1",
+      "id": "hf:sulagnasaharasha/bci-temporal",
+      "name": "bci-temporal",
+      "owner": "sulagnasaharasha",
+      "url": "https://huggingface.co/datasets/sulagnasaharasha/bci-temporal",
       "source": "huggingface",
-      "description": "bci_grid_movement_v1 (TsFile) Apache TsFile version of webxos/BCI-grid-movement-v1. Records: 5,000 Schema (TsFile structure) split (TAG) — device dimension(s). split (FIELD). session_time (FIELD). fire_intent (FIELD). enemy_active (FIELD). current_streak (FIELD). level (FIELD).…",
+      "description": "BCI Temporal Crown Dataset A multi-temporal, multi-modal dataset of tropical tree crowns from Barro Colorado Island (BCI), Panama. Each tree is observed across 16 acquisition dates spanning June 2024 – September 2025, paired with a ground-level close-up photograph. Dataset Summa…",
       "tags": [
-        "time-series-forecasting",
-        "timeseries",
-        "tsfile",
-        "time-series"
+        "image-classification",
+        "image-to-image",
+        "cc-by-4.0",
+        "image",
+        "geospatial",
+        "arxiv:2604.23019",
+        "doi:10.57967/hf/8132",
+        "biodiversity"
       ],
-      "license": null,
-      "downloads": 24,
+      "license": "cc-by-4.0",
+      "downloads": 757,
       "likes": 0,
-      "updatedAt": "2026-09-04T06:07:40.000Z",
+      "updatedAt": "2026-04-28T14:57:22.000Z",
       "modality": [
         "EEG"
       ]
@@ -707,7 +711,7 @@
       "description": "This dataset is from the article \"From encoding to conscious report: Electrophysiological signatures of iconic memory revealed by a partial report task\" by Bonfanti et al., 2026, Neuroscience of Consciousness. &nbsp; It is composed by 23 .set files (raw EEG datasets imported in…",
       "tags": [],
       "license": "cc-by-4.0",
-      "downloads": 1402,
+      "downloads": 1404,
       "likes": null,
       "updatedAt": "2026-11-25T00:00:00.000Z",
       "modality": [
@@ -723,7 +727,7 @@
       "description": "This record documents a pilot randomized controlled trial investigating whether combining real-time EEG neurofeedback with normobaric hypoxia can improve post-exercise neuromuscular recovery in elite male judokas from the Polish National Judo Senior Team. &nbsp; Eight internatio…",
       "tags": [],
       "license": "cc-by-4.0",
-      "downloads": 469,
+      "downloads": 470,
       "likes": null,
       "updatedAt": "2026-11-18T00:00:00.000Z",
       "modality": [
@@ -743,7 +747,7 @@
         "Electroencephalography"
       ],
       "license": "cc-by-4.0",
-      "downloads": 69,
+      "downloads": 80,
       "likes": null,
       "updatedAt": "2026-11-23T00:00:00.000Z",
       "modality": [
@@ -784,7 +788,7 @@
         "Meditation"
       ],
       "license": "cc-by-4.0",
-      "downloads": 63,
+      "downloads": 69,
       "likes": null,
       "updatedAt": "2026-11-20T00:00:00.000Z",
       "modality": [
@@ -816,7 +820,7 @@
       "description": "Aggregated/derived replication-support statistics for the study Inspiration Stimulation in AI-Generated Graphic Art Product Design: A Multimodal Neurophysiological and Machine Learning Approach (N=60, five groups, 32-channel EEG, Random Forest classification). Contents: aggregat…",
       "tags": [],
       "license": "cc-by-4.0",
-      "downloads": 0,
+      "downloads": 3,
       "likes": null,
       "updatedAt": "2026-11-28T00:00:00.000Z",
       "modality": [
@@ -846,35 +850,6 @@
       ]
     },
     {
-      "id": "github:eegdash/EEGDash",
-      "name": "EEGDash",
-      "owner": "eegdash",
-      "url": "https://github.com/eegdash/EEGDash",
-      "source": "github",
-      "description": "EEG-DaSh: an open data, tool, and compute resource. a Python library and catalog for 700+ BIDS-first EEG, MEG, fNIRS, EMG, and iEEG datasets, ML-ready via PyTorch",
-      "tags": [
-        "aws",
-        "aws-s3",
-        "data-sharing",
-        "deep-learning",
-        "eeg",
-        "eeg-signals",
-        "electroencephalography",
-        "fair-principles"
-      ],
-      "license": "BSD-3-Clause",
-      "downloads": null,
-      "likes": 93,
-      "updatedAt": "2026-11-13T13:13:22.000Z",
-      "modality": [
-        "EEG",
-        "MEG",
-        "iEEG",
-        "fNIRS",
-        "EMG"
-      ]
-    },
-    {
       "id": "github:neowalter/neoxai",
       "name": "neoxai",
       "owner": "neowalter",
@@ -892,6 +867,30 @@
       "downloads": null,
       "likes": 23,
       "updatedAt": "2026-11-25T09:47:22.000Z",
+      "modality": [
+        "EEG"
+      ]
+    },
+    {
+      "id": "github:nimbusbci/nimbus-mcp",
+      "name": "nimbus-mcp",
+      "owner": "nimbusbci",
+      "url": "https://github.com/nimbusbci/nimbus-mcp",
+      "source": "github",
+      "description": "MCP server for Nimbus BCI — AI agents build, train, and analyze EEG/BCI pipelines (datasets, models, experiment campaigns, live sessions)",
+      "tags": [
+        "bci",
+        "brain-computer-interface",
+        "eeg",
+        "fastmcp",
+        "mcp",
+        "mcp-server",
+        "model-context-protocol"
+      ],
+      "license": "Apache-2.0",
+      "downloads": null,
+      "likes": 4,
+      "updatedAt": "2026-11-28T23:38:00.000Z",
       "modality": [
         "EEG"
       ]
@@ -917,6 +916,30 @@
       "downloads": null,
       "likes": 0,
       "updatedAt": "2026-11-28T09:17:54.000Z",
+      "modality": [
+        "EEG"
+      ]
+    },
+    {
+      "id": "github:SethR0ice/eeg-bci-toolkit",
+      "name": "eeg-bci-toolkit",
+      "owner": "SethR0ice",
+      "url": "https://github.com/SethR0ice/eeg-bci-toolkit",
+      "source": "github",
+      "description": "A hardware-free, dataset-driven EEG/BCI toolkit: preprocessing, ICA artifact removal, band-power features, and a CSP+LDA motor-imagery classifier, built and validated against the public PhysioNet EEGMMIDB dataset.",
+      "tags": [
+        "bci",
+        "brain-computer-interface",
+        "eeg",
+        "machine-learning",
+        "mne",
+        "motor-imagery",
+        "python"
+      ],
+      "license": "MIT",
+      "downloads": null,
+      "likes": 0,
+      "updatedAt": "2026-11-28T04:31:24.000Z",
       "modality": [
         "EEG"
       ]
@@ -963,31 +986,6 @@
       "downloads": null,
       "likes": 0,
       "updatedAt": "2026-11-26T18:01:04.000Z",
-      "modality": [
-        "EEG"
-      ]
-    },
-    {
-      "id": "github:Elnazkarami/latent-decision-models",
-      "name": "latent-decision-models",
-      "owner": "Elnazkarami",
-      "url": "https://github.com/Elnazkarami/latent-decision-models",
-      "source": "github",
-      "description": "Reproducible Python tools for trial-level modeling of decision confidence and belief updating from behavior, EEG and fMRI, with audited OpenNeuro datasets and subject-disjoint evaluation",
-      "tags": [
-        "bids",
-        "computational-neuroscience",
-        "confidence",
-        "decision-making",
-        "eeg",
-        "eeg-fmri",
-        "fmri",
-        "metacognition"
-      ],
-      "license": "MIT",
-      "downloads": null,
-      "likes": 0,
-      "updatedAt": "2026-11-25T05:32:19.000Z",
       "modality": [
         "EEG"
       ]
