@@ -2,7 +2,7 @@
 
 Open-source **BCI / EEG / agent** GitHub projects whose authors were contacted through neoxai outreach. This folder is a **link + metadata** catalog for [neox-ai.com](https://neox-ai.com). We do **not** vendor their source trees.
 
-Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **437** entries after batch39.
+Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **576** entries after batch51.
 
 | Repo | Author | Description | Last push | Stars |
 | --- | --- | --- | --- | --- |
@@ -443,3 +443,142 @@ Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.co
 | [RVAD_decoding](https://github.com/WingLiberity/RVAD_decoding) | @WingLiberity | Per-participant single-trial decoding of target vs. non-target RSVP trials (RVAD dataset) | 2026-11-10 | 1 |
 | [Subject-independent-decoding-of-attended-spatial-location](https://github.com/AMKhaan/Subject-independent-decoding-of-attended-spatial-location) | @AMKhaan | Analysis code and results: subject-independent decoding of attended spatial location fr... | 2026-09-23 | 1 |
 | [cross-subject-eeg-image-reconstruction](https://github.com/lorenzosoannini/cross-subject-eeg-image-reconstruction) | @lorenzosoannini | Master's thesis: cross-subject EEG-to-image reconstruction with REVE, learned shared/pr... | 2026-11-05 | 1 |
+| [edf-rs](https://github.com/BitFlaker/edf-rs) | @BitFlaker | A pure Rust library for reading and writing EDF/EDF+ and BDF/BDF+ files. This library i... | 2026-11-17 | 4 |
+| [BCI-Mamba-Versio](https://github.com/CuiLikun/BCI-Mamba-Versio) | @CuiLikun | 运动想象 EEG 分类：ATCNet 基线与 Mamba 变体，统一训练评估流程及历史实验归档 | 2026-09-19 | 1 |
+| [SimpleBCI](https://github.com/Ferryry/SimpleBCI) | @Ferryry | A device-agnostic, command-oriented C# API prototype for privacy-preserving Brain-Compu... | 2026-11-07 | 1 |
+| [ultimate-neurotech-claude-skills](https://github.com/Hillock-NeuroTech/ultimate-neurotech-claude-skills) | @sinisterray | 32 Claude Code skills and 6 agents for neurotech work: BCI decoding evaluation, EEG/MEG... | 2026-11-13 | 4 |
+| [synapse-decode](https://github.com/ZengLLQ/synapse-decode) | @ZengLLQ |  | 2026-11-08 | 1 |
+| [fatigue-verifier](https://github.com/bioarchitectonic/fatigue-verifier) | @bioarchitectonic | Three probes for fatigue models and monitors: track the person, beat a clock, hold up o... | 2026-11-12 | 1 |
+| [neuro-bloom](https://github.com/chuchu-project/neuro-bloom) | @chuchu-project | 脑境 NeuroBloom：卒中后居家康复期的脑健康管理闭环（16 通道脑电 → 一人一基线 → VR 反馈 → 治疗师控制台） | 2026-11-24 | 1 |
+| [EegFun.jl](https://github.com/igmmgi/EegFun.jl) | @igmmgi | EEG Analysis | 2026-11-25 | 5 |
+| [edgeofpy](https://github.com/jnobyrne/edgeofpy) | @jnobyrne | Toolbox for quantifying phase transitions in neural data | 2026-11-24 | 9 |
+| [fNIRSAtlas](https://github.com/kalomak/fNIRSAtlas) | @kalomak | A Large-scale fNIRS Machine Learning Benchmark | 2026-11-21 | 3 |
+| [spar-streaming-prior-anchored-ridge](https://github.com/mrigank-script/spar-streaming-prior-anchored-ridge) | @mrigank-script | Closed-form streaming prior-anchored ridge with online anchor-strength and forgetting-w... | 2026-11-13 | 2 |
+| [stimgrid](https://github.com/sanjeevmuthusamy/stimgrid) | @sanjeevmuthusamy | Charge-balanced stimulation pulses for real stimulators (Intan, MCS, TDT, Blackrock, Pl... | 2026-11-25 | 1 |
+| [cognirs-dashboard](https://github.com/BinaryWiz4rd/cognirs-dashboard) | @BinaryWiz4rd | A browser-based suite for synchronous cognitive testing and real-time fNIRS brain oxyge... | 2026-11-24 | 1 |
+| [OOD-BCI](https://github.com/MerlijnQ/OOD-BCI) | @MerlijnQ | This repository contains the official implementation for the paper: The challenge of ou... | 2026-11-15 | 1 |
+| [realtime-motor-imagery-bci-decoder](https://github.com/Morgan971-pixel/realtime-motor-imagery-bci-decoder) | @Morgan971-pixel | Real-time motor-imagery EEG decoder: Python reference plus bit-identical Rust and C++ c... | 2026-11-20 | 1 |
+| [als-bci-research](https://github.com/SamBhan1/als-bci-research) | @SamBhan1 | Reproducible cross-subject P300 EEG research for ALS assistive communication | 2026-11-16 | 2 |
+| [ecog-finger-decoder](https://github.com/bkding/ecog-finger-decoder) | @bkding | BE 5210 course project at Penn: Predicting individual finger flexion from ECoG signals. | 2026-11-14 | 1 |
+| [neurolink-lite](https://github.com/efusha0/neurolink-lite) | @efusha0 | Real-time EEG motor imagery decoding: CSP+LDA vs EEGNet, pseudo-online evaluation and a... | 2026-11-15 | 1 |
+| [mvpure-tools](https://github.com/julia-jurkowska/mvpure-tools) | @julia-jurkowska | EEG/MEG Multi-Source Spatial Filters with mvpure-py | 2026-11-14 | 6 |
+| [bci-regression-workbench](https://github.com/logannye/bci-regression-workbench) | @logannye | Compare saved BCI decoder predictions by session, locate added-error windows, and repro... | 2026-11-13 | 1 |
+| [NeuroGrip](https://github.com/m2eyre/NeuroGrip) | @m2eyre | Open-source 3D-printed gripper controlled by an EEG headset (jaw clench). Arduino + Pyt... | 2026-11-15 | 1 |
+| [seeg-speech-ssl](https://github.com/malradhi/seeg-speech-ssl) | @malradhi | Code, pre-specified design documents and per-run results for a study of self-supervised... | 2026-11-15 | 1 |
+| [libribrain-2026](https://github.com/rohit-ravi2/libribrain-2026) | @rohit-ravi2 | Decoding heard words from MEG: LibriBrain 2026 (PNPL Kaggle) entry. Private leaderboard... | 2026-11-13 | 1 |
+| [wgan-gp-mi-eeg](https://github.com/uam225/wgan-gp-mi-eeg) | @uam225 | Wasserstein GAN with Gradient Penalty (WGAN-GP) conditioned on Common Spatial Patterns ... | 2026-11-13 | 1 |
+| [Neurips26-eeg-foundation-model](https://github.com/AGRamirezz/Neurips26-eeg-foundation-model) | @AGRamirezz | Foundation-model entry for the EEG/EMG Foundation Challenge 2026 at the NeurIPS Brain &... | 2026-11-17 | 1 |
+| [AA_Project](https://github.com/AdityaPandya23/AA_Project) | @AdityaPandya23 | Stability-aware NSGA-II channel/band/window selection + FBCSP for EEG visual-imagery sh... | 2026-11-10 | 1 |
+| [Stroke-MI-BCI-Asymmetric-Riemannian-Ensemble](https://github.com/Am1rMahd1/Stroke-MI-BCI-Asymmetric-Riemannian-Ensemble) | @Am1rMahd1 | A rigorous, leak-free Python framework for motor imagery (MI) BCI decoding in acute str... | 2026-11-16 | 1 |
+| [bci-poucos-canais](https://github.com/Bren0-lz/bci-poucos-canais) | @Bren0-lz | BCI de imagética motora com poucos canais: calibração curta por transferência entre usu... | 2026-11-25 | 1 |
+| [mi-eeg-cross-subject-domain-shift](https://github.com/Felipe-717/mi-eeg-cross-subject-domain-shift) | @Felipe-717 | Cross-subject generalization of deep learning models (EEGNet, Conformer, LaBraM, EEGMam... | 2026-11-24 | 1 |
+| [ephy_spatial_fidelity-toolkit](https://github.com/RazBalin/ephy_spatial_fidelity-toolkit) | @RazBalin | Checks that chronic electrodes have not moved between recording sessions, from the Neur... | 2026-11-16 | 1 |
+| [eeg-robustness-benchmark](https://github.com/adelF-a/eeg-robustness-benchmark) | @adelF-a | Left/right motor-imagery EEG: CSP + logistic regression vs a compact CNN, with unseen-p... | 2026-11-16 | 1 |
+| [eeg-fm-controlled-audit](https://github.com/fbdeme/eeg-fm-controlled-audit) | @fbdeme | Per-cell results and code for a controlled, multi-seed audit of EEG foundation models (... | 2026-10-23 | 1 |
+| [eeg-bci-transformer-pipeline](https://github.com/mariasonetto01/eeg-bci-transformer-pipeline) | @mariasonetto01 | End-to-end PyTorch & MNE-Python framework for binary Motor Imagery EEG classification (... | 2026-11-24 | 1 |
+| [fnirs-forceplate-brain-body-coupling](https://github.com/rifathhasan/fnirs-forceplate-brain-body-coupling) | @rifathhasan | MATLAB pipeline for dual force-plate processing, fNIRS feature extraction, and brain-bo... | 2026-10-18 | 1 |
+| [RUSH-EEG2Text](https://github.com/rush0100/RUSH-EEG2Text) | @rush0100 | RUSH-EEG2Text: Riemannian Connectome-Guided Hierarchical Quantization for Teacher-Forci... | 2026-11-17 | 1 |
+| [fly-man-bci](https://github.com/whiteram/fly-man-bci) | @whiteram | The fly-man's EEG generation model: the real fruit-fly connectome (MaleCNS v1.0) simula... | 2026-11-23 | 1 |
+| [eeg-viewer](https://github.com/4ffaad/eeg-viewer) | @4ffaad | EEG waveform review with inspectable model evidence and encrypted storage. Independentl... | 2026-11-17 | 2 |
+| [dirconn](https://github.com/HanweiLiu-Viola/dirconn) | @HanweiLiu-Viola | Directed functional connectivity for neurophysiology signals (EEG, MEG, iEEG, LFP) at s... | 2026-11-24 | 2 |
+| [eeg-few-shot-adaptation](https://github.com/JackMingZ/eeg-few-shot-adaptation) | @JackMingZ | Reproducible EEGNet-based few-shot cross-subject adaptation study | 2026-10-13 | 1 |
+| [Affective-BCI-agents](https://github.com/LiuYihey/Affective-BCI-agents) | @LiuYihey | A working map of affective Brain-Computer Interface: From Brain Decoding to BCI agents | 2026-11-21 | 10 |
+| [eeg-spatio-temporal](https://github.com/Regeneratedpossion/eeg-spatio-temporal) | @Regeneratedpossion | Bayesian GAM for spatio-temporal EEG: simulation study comparing it with conventional d... | 2026-11-17 | 2 |
+| [cnn-transformer-eeg](https://github.com/anton1n/cnn-transformer-eeg) | @anton1n | CNN-Transformer for cross-subject EEG motor imagery classification. 80.8% LOSO accuracy... | 2026-11-17 | 1 |
+| [openlucid](https://github.com/emolionl/openlucid) | @emolionl | Open-source dream machine: a Muse EEG headband, a Flutter app and a local FastAPI serve... | 2026-11-17 | 2 |
+| [p300-entropy-metrics](https://github.com/erbiber/p300-entropy-metrics) | @erbiber | This repository contains the complete analysis pipeline for a study examining whether c... | 2026-11-17 | 1 |
+| [thermodrift-lab](https://github.com/eyeou/thermodrift-lab) | @eyeou | Browser instruments for biosignal experiments with the NPG Lite: Berger Effect and Brea... | 2026-11-18 | 1 |
+| [mi-bci-transfer](https://github.com/rayglxy/mi-bci-transfer) | @rayglxy | Motor-imagery EEG decoding across days and people, with covariance re-centering | 2026-11-11 | 1 |
+| [mvmd-torch](https://github.com/sbendimerad/mvmd-torch) | @sbendimerad | Multivariate Variational Mode Decomposition (MVMD) in PyTorch, on CPU or GPU. Built for... | 2026-11-17 | 1 |
+| [stillhere](https://github.com/shivanij1203/stillhere) | @shivanij1203 | StillHere: a quick EEG check for whether a patient who seems unresponsive can follow a ... | 2026-11-11 | 1 |
+| [BartEEG](https://github.com/ChristianPrendin/BartEEG) | @ChristianPrendin | Multi-class artifact classification and denoising pipeline for 4-channel wearable EEG (... | 2026-11-18 | 2 |
+| [BCI](https://github.com/Controller9351/BCI) | @Controller9351 | Reimplementation of EEGNet-8,2 for four-class motor-imagery EEG classification on BCI C... | 2026-11-18 | 1 |
+| [VampireBCI](https://github.com/FolatheDuckofDuckingburg/VampireBCI) | @FolatheDuckofDuckingburg | A Python pipeline for extracting trial-level feedback timing data from bigP3BCI-format ... | 2026-11-08 | 1 |
+| [EEGCHTB-MScThesis](https://github.com/Joekrry/EEGCHTB-MScThesis) | @Joekrry | Assessing the Galea Headset on a Benchmark of Deep Learning Architectures and Pre-proce... | 2026-10-13 | 1 |
+| [neuro-speech](https://github.com/thienphatnguyen/neuro-speech) | @Phatlaptrinhso1thegioi | NEURO-SPEECH: Non-Invasive BCI System with P300 Speller & Vietnamese Telex | 2026-11-15 | 1 |
+| [fpga_eeg_rehab](https://github.com/Xsingh-Luo/fpga_eeg_rehab) | @Xsingh-Luo | 2026 全国大学生嵌入式大赛参赛作品：基于 Zynq7020 的 FPGA 脑电运动想象识别与显示 | 2026-11-05 | 2 |
+| [recipe-x-arch](https://github.com/jabarrick/recipe-x-arch) | @jabarrick | Preregistered 4×4 recipe × architecture study of compact motor-imagery EEG decoders (OS... | 2026-11-25 | 1 |
+| [bci-quadruped-bci-system](https://github.com/qingwenye/bci-quadruped-bci-system) | @qingwenye | SSVEP-BCI hexapod: from offline CCA to 250Hz streaming closed loop | 2026-11-12 | 4 |
+| [negotiated-targets-mi-eeg](https://github.com/salihcolakoglu/negotiated-targets-mi-eeg) | @salihcolakoglu | Code and retained results for negotiated-target motor imagery EEG experiments with CSP ... | 2026-11-18 | 1 |
+| [ventris](https://github.com/ventris-tools/ventris) | @bkowshik | EEG decoding in your browser. Your recordings never leave your computer. | 2026-11-18 | 2 |
+| [Adaptive-EEG-to-Spike](https://github.com/Bala-Mosay/Adaptive-EEG-to-Spike) | @Bala-Mosay | Neuromorphic motor-imagery decoding: an adaptive EEG-to-spike framework with per-subjec... | 2026-11-21 | 2 |
+| [bci-decoder](https://github.com/Fexar123/bci-decoder) | @Fexar123 | EEG motor imagery decoder: CSP+LDA, calibration-free transfer (Euclidean Alignment), li... | 2026-11-17 | 1 |
+| [P300-EEGNet-Speller](https://github.com/HAKUKA503/P300-EEGNet-Speller) | @HAKUKA503 | 本项目开发了一个脑机接口字符解码模型，采用 P300 Speller 6×6 字符矩阵范式进行训练和测试。利用 PyTorch 深度学习框架，构建了基于 EEGNet 和 D... | 2026-09-03 | 2 |
+| [EEG_SSVEP_FBCCA](https://github.com/ICOOOOCI/EEG_SSVEP_FBCCA) | @ICOOOOCI |  | 2026-11-25 | 1 |
+| [ssvep-fbcca-decoder](https://github.com/Sorry-Zhang/ssvep-fbcca-decoder) | @Sorry-Zhang | Training-free FBCCA SSVEP decoder (offline evaluation, Tsinghua SSVEP Benchmark) | 2026-09-17 | 1 |
+| [eeg-motor-imagery-bci](https://github.com/acaua-hub/eeg-motor-imagery-bci) | @acaua-hub | Decodificação de imagética motora em EEG (BCI, 4 classes) comparando CSP+SVM/RF/k-NN e ... | 2026-11-15 | 1 |
+| [movement-library-calibration](https://github.com/fady-mostafa-omar/movement-library-calibration) | @fady-mostafa-omar | Code, per-person results and protocols for: How much calibration does a library of othe... | 2026-11-16 | 1 |
+| [MotorImageryBCI](https://github.com/rafek22/MotorImageryBCI) | @rafek22 | EEG motor imagery classification project comparing CSP-based machine learning models, C... | 2026-09-01 | 1 |
+| [Domain-Adoptation-for-Motor-Imagery-BCI-Reducing-Calibration-Through-Adversarial-Transfer-Learning](https://github.com/waqarHusayn/Domain-Adoptation-for-Motor-Imagery-BCI-Reducing-Calibration-Through-Adversarial-Transfer-Learning) | @waqarHusayn | Cross subject motor imagery EEG classification on BCI Competition IV 2b using an EEGNet... | 2026-11-19 | 1 |
+| [motor-bci-ecog-reproduction](https://github.com/yifan-study/motor-bci-ecog-reproduction) | @epyifany | Reproduction code + unified evaluation protocol for the ECoG finger decoders in the mot... | 2026-10-01 | 1 |
+| [motor-imagery-decoding](https://github.com/Amanymarey2/motor-imagery-decoding) | @Amanymarey2 | parse Bayesian decoding of motor imagery from EEG: leave-one-subject-out validation wit... | 2026-11-22 | 1 |
+| [Rest-tuning](https://github.com/Fluorine-Brian/Rest-tuning) | @Fluorine-Brian | [NeurIPS 2026] Official implementation of Rest-Tuning: Data-Efficient Adaptation of EEG... | 2026-11-01 | 1 |
+| [eeg-fm-agent-bci-ni26](https://github.com/LiuyinYang1101/eeg-fm-agent-bci-ni26) | @LiuyinYang1101 | How far can EEG foundation models go when AI agents do the work? Track 2 (BCI decoding)... | 2026-11-22 | 4 |
+| [MuseRecorder](https://github.com/Shisi141414/MuseRecorder) | @Shisi141414 | Muse S (Gen 2) 脑电记录器：实时脑电·质量·电量·CSV 记录 / BLE EEG recorder for Muse headbands | 2026-11-23 | 1 |
+| [audia](https://github.com/hande-nk/audia) | @hande-nk | Real-time EEG pipeline that adapts your music to focus and calm. | 2026-11-19 | 1 |
+| [eeg-erds](https://github.com/juanbezerra1/eeg-erds) | @juanbezerra1 | ERD/ERS, ERP peaks, SOBI blink removal and epoch rejection for epoched EEG, with a synt... | 2026-11-22 | 1 |
+| [auditory-erp-bci-timing](https://github.com/mikito-ogino/auditory-erp-bci-timing) | @mikito-ogino | Acquisition and presentation software for a low-cost auditory ERP BCI on OpenBCI Cyton | 2026-10-20 | 1 |
+| [transnn-mha-leakage](https://github.com/mohamed-elsayed13/transnn-mha-leakage) | @mohamed-elsayed13 | Reproduction of TransNN-MHA (IEEE Access 2025) on PhysioNet EEGMMIDB: the reported 92.3... | 2026-11-21 | 1 |
+| [bci-arm-robot](https://github.com/periodgod/bci-arm-robot) | @periodgod | Asynchronous robotic arm control from 32-ch EEG with EMG confirmation (World Robot Cont... | 2026-11-21 | 1 |
+| [sixth-finger-bci](https://github.com/rajveeerr/sixth-finger-bci) | @rajveeerr | EEG motor-imagery brain-computer interface: leakage-free benchmark and calibration-effi... | 2026-11-24 | 1 |
+| [eeglab-mcp](https://github.com/weichuguang/eeglab-mcp) | @weichuguang | MCP server for reproducible EEGLAB/MATLAB EEG analysis | 2026-11-20 | 1 |
+| [BCI-Desk](https://github.com/yichuanyao/BCI-Desk) | @yichuanyao | Open-source EEG BCI workbench for OpenBCI Cyton + Daisy (16-ch) — hand ME/MI, ERD/ERS, ... | 2026-11-22 | 1 |
+| [EarEEG-Frontal-Decoder-Repro](https://github.com/AliAmini93/EarEEG-Frontal-Decoder-Repro) | @AliAmini93 | Experimental code for ear-centered EEG montage comparisons, ocular-transient analyses, ... | 2026-11-24 | 1 |
+| [eeg-ml-project](https://github.com/AlinaShmatko/eeg-ml-project) | @AlinaShmatko | EEG Motor Imagery Classification: Classical ML, CSP, Deep Learning, and Cross-Subject G... | 2026-11-10 | 1 |
+| [ecog-finger-decoding](https://github.com/AndreeaLuizaMarin/ecog-finger-decoding) | @AndreeaLuizaMarin | Causal decoding of individual finger movements from human ECoG (BCI Competition IV, dat... | 2026-11-24 | 1 |
+| [EEG-Brain-Signal-Processing-BCI](https://github.com/KimYS23/EEG-Brain-Signal-Processing-BCI) | @KimYS23 | Clinical EEG Preprocessing Pipeline (MNE, ICA, ICLabel) & SSVEP Frequency Classificatio... | 2026-11-18 | 1 |
+| [hybrid-eeg-fnirs-bci](https://github.com/Krishiv100/hybrid-eeg-fnirs-bci) | @Krishiv100 | Hybrid EEG-fNIRS motor-imagery pipeline with leakage-aware out-of-fold stacking. | 2026-11-15 | 1 |
+| [P300-EEG-speller-decoder](https://github.com/Linahmi/P300-EEG-speller-decoder) | @Linahmi | Offline and causal online P300 speller decoder, with a careful zero-phase vs causal fil... | 2026-09-06 | 1 |
+| [openbci-motor-demo](https://github.com/Megaomega99/openbci-motor-demo) | @Megaomega99 | Live OpenBCI Cyton classroom demo: eyes-closed alpha turns a stepper motor, jaw EMG rev... | 2026-11-13 | 1 |
+| [cross-day-eeg-calibration](https://github.com/Monazarei95/cross-day-eeg-calibration) | @Monazarei95 | First-day calibration for next-day motor imagery EEG decoding, with reproducible experi... | 2026-11-24 | 1 |
+| [SynapseShift-EEG-Control](https://github.com/OTewari/SynapseShift-EEG-Control) | @OTewari | This project implements a real-time brain-computer interface (BCI) using OpenBCI Cyton ... | 2026-11-10 | 1 |
+| [Four-Class-Motor-Imagery-EEG-Decoding-with-Subject-Specific-CSP-and-LDA](https://github.com/S3eze/Four-Class-Motor-Imagery-EEG-Decoding-with-Subject-Specific-CSP-and-LDA) | @S3eze | Subject-specific four-class motor-imagery CSP+LDA on BCI Competition IV 2a, scored on o... | 2026-11-24 | 1 |
+| [motor-imagery-simon-eeg](https://github.com/WeberChen8128/motor-imagery-simon-eeg) | @WeberChen8128 | Analyses of motor imagery EEG in a Simon experiment, including CSP-LDA, a spectral SVM ... | 2026-11-23 | 1 |
+| [SGT-Net](https://github.com/ZCH-ZZU/SGT-Net) | @ZCH-ZZU | SGT-Net: A Three-Stage Framework for Cross-Subject Hybrid EEG-fNIRS Decoding via Tempor... | 2026-11-24 | 1 |
+| [path-tracking](https://github.com/Zhangpengju0532/path-tracking) | @Zhangpengju0532 | Pure Pursuit and Stanley path tracking on a bicycle model, with lane commands decoded f... | 2026-11-11 | 2 |
+| [EEG-Conformal-Selective](https://github.com/alitkbbl/EEG-Conformal-Selective) | @alitkbbl | Statistical study of calibration, conformal coverage & selective risk under cross-subje... | 2026-11-23 | 3 |
+| [motor-imagery-cue-selection](https://github.com/alptekin254802/motor-imagery-cue-selection) | @alptekin254802 | How much motor imagery decoding accuracy carries over to a second EEG run after choosin... | 2026-11-21 | 1 |
+| [eeg_motor_imagery_csp](https://github.com/berkinserim/eeg_motor_imagery_csp) | @berkinserim | ross-subject left/right-hand motor imagery decoding from EEG with CSP, k-NN, logistic r... | 2026-11-09 | 1 |
+| [brain-signals-lab](https://github.com/erfanpj/brain-signals-lab) | @erfanpj | EEG motor imagery CSP+LDA evaluation with read-only viewer | 2026-10-31 | 1 |
+| [EEGSynth](https://github.com/jackthetoga/EEGSynth) | @jackthetoga | Uses OpenBCI Cyton EEG headset to control a digital MIDI device, or connect to a Rasper... | 2026-10-19 | 2 |
+| [eeg-motor-execution-imagery](https://github.com/melikabvaezi-cpu/eeg-motor-execution-imagery) | @melikabvaezi-cpu | EEG analysis of motor execution vs. motor imagery (PhysioNet dataset) using Python and ... | 2026-11-23 | 1 |
+| [neurointent](https://github.com/nagaloop0/neurointent) | @nagaloop0 | Offline EEG motor-imagery decoding with CSP, baseline comparisons, and reproducible hel... | 2026-11-03 | 1 |
+| [eeg-attention-classification](https://github.com/quentinRevillon/eeg-attention-classification) | @quentinRevillon | Flask attention-test web app synchronised with 64-channel EEG, and a Random Forest clas... | 2026-11-24 | 1 |
+| [eeg-motor-imagery-decoder](https://github.com/shreeshaKiran/eeg-motor-imagery-decoder) | @shreeshaKiran | Subject-independent EEG motor imagery decoding: Euclidean alignment, EEGNet, simulated ... | 2026-11-20 | 1 |
+| [ANBF_extensions](https://github.com/sli930/ANBF_extensions) | @sli930 | Extended Adjacent Narrow Band Filter for SSVEP-Based BCIs: Multi-Region Summation and H... | 2026-09-19 | 1 |
+| [occipital-EEG-for-SSVEP-password-selection-BCI](https://github.com/violetajurgens/occipital-EEG-for-SSVEP-password-selection-BCI) | @violetajurgens |  | 2026-11-25 | 1 |
+| [eeg-motor-imagery-bci](https://github.com/1stCleanWater/eeg-motor-imagery-bci) | @1stCleanWater | Motor imagery EEG classification using CSP and LDA | 2026-11-21 | 1 |
+| [EEG-Motor-Imagery-Classification](https://github.com/ChengszuPeng/EEG-Motor-Imagery-Classification) | @ChengszuPeng | EEG motor imagery classification with CSP and LDA. Extended from a UCSD COGS 189 group ... | 2026-11-11 | 1 |
+| [Speller-bci](https://github.com/JuanJo0512/Speller-bci) | @JuanJo0512 | Interfaz cerebro-computadora (BCI) para comunicación asistida en español. Integra señal... | 2026-11-25 | 1 |
+| [BrainWave-AI](https://github.com/Kuhu-Chandna/BrainWave-AI) | @Kuhu-Chandna | EEG-based motor imagery classification using CSP, LDA, MNE-Python and Streamlit. | 2026-11-06 | 1 |
+| [I-VEP](https://github.com/MILANIUSZ/I-VEP) | @MILANIUSZ | Repository for the I-VEP BCI paradigm | 2026-11-25 | 4 |
+| [EEG-EMG-Foundation-Challenge-2026---Track-1-EEG-to-Image---Rank-23](https://github.com/S-0-1-1/EEG-EMG-Foundation-Challenge-2026---Track-1-EEG-to-Image---Rank-23) | @S-0-1-1 | Retrieving the image a person is looking at from a single EEG trial. An ensemble of fin... | 2026-11-24 | 1 |
+| [SSVEP-BCI](https://github.com/Tanmay4440/SSVEP-BCI) | @Tanmay4440 |  | 2026-10-24 | 1 |
+| [Motor-Imagery-EEG-Decoding-with-CSP-and-LDA](https://github.com/mahshidradaie/Motor-Imagery-EEG-Decoding-with-CSP-and-LDA) | @mahshidradaie |  | 2026-10-30 | 1 |
+| [cross-subject-motor-imagery-eeg](https://github.com/swapnaveer/cross-subject-motor-imagery-eeg) | @swapnaveer |  | 2026-11-25 | 1 |
+| [EB-NVC-Stroke](https://github.com/ujujuj3061831150/EB-NVC-Stroke) | @ujujuj3061831150 | Empirical-Bayes neurovascular dynamics and optical-free FastSlow-NVC motor imagery deco... | 2026-11-25 | 1 |
+| [Spikes-to-cursor](https://github.com/westondeatley/Spikes-to-cursor) | @westondeatley | Interactive BCI signal-processing lesson: filtering, spike sorting, Kalman decoding, We... | 2026-11-23 | 1 |
+| [OpenBMI-SSVEP-P300-Speller](https://github.com/yaxu1321/OpenBMI-SSVEP-P300-Speller) | @yaxu1321 | Dual-paradigm visual BCI speller (SSVEP Filter-Bank eTRCA & P300 xDAWN-Riemannian / Wei... | 2026-11-25 | 1 |
+| [EEG-Motor-Imagery](https://github.com/ElizA52941/EEG-Motor-Imagery) | @ElizA52941 | Leave-one-subject-out comparison of CSP+LDA, FBCSP+LDA, EEGNet, Riemannian tangent-spac... | 2026-11-25 | 1 |
+| [NeuroFusion-BCI](https://github.com/Saurabhkg03/NeuroFusion-BCI) | @Saurabhkg03 | 4-class EEG motor imagery classification using hybrid feature fusion and a BiGRU + 1D C... | 2026-11-26 | 1 |
+| [ssvep-maze](https://github.com/Shaalejoh/ssvep-maze) | @Shaalejoh | Maze game played with the eyes on an OpenBCI Ganglion (3 dry electrodes at O1/Oz/O2): f... | 2026-11-26 | 1 |
+| [MuFuse](https://github.com/iLevyTate/MuFuse) | @iLevyTate | Punk EEG. Local-first, open-source stack for Muse S Athena: stream EEG, fNIRS, HR, and ... | 2026-11-26 | 1 |
+| [BCI](https://github.com/loyality7/BCI) | @loyality7 | Brain-Computer Interface (BCI): EEG signal processing, motor-imagery classification, an... | 2026-11-26 | 1 |
+| [ssvep-bci-nn](https://github.com/machinelatto/ssvep-bci-nn) | @machinelatto | Neural Networks for SSVEP BCIs | 2026-11-24 | 1 |
+| [eeg-motor-classifier](https://github.com/muhammedfidann06/eeg-motor-classifier) | @muhammedfidann06 | Motor imagery detection from EEG - EEGNet-style CNN vs. Random Forest on band-power fea... | 2026-11-21 | 2 |
+| [nuada-airgetlam](https://github.com/plm316703-lang/nuada-airgetlam) | @plm316703-lang | BCI safety-gate control system for a virtual robotic arm with RAG-based troubleshooting... | 2026-11-26 | 1 |
+| [adaptive-eeg-decoder](https://github.com/skylergrossi7-ops/adaptive-eeg-decoder) | @skylergrossi7-ops | Few-shot EEG motor-imagery decoding across people and recording days, with a research r... | 2026-11-25 | 1 |
+| [EEG_MI_VSCode](https://github.com/sunever/EEG_MI_VSCode) | @sunever | Add EEG motor imagery project | 2026-11-23 | 1 |
+| [eeg-motor-imagery-classification](https://github.com/wurun-oliva/eeg-motor-imagery-classification) | @wurun-oliva | BCI Competition IV-2a four-class motor imagery: CSP+LDA baseline, nine-person LOSO freq... | 2026-11-26 | 2 |
+| [MotorIntent](https://github.com/Ale-tech46/MotorIntent) | @Ale-tech46 | Left- vs right-hand EEG motor-imagery classification with CSP and regularized LDA, plus... | 2026-11-28 | 1 |
+| [eeg-signal-toolkit](https://github.com/Dvithana/eeg-signal-toolkit) | @Dvithana | Cross-subject motor-imagery decoding toolkit on PhysioNet EEGMMIDB, reporting average a... | 2026-11-27 | 1 |
+| [speech-decoding](https://github.com/Galaxy-Dawn/speech-decoding) | @Galaxy-Dawn | Code for unified brain-to-text decoding across speech production and perception, with m... | 2026-11-24 | 10 |
+| [eeg-bci-toolkit](https://github.com/SethR0ice/eeg-bci-toolkit) | @SethR0ice | Hardware-free EEG/BCI toolkit: ICA artifact removal, band-power features, and a CSP+LDA... | 2026-11-28 | 1 |
+| [EEGNet-on-FPGA](https://github.com/WeiyaoHu/EEGNet-on-FPGA) | @WeiyaoHu | Four-class motor-imagery EEG classification on a Nexys A7 FPGA, with an EEGNet IP writt... | 2026-11-29 | 2 |
+| [weight_space_programming-EEG-](https://github.com/Xenomorph27/weight_space_programming-EEG-) | @Xenomorph27 | Leak-controlled imagined-speech decoding from EEG (Kara One): within-block evaluation, ... | 2026-11-29 | 1 |
+| [mindfield-muse-toolkit](https://github.com/corbett3000/mindfield-muse-toolkit) | @corbett3000 | JavaScript tools for Muse EEG data quality, headband fit checks, OSC packet-loss tracki... | 2026-11-27 | 2 |
+| [NeuroTranslation](https://github.com/eliminatenoise/NeuroTranslation) | @eliminatenoise | Studies testing whether brain and muscle recordings improve short-horizon movement fore... | 2026-11-29 | 1 |
+| [eeg-motor-imagery-decoder](https://github.com/haasiniyel/eeg-motor-imagery-decoder) | @haasiniyel | Four-class motor-imagery decoding on BCI Competition IV 2a, starting with a leakage-awa... | 2026-11-27 | 1 |
+| [neural-decoding](https://github.com/mayavincent/neural-decoding) | @mayavincent | Decoding hand velocity from 182 motor-cortex neurons on MC_Maze, comparing a Kalman fil... | 2026-11-28 | 1 |
+| [fppdk-motor-imagery-eeg](https://github.com/sonhai1401/fppdk-motor-imagery-eeg) | @sonhai1401 | Filter-bank parity-projective direct-sum kernel (FPPDK) for subject-specific EEG decodi... | 2026-11-28 | 1 |
+| [bci-motor-imagery](https://github.com/yunyancuo/bci-motor-imagery) | @yunyancuo | BCI Competition IV 2a four-class motor imagery: CSP+LDA, FBCSP, ShallowConvNet, and a t... | 2026-11-27 | 1 |
