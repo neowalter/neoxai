@@ -1,0 +1,169 @@
+{
+  "date": "2026-12-01",
+  "generated_at": "2026-11-30T22:58:29.744Z",
+  "item_count": 3,
+  "types": {
+    "Project": 3
+  },
+  "highlights": [
+    {
+      "title_zh": "braindecode aggregate_probas 越界读内存：Fortran 序 logits 的移位视图读到缓冲区之外，返回任意值",
+      "title_en": "braindecode aggregate_probas Read Outside the Buffer for Fortran-Ordered Logits, Returning Arbitrary Values",
+      "url": "https://github.com/braindecode/braindecode/pull/1839",
+      "brief": "braindecode v2.0 审计第四波出现**内存级静默错误：#1839 `aggregate_probas` 对 Fortran 序 logits（如置换张量 `.numpy()` 的产物）越界读——`np.pad` 保留 F 序而 `_pad_shift_array` 的 strides 按 C 序假设，移位视图读到缓冲区之外，返回任意值**。不崩、不改形、只换数——后处理中最难归因的一类。同日 #1849 修 MOABBDataset **双重平移**（MOABB 已移过的试次又加一次 interval[0]）、#1844/#1843 修 BrainModule 层顺序；**#1851/#1852 把防御前移到构造函数**：滤波器超奈奎斯特、窗长不足在构造期直接 raise——审计进化为让错误配置无法存在。用过 aggregate_probas＋置换张量的项目应重跑验证。"
+    },
+    {
+      "title_zh": "MNE-Python 修复潮：皮层下源空间 ID 在正/逆变换中丢失、FFT 重采样遇 NaN 失守、逐通道 epoch 拒绝落地",
+      "title_en": "MNE Fix Wave: Subcortical Source-Space IDs Lost in Forward/Inverse, FFT Resampling Met NaN, Per-Channel Epoch Rejection Landed",
+      "url": "https://github.com/mne-tools/mne-python/pull/14460",
+      "brief": "MNE-Python 单日合并十余条，三条值得记：**#14460 forward/inverse solution 不保留皮层下源空间 ID**——继周一「法线朝内」、周二「RAP-MUSIC 丢顶点」后，深部结构第三次被静默亏待（这次是标签错位：结果照出、名字不对）；**#14580 FFT 重采样遇 NaN 失守**——含坏段的原始数据经 `resample` 后污染整条轨迹且无告警；**#12219 逐通道 epoch 拒绝**（PR 编号即年龄：#12219 挂了一年多的老请求）终于落地，替代「一个坏通道废掉整个 trial」。另有 raw browser 事件按 first_samp 轴绘制、电导率单位 S/m 补文档。**用皮层下源空间出过 ROI 级结论的分析，建议按版本边界重跑**。"
+    },
+    {
+      "title_zh": "中文专栏实战：给脑机接口装「安全门」——CUSUM 异常检测＋信号指纹认证＋策略门控的可运行框架",
+      "title_en": "Chinese Column in Practice: A Safety Gate for BCIs — a Runnable Framework Combining CUSUM Anomaly Detection, Signal-Fingerprint Authentication and Policy Gating",
+      "url": "https://www.bilibili.com/read/cv54155243",
+      "brief": "B站技术号「脑机接口技术」11-30 发布系列收官篇：**把前文三层防御写成可运行 Python 框架**——滤波/去噪、**CUSUM 异常检测**（累积和小偏移漂移报警）、**IsolationForest＋合法信号指纹认证**、策略门控；任一环节不过即 `blocked=True`，上层停止控制或刺激输出。依赖仅 numpy/scipy/sklearn，直接可跑。文中明确「不能物理屏蔽所有脑机接口，但可作为 BCI 数据流的安全门控示例」并禁止干扰他人设备。**对做闭环神经反馈/康复外骨骼的团队：这是中文圈少见的把『输入可信验证』工程化的样例**——消费级头环的误触发、恶意注入与自伤性误刺激都对应这一层。建议对照医疗 IEC 62304 风险管理归档使用。"
+    }
+  ],
+  "github_path": "docs/bci-cn-daily/2026-12-01.md",
+  "items": [
+    {
+      "type": "Project",
+      "level": "Advanced",
+      "title_zh": "braindecode aggregate_probas 越界读内存：Fortran 序 logits 的移位视图读到缓冲区之外，返回任意值",
+      "title_en": "braindecode aggregate_probas Read Outside the Buffer for Fortran-Ordered Logits, Returning Arbitrary Values",
+      "bullets_zh": [
+        "**#1839：`np.pad` 保留 Fortran 序、而 `_pad_shift_array` 的 strides 按 C 序假设——移位视图直接读填充缓冲区之前的内存**，`.numpy()` 转置/置换张量后结果不可复现。",
+        "同日 **#1849 MOABBDataset 对 MOABB 已平移的试次二次加 interval[0]**（双重错位）；#1844/#1843 BrainModule 通道 dropout 与 subject 层的顺序错误。",
+        "**#1851/#1852 把「构造即报错」制度化**：SincShallowNet 滤波器超奈奎斯特、n_times 低于模型最小值都在构造函数直接 raise。"
+      ],
+      "bullets_en": [
+        "#1839: np.pad keeps Fortran order while _pad_shift_array's strides assume C order, so the shifted view reads memory before the padded buffer — permuted tensors converted with .numpy() produced arbitrary values.",
+        "Same day #1849 stopped MOABBDataset from adding interval[0] again to trials MOABB had already shifted; #1844/#1843 fixed layer ordering (channel dropout and subject layers) in BrainModule.",
+        "#1851/#1852 institutionalize fail-at-construction: filters above Nyquist and n_times below model minimums now raise immediately."
+      ],
+      "url": "https://github.com/braindecode/braindecode/pull/1839",
+      "published": "2026-11-30T14:52:00Z",
+      "source": "github",
+      "language": "en",
+      "brief": "braindecode v2.0 审计第四波出现**内存级静默错误：#1839 `aggregate_probas` 对 Fortran 序 logits（如置换张量 `.numpy()` 的产物）越界读——`np.pad` 保留 F 序而 `_pad_shift_array` 的 strides 按 C 序假设，移位视图读到缓冲区之外，返回任意值**。不崩、不改形、只换数——后处理中最难归因的一类。同日 #1849 修 MOABBDataset **双重平移**（MOABB 已移过的试次又加一次 interval[0]）、#1844/#1843 修 BrainModule 层顺序；**#1851/#1852 把防御前移到构造函数**：滤波器超奈奎斯特、窗长不足在构造期直接 raise——审计进化为让错误配置无法存在。用过 aggregate_probas＋置换张量的项目应重跑验证。",
+      "brief_en": "braindecode audit wave four hit memory level: #1839 aggregate_probas read outside the padded buffer for Fortran-ordered logits (np.pad keeps F order; strides assume C), returning arbitrary values; plus double-shift fix (#1849) and fail-at-construction guards (#1851/#1852).",
+      "tags": [
+        "braindecode",
+        "memory-bug",
+        "fortran-order",
+        "silent-failure",
+        "fail-fast"
+      ],
+      "raw_excerpt": "PR #1839 body: \"`aggregate_probas` gives arbitrary values for Fortran-ordered logits, such as a permuted tensor converted with `.numpy()`. `np.pad` keeps the Fortran order, while the strides in `_pad_shift_array` assume C order, so the shifted view reads memory before the padded buffer.\"; commits: \"FIX MOABBDataset: add interval[0] once to trials that MOABB already shifted (#1849)\"; \"FIX models: raise at construction when n_times is below the model minimum (#1852)\".",
+      "fetched_at": "2026-12-01T00:30:00Z",
+      "platform": "github",
+      "content_type": "repo",
+      "upstream_id": "braindecode/braindecode#1839",
+      "author_handle": "braindecode",
+      "metrics": {
+        "play": null,
+        "like": 1345,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 8,
+      "why_valuable": "越界读＝不崩不改形只换数；构造期 raise 是审计的制度化终点。"
+    },
+    {
+      "type": "Project",
+      "level": "Advanced",
+      "title_zh": "MNE-Python 修复潮：皮层下源空间 ID 在正/逆变换中丢失、FFT 重采样遇 NaN 失守、逐通道 epoch 拒绝落地",
+      "title_en": "MNE Fix Wave: Subcortical Source-Space IDs Lost in Forward/Inverse, FFT Resampling Met NaN, Per-Channel Epoch Rejection Landed",
+      "bullets_zh": [
+        "**#14460：皮层下源空间的 ID 在 forward/inverse solution 中不保留**——深部源标签错位（本周三度进场的皮层下系列）。",
+        "**#14580：FFT 重采样未处理 NaN**——一段坏数据即可污染整条重采样轨迹；**#12219 逐通道 epoch 拒绝**多年老请求落地。",
+        "#14505 raw browser 事件改按 `first_samp` 时间轴绘制（此前视觉错位）；#14604 补上电导率单位 S/m 文档。"
+      ],
+      "bullets_en": [
+        "#14460: subcortical source-space IDs were not preserved through forward and inverse solutions — deep-source labels misaligned (the third subcortical fix this week).",
+        "#14580 FFT resampling mishandled NaN — one bad segment could poison the whole resampled trace; #12219 finally lands per-channel epoch rejection.",
+        "#14505 draws raw browser events on the first_samp time axis (previously misaligned visually); #14604 documents conductivity units (S/m)."
+      ],
+      "url": "https://github.com/mne-tools/mne-python/pull/14460",
+      "published": "2026-11-30T16:21:00Z",
+      "source": "github",
+      "language": "en",
+      "brief": "MNE-Python 单日合并十余条，三条值得记：**#14460 forward/inverse solution 不保留皮层下源空间 ID**——继周一「法线朝内」、周二「RAP-MUSIC 丢顶点」后，深部结构第三次被静默亏待（这次是标签错位：结果照出、名字不对）；**#14580 FFT 重采样遇 NaN 失守**——含坏段的原始数据经 `resample` 后污染整条轨迹且无告警；**#12219 逐通道 epoch 拒绝**（PR 编号即年龄：#12219 挂了一年多的老请求）终于落地，替代「一个坏通道废掉整个 trial」。另有 raw browser 事件按 first_samp 轴绘制、电导率单位 S/m 补文档。**用皮层下源空间出过 ROI 级结论的分析，建议按版本边界重跑**。",
+      "brief_en": "MNE's fix wave: #14460 forward/inverse solutions dropped subcortical source-space IDs (third silent deep-structure bug this week — labels misaligned); #14580 FFT resampling failed on NaN, poisoning whole traces; #12219 per-channel epoch rejection finally lands.",
+      "tags": [
+        "mne",
+        "subcortical",
+        "resampling",
+        "nan",
+        "epoch-rejection"
+      ],
+      "raw_excerpt": "Commits 2026-11-30: \"FIX: Preserve subcortical source space IDs in forward and inverse solutions (#14460)\"; \"FIX: Handle NaN values in FFT resampling (#14421) (#14580)\"; \"implement channel specific epoch rejection (#12219)\"; \"FIX: Draw raw browser events on the first_samp time axis (#14505)\".",
+      "fetched_at": "2026-12-01T00:30:00Z",
+      "platform": "github",
+      "content_type": "repo",
+      "upstream_id": "mne-tools/mne-python#14460",
+      "author_handle": "mne-tools",
+      "metrics": {
+        "play": null,
+        "like": 3621,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 8,
+      "why_valuable": "皮层下 ID 错位＝ROI 结论张冠李戴；逐通道拒绝终结一坏废全试次。"
+    },
+    {
+      "type": "Project",
+      "level": "Intermediate",
+      "title_zh": "中文专栏实战：给脑机接口装「安全门」——CUSUM 异常检测＋信号指纹认证＋策略门控的可运行框架",
+      "title_en": "Chinese Column in Practice: A Safety Gate for BCIs — a Runnable Framework Combining CUSUM Anomaly Detection, Signal-Fingerprint Authentication and Policy Gating",
+      "bullets_zh": [
+        "11-30 发布的防御性安全研究：把「滤波/去噪 → **CUSUM 异常检测** → **合法信号指纹认证** → 策略门控」四层落成可运行 Python（numpy/scipy/sklearn）。",
+        "**判定异常或认证失败即返回 `blocked=True`，上层据此停止控制输出或刺激输出**——闭环 BCI 的失效安全（fail-safe）范式。",
+        "作者自我设限清晰：仅用于防御性研究/加固/教学，「不要用于干扰他人设备或未授权信号注入」。"
+      ],
+      "bullets_en": [
+        "Published Nov 30 as defensive security research: four layers — filtering/denoising, CUSUM anomaly detection, legitimate-signal fingerprint authentication and policy gating — shipped as runnable Python (numpy/scipy/sklearn).",
+        "On anomaly or failed authentication it returns blocked=True so the host halts control output or stimulation — a fail-safe pattern for closed-loop BCIs.",
+        "Scope is explicitly bounded: defensive research, hardening and teaching only; never jamming others' devices or unauthorized signal injection."
+      ],
+      "url": "https://www.bilibili.com/read/cv54155243",
+      "published": "2026-11-30T06:52:00Z",
+      "source": "bilibili",
+      "language": "zh",
+      "brief": "B站技术号「脑机接口技术」11-30 发布系列收官篇：**把前文三层防御写成可运行 Python 框架**——滤波/去噪、**CUSUM 异常检测**（累积和小偏移漂移报警）、**IsolationForest＋合法信号指纹认证**、策略门控；任一环节不过即 `blocked=True`，上层停止控制或刺激输出。依赖仅 numpy/scipy/sklearn，直接可跑。文中明确「不能物理屏蔽所有脑机接口，但可作为 BCI 数据流的安全门控示例」并禁止干扰他人设备。**对做闭环神经反馈/康复外骨骼的团队：这是中文圈少见的把『输入可信验证』工程化的样例**——消费级头环的误触发、恶意注入与自伤性误刺激都对应这一层。建议对照医疗 IEC 62304 风险管理归档使用。",
+      "brief_en": "A Nov-30 Chinese technical column ships a runnable defensive framework for BCI data streams: filtering, CUSUM anomaly detection, IsolationForest-based legitimate-signal fingerprinting and policy gating returning blocked=True to halt control or stimulation output — a rare fail-safe engineering sample in Chinese.",
+      "tags": [
+        "bci-security",
+        "anomaly-detection",
+        "cusum",
+        "fail-safe",
+        "python"
+      ],
+      "raw_excerpt": "正文原文：「下面给一个防御性、可运行的 Python 框架，把前面说的三层落到代码里：滤波/去噪、CUSUM 异常检测、合法信号指纹认证、策略门控。…一旦判断信号异常或认证失败，就返回 blocked=True，上层应据此停止控制输出或刺激输出。仅用于防御性安全研究、系统加固和教学演示；不要用于干扰他人设备或未授权信号注入。」页面时间：2026年11月30日 14:52。",
+      "fetched_at": "2026-12-01T00:30:00Z",
+      "platform": "bilibili",
+      "content_type": "column",
+      "upstream_id": "cv54155243",
+      "author_handle": "脑机接口技术",
+      "metrics": {
+        "play": null,
+        "like": 1,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 7,
+      "why_valuable": "把输入可信验证工程化的中文样例，闭环设备误触发/注入的通用防线。"
+    }
+  ],
+  "stats": {
+    "fetched": 132,
+    "prefiltered": 95,
+    "llm_rows": 16,
+    "kept": 3,
+    "llm_failed": false,
+    "llm_skipped_batches": 0,
+    "conflicts_dropped": 0
+  }
+}
