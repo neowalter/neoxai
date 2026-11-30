@@ -2,7 +2,7 @@
 
 Open-source **BCI / EEG / agent** GitHub projects whose authors were contacted through neoxai outreach. This folder is a **link + metadata** catalog for [neox-ai.com](https://neox-ai.com). We do **not** vendor their source trees.
 
-Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **576** entries after batch51.
+Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **588** entries after batch52.
 
 | Repo | Author | Description | Last push | Stars |
 | --- | --- | --- | --- | --- |
@@ -582,3 +582,15 @@ Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.co
 | [neural-decoding](https://github.com/mayavincent/neural-decoding) | @mayavincent | Decoding hand velocity from 182 motor-cortex neurons on MC_Maze, comparing a Kalman fil... | 2026-11-28 | 1 |
 | [fppdk-motor-imagery-eeg](https://github.com/sonhai1401/fppdk-motor-imagery-eeg) | @sonhai1401 | Filter-bank parity-projective direct-sum kernel (FPPDK) for subject-specific EEG decodi... | 2026-11-28 | 1 |
 | [bci-motor-imagery](https://github.com/yunyancuo/bci-motor-imagery) | @yunyancuo | BCI Competition IV 2a four-class motor imagery: CSP+LDA, FBCSP, ShallowConvNet, and a t... | 2026-11-27 | 1 |
+| [eeg-motor-imagery-decoder](https://github.com/Ammxri/eeg-motor-imagery-decoder) | @Ammxri | Within-subject EEG motor-imagery decoding with CSP+LDA/SVM, EEGNet, nested cross-valida... | 2026-11-30 | 1 |
+| [SynapDrive-AI](https://github.com/BryceWDesign/SynapDrive-AI) | @BryceWDesign | Adaptive BCI research platform comparing EEG representations, population priors, and ac... | 2026-11-30 | 6 |
+| [eeg-motor-imagery-full](https://github.com/COordinate06/eeg-motor-imagery-full) | @COordinate06 | CSP+LDA left- versus right-hand motor imagery on all 109 PhysioNet EEGMMIDB subjects, c... | 2026-11-30 | 2 |
+| [AHEF-fNIRS](https://github.com/M0M0KO/AHEF-fNIRS) | @M0M0KO | Matched-control evaluation of temporal assignment (AHEF) in cross-participant fNIRS mot... | 2026-11-30 | 1 |
+| [CARA-EEG](https://github.com/RRT-design/CARA-EEG) | @RRT-design | Calibration-anchored residual aggregation (CARA) for motor-imagery EEG decoding with li... | 2026-11-30 | 1 |
+| [telepathic-recorder](https://github.com/Telepathic-Technologies/telepathic-recorder) | @Telepathic-Technologies | Local macOS recorder that synchronizes screen video, keyboard events, and an eight-chan... | 2026-11-30 | 1 |
+| [eeg-motor-imagery-classification](https://github.com/Y-Elshamy18/eeg-motor-imagery-classification) | @Y-Elshamy18 | EEGNet four-class motor-imagery classification on BNCI2014_001, starting with a leakage... | 2026-11-30 | 1 |
+| [AIML_512_Project_Motor-imagery-EEG-classification](https://github.com/ahsitab/AIML_512_Project_Motor-imagery-EEG-classification) | @ahsitab | Subject-independent left- versus right-fist EEG motor-execution decoding on PhysioNet, ... | 2026-11-30 | 1 |
+| [HiLoFuseNet](https://github.com/hisunjiang/HiLoFuseNet) | @hisunjiang | HiLoFuseNet, a compact high-gamma and low-frequency ECoG feature-fusion network for con... | 2026-11-30 | 2 |
+| [offline-bci-motor-imagery-decoder](https://github.com/kosanj/offline-bci-motor-imagery-decoder) | @kosanj | Offline CSP-LDA re-analysis of a 1D sensorimotor-rhythm cursor BCI with session-adaptiv... | 2026-11-30 | 1 |
+| [bsff](https://github.com/neuron7x/bsff) | @neuron7x | BSFF, a fail-closed falsification gate for BCI/EEG signal claims with provenance-bound ... | 2026-11-30 | 1 |
+| [EEGMovement](https://github.com/xiaojieanchor/EEGMovement) | @xiaojieanchor | g.Nautilus acquisition, Windows hub, private inference, and Quest VR for first-person w... | 2026-11-30 | 1 |
