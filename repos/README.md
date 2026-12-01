@@ -2,7 +2,7 @@
 
 Open-source **BCI / EEG / agent** GitHub projects whose authors were contacted through neoxai outreach. This folder is a **link + metadata** catalog for [neox-ai.com](https://neox-ai.com). We do **not** vendor their source trees.
 
-Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **588** entries after batch52.
+Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **600** entries after batch53.
 
 | Repo | Author | Description | Last push | Stars |
 | --- | --- | --- | --- | --- |
@@ -594,3 +594,15 @@ Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.co
 | [offline-bci-motor-imagery-decoder](https://github.com/kosanj/offline-bci-motor-imagery-decoder) | @kosanj | Offline CSP-LDA re-analysis of a 1D sensorimotor-rhythm cursor BCI with session-adaptiv... | 2026-11-30 | 1 |
 | [bsff](https://github.com/neuron7x/bsff) | @neuron7x | BSFF, a fail-closed falsification gate for BCI/EEG signal claims with provenance-bound ... | 2026-11-30 | 1 |
 | [EEGMovement](https://github.com/xiaojieanchor/EEGMovement) | @xiaojieanchor | g.Nautilus acquisition, Windows hub, private inference, and Quest VR for first-person w... | 2026-11-30 | 1 |
+| [eeg-motor-imagery-decoding](https://github.com/Hongye-Chen/eeg-motor-imagery-decoding) | @Hongye-Chen | Cross-session four-class motor imagery on BNCI2014_001, comparing CSP+LDA with EEGNet a... | 2026-12-01 | 1 |
+| [NeuroChimera-Stream](https://github.com/INNVATION1/NeuroChimera-Stream) | @INNVATION1 | Dual-stream real-time speech-BCI system comparing intracortical, sEEG, and scalp EEG ar... | 2026-12-01 | 1 |
+| [Neurofeedback](https://github.com/Matt-McC01/Neurofeedback) | @Matt-McC01 | Real-time fNIRS rest versus motor-imagery virtual cluster space that drives a graded ta... | 2026-12-01 | 1 |
+| [EEG-Representation-Learning-for-Brain-Signal-Decoding](https://github.com/NasserHossam/EEG-Representation-Learning-for-Brain-Signal-Decoding) | @NasserHossam | CBraMod and band-power sentence retrieval on ZuCo 1.0/2.0, with noise-input and duratio... | 2026-12-01 | 1 |
+| [NeuroCell](https://github.com/Nurzhigit-dev/NeuroCell) | @Nurzhigit-dev | SSVEP study of how many AI-recommended targets to present, and whether a recommender ca... | 2026-12-01 | 1 |
+| [mind-maze](https://github.com/Peter894/mind-maze) | @Peter894 | EEGNet-style four-command motor-imagery maze replay comparing an always-move policy wit... | 2026-12-01 | 1 |
+| [BCI_Dancer_MATLAB](https://github.com/TomasSand/BCI_Dancer_MATLAB) | @TomasSand | MATLAB EEG neurofeedback pipeline that turns a Muse-style LSL attention proxy into the ... | 2026-12-01 | 1 |
+| [bukujutsu](https://github.com/itubrainlab/bukujutsu) | @itubrainlab | Relaxation neurofeedback game for the g.tec Unicorn that maps median log alpha/beta, af... | 2026-12-01 | 1 |
+| [NeuroLab-Real-Time-EEG-Analysis](https://github.com/rawanfarouq/NeuroLab-Real-Time-EEG-Analysis) | @rawanfarouq | Local desktop app for Emotiv EPOC+ acquisition, preprocessing, recording, and a CNN-Tra... | 2026-12-01 | 1 |
+| [EEG-motor-imagery-calibration](https://github.com/samikshasain03/EEG-motor-imagery-calibration) | @samikshasain03 | Cross-participant left versus right motor-imagery decoding on PhysioNet, with a few-sho... | 2026-12-01 | 1 |
+| [EEG-Motor-Imagery-Smart-Home-Control](https://github.com/tanishaladde30/EEG-Motor-Imagery-Smart-Home-Control) | @tanishaladde30 | Leakage-aware left/right and four-class motor-imagery experiments with cross-session, c... | 2026-12-01 | 1 |
+| [leaf-eeg](https://github.com/yyds-8686/leaf-eeg) | @yyds-8686 | Experiment code for a four-channel accuracy-resource study of EEG foundation models ver... | 2026-12-01 | 2 |

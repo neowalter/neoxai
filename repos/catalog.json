@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-30T22:59:24Z",
+  "generatedAt": "2026-12-01T22:57:50Z",
   "sort": "contactedAt,id",
   "purpose": "GitHub repos of builders contacted via neoxai outreach \u2014 link + metadata for neox-ai.com",
-  "count": 588,
+  "count": 600,
   "sources": [
     {
       "id": "github",
       "ok": true,
-      "count": 588
+      "count": 600
     }
   ],
   "items": [
@@ -19871,6 +19871,376 @@
         "contactedAt": "2026-12-01",
         "batch": "batch52",
         "contactedAuthor": "xiaojieanchor"
+      }
+    },
+    {
+      "id": "github:Hongye-Chen/eeg-motor-imagery-decoding",
+      "name": "eeg-motor-imagery-decoding",
+      "owner": "Hongye-Chen",
+      "author": "Hongye-Chen",
+      "url": "https://github.com/Hongye-Chen/eeg-motor-imagery-decoding",
+      "homepage": null,
+      "source": "github",
+      "description": "Cross-session four-class motor imagery on BNCI2014_001, comparing CSP+LDA with EEGNet and reporting per-subject day-shift results.",
+      "language": "Python",
+      "license": null,
+      "stars": 1,
+      "forks": 0,
+      "topics": [],
+      "tags": [],
+      "createdAt": "2026-07-23T07:44:37Z",
+      "updatedAt": "2026-12-01T22:51:44Z",
+      "pushedAt": "2026-12-01T09:53:09Z",
+      "archived": false,
+      "outreach": {
+        "contactedAt": "2026-12-02",
+        "batch": "batch53",
+        "contactedAuthor": "Hongye-Chen"
+      }
+    },
+    {
+      "id": "github:INNVATION1/NeuroChimera-Stream",
+      "name": "NeuroChimera-Stream",
+      "owner": "INNVATION1",
+      "author": "INNVATION1",
+      "url": "https://github.com/INNVATION1/NeuroChimera-Stream",
+      "homepage": "https://innvation1.github.io/NeuroChimera-Stream/",
+      "source": "github",
+      "description": "Dual-stream real-time speech-BCI system comparing intracortical, sEEG, and scalp EEG articulatory decoding into pluggable vocal-tract and TTS backends.",
+      "language": "Python",
+      "license": null,
+      "stars": 1,
+      "forks": 0,
+      "topics": [
+        "brain-computer-interface",
+        "neural-decoding",
+        "realtime",
+        "rust",
+        "speech-bci",
+        "speech-synthesis",
+        "vocal-tract",
+        "webassembly"
+      ],
+      "tags": [
+        "brain-computer-interface",
+        "neural-decoding",
+        "realtime",
+        "rust",
+        "speech-bci",
+        "speech-synthesis",
+        "vocal-tract",
+        "webassembly"
+      ],
+      "createdAt": "2026-12-01T06:49:36Z",
+      "updatedAt": "2026-12-01T22:52:24Z",
+      "pushedAt": "2026-12-01T08:13:36Z",
+      "archived": false,
+      "outreach": {
+        "contactedAt": "2026-12-02",
+        "batch": "batch53",
+        "contactedAuthor": "INNVATION1"
+      }
+    },
+    {
+      "id": "github:Matt-McC01/Neurofeedback",
+      "name": "Neurofeedback",
+      "owner": "Matt-McC01",
+      "author": "Matt-McC01",
+      "url": "https://github.com/Matt-McC01/Neurofeedback",
+      "homepage": null,
+      "source": "github",
+      "description": "Real-time fNIRS rest versus motor-imagery virtual cluster space that drives a graded target-and-crosshair neurofeedback display.",
+      "language": "HTML",
+      "license": null,
+      "stars": 1,
+      "forks": 0,
+      "topics": [],
+      "tags": [],
+      "createdAt": "2026-12-01T15:09:21Z",
+      "updatedAt": "2026-12-01T22:51:50Z",
+      "pushedAt": "2026-12-01T18:09:16Z",
+      "archived": false,
+      "outreach": {
+        "contactedAt": "2026-12-02",
+        "batch": "batch53",
+        "contactedAuthor": "Matt-McC01"
+      }
+    },
+    {
+      "id": "github:NasserHossam/EEG-Representation-Learning-for-Brain-Signal-Decoding",
+      "name": "EEG-Representation-Learning-for-Brain-Signal-Decoding",
+      "owner": "NasserHossam",
+      "author": "NasserHossam",
+      "url": "https://github.com/NasserHossam/EEG-Representation-Learning-for-Brain-Signal-Decoding",
+      "homepage": null,
+      "source": "github",
+      "description": "CBraMod and band-power sentence retrieval on ZuCo 1.0/2.0, with noise-input and duration controls for unseen-subject generalization.",
+      "language": "Python",
+      "license": null,
+      "stars": 1,
+      "forks": 0,
+      "topics": [
+        "brain-computer-interface",
+        "eeg",
+        "foundation-models",
+        "neural-decoding",
+        "pytorch",
+        "representation-learning",
+        "self-supervised-learning",
+        "zuco"
+      ],
+      "tags": [
+        "brain-computer-interface",
+        "eeg",
+        "foundation-models",
+        "neural-decoding",
+        "pytorch",
+        "representation-learning",
+        "self-supervised-learning",
+        "zuco"
+      ],
+      "createdAt": "2026-11-30T12:41:08Z",
+      "updatedAt": "2026-12-01T22:52:30Z",
+      "pushedAt": "2026-12-01T07:36:55Z",
+      "archived": false,
+      "outreach": {
+        "contactedAt": "2026-12-02",
+        "batch": "batch53",
+        "contactedAuthor": "NasserHossam"
+      }
+    },
+    {
+      "id": "github:Nurzhigit-dev/NeuroCell",
+      "name": "NeuroCell",
+      "owner": "Nurzhigit-dev",
+      "author": "Nurzhigit-dev",
+      "url": "https://github.com/Nurzhigit-dev/NeuroCell",
+      "homepage": null,
+      "source": "github",
+      "description": "SSVEP study of how many AI-recommended targets to present, and whether a recommender can make up for a cheaper, fewer-channel headset.",
+      "language": "Jupyter Notebook",
+      "license": "MIT",
+      "stars": 1,
+      "forks": 0,
+      "topics": [
+        "bci",
+        "eeg",
+        "signal-processing",
+        "ssvep"
+      ],
+      "tags": [
+        "bci",
+        "eeg",
+        "signal-processing",
+        "ssvep"
+      ],
+      "createdAt": "2026-11-25T14:16:51Z",
+      "updatedAt": "2026-12-01T22:52:47Z",
+      "pushedAt": "2026-12-01T10:18:35Z",
+      "archived": false,
+      "outreach": {
+        "contactedAt": "2026-12-02",
+        "batch": "batch53",
+        "contactedAuthor": "Nurzhigit-dev"
+      }
+    },
+    {
+      "id": "github:Peter894/mind-maze",
+      "name": "mind-maze",
+      "owner": "Peter894",
+      "author": "Peter894",
+      "url": "https://github.com/Peter894/mind-maze",
+      "homepage": null,
+      "source": "github",
+      "description": "EEGNet-style four-command motor-imagery maze replay comparing an always-move policy with a wait-when-unsure rule on held-out BCI-IV 2a trials.",
+      "language": "Jupyter Notebook",
+      "license": null,
+      "stars": 1,
+      "forks": 0,
+      "topics": [],
+      "tags": [],
+      "createdAt": "2026-12-01T15:41:34Z",
+      "updatedAt": "2026-12-01T22:52:02Z",
+      "pushedAt": "2026-12-01T15:46:08Z",
+      "archived": false,
+      "outreach": {
+        "contactedAt": "2026-12-02",
+        "batch": "batch53",
+        "contactedAuthor": "Peter894"
+      }
+    },
+    {
+      "id": "github:TomasSand/BCI_Dancer_MATLAB",
+      "name": "BCI_Dancer_MATLAB",
+      "owner": "TomasSand",
+      "author": "TomasSand",
+      "url": "https://github.com/TomasSand/BCI_Dancer_MATLAB",
+      "homepage": null,
+      "source": "github",
+      "description": "MATLAB EEG neurofeedback pipeline that turns a Muse-style LSL attention proxy into the rhythmic density of a four-voice polyphony.",
+      "language": "MATLAB",
+      "license": null,
+      "stars": 1,
+      "forks": 0,
+      "topics": [],
+      "tags": [],
+      "createdAt": "2026-12-01T16:06:55Z",
+      "updatedAt": "2026-12-01T22:51:56Z",
+      "pushedAt": "2026-12-01T16:07:10Z",
+      "archived": false,
+      "outreach": {
+        "contactedAt": "2026-12-02",
+        "batch": "batch53",
+        "contactedAuthor": "TomasSand"
+      }
+    },
+    {
+      "id": "github:itubrainlab/bukujutsu",
+      "name": "bukujutsu",
+      "owner": "itubrainlab",
+      "author": "itubrainlab",
+      "url": "https://github.com/itubrainlab/bukujutsu",
+      "homepage": null,
+      "source": "github",
+      "description": "Relaxation neurofeedback game for the g.tec Unicorn that maps median log alpha/beta, after signal-quality gating, onto a short floating-monk session.",
+      "language": "Python",
+      "license": null,
+      "stars": 1,
+      "forks": 0,
+      "topics": [
+        "demo",
+        "eeg",
+        "relaxation",
+        "software"
+      ],
+      "tags": [
+        "demo",
+        "eeg",
+        "relaxation",
+        "software"
+      ],
+      "createdAt": "2026-12-01T09:40:30Z",
+      "updatedAt": "2026-12-01T22:52:13Z",
+      "pushedAt": "2026-12-01T13:59:54Z",
+      "archived": false,
+      "outreach": {
+        "contactedAt": "2026-12-02",
+        "batch": "batch53",
+        "contactedAuthor": "itubrainlab"
+      }
+    },
+    {
+      "id": "github:rawanfarouq/NeuroLab-Real-Time-EEG-Analysis",
+      "name": "NeuroLab-Real-Time-EEG-Analysis",
+      "owner": "rawanfarouq",
+      "author": "rawanfarouq",
+      "url": "https://github.com/rawanfarouq/NeuroLab-Real-Time-EEG-Analysis",
+      "homepage": null,
+      "source": "github",
+      "description": "Local desktop app for Emotiv EPOC+ acquisition, preprocessing, recording, and a CNN-Transformer classifier of cued baseline and artefact classes.",
+      "language": "Python",
+      "license": null,
+      "stars": 1,
+      "forks": 0,
+      "topics": [],
+      "tags": [],
+      "createdAt": "2026-12-01T15:17:06Z",
+      "updatedAt": "2026-12-01T22:52:36Z",
+      "pushedAt": "2026-12-01T15:19:09Z",
+      "archived": false,
+      "outreach": {
+        "contactedAt": "2026-12-02",
+        "batch": "batch53",
+        "contactedAuthor": "rawanfarouq"
+      }
+    },
+    {
+      "id": "github:samikshasain03/EEG-motor-imagery-calibration",
+      "name": "EEG-motor-imagery-calibration",
+      "owner": "samikshasain03",
+      "author": "samikshasain03",
+      "url": "https://github.com/samikshasain03/EEG-motor-imagery-calibration",
+      "homepage": null,
+      "source": "github",
+      "description": "Cross-participant left versus right motor-imagery decoding on PhysioNet, with a few-shot calibration experiment on held-out people.",
+      "language": "Python",
+      "license": "MIT",
+      "stars": 1,
+      "forks": 0,
+      "topics": [],
+      "tags": [],
+      "createdAt": "2026-12-01T08:15:51Z",
+      "updatedAt": "2026-12-01T22:52:08Z",
+      "pushedAt": "2026-12-01T08:51:28Z",
+      "archived": false,
+      "outreach": {
+        "contactedAt": "2026-12-02",
+        "batch": "batch53",
+        "contactedAuthor": "samikshasain03"
+      }
+    },
+    {
+      "id": "github:tanishaladde30/EEG-Motor-Imagery-Smart-Home-Control",
+      "name": "EEG-Motor-Imagery-Smart-Home-Control",
+      "owner": "tanishaladde30",
+      "author": "tanishaladde30",
+      "url": "https://github.com/tanishaladde30/EEG-Motor-Imagery-Smart-Home-Control",
+      "homepage": null,
+      "source": "github",
+      "description": "Leakage-aware left/right and four-class motor-imagery experiments with cross-session, cross-subject, and limited-calibration transfer reports.",
+      "language": "Python",
+      "license": null,
+      "stars": 1,
+      "forks": 0,
+      "topics": [],
+      "tags": [],
+      "createdAt": "2026-12-01T08:03:47Z",
+      "updatedAt": "2026-12-01T22:52:41Z",
+      "pushedAt": "2026-12-01T08:18:59Z",
+      "archived": false,
+      "outreach": {
+        "contactedAt": "2026-12-02",
+        "batch": "batch53",
+        "contactedAuthor": "tanishaladde30"
+      }
+    },
+    {
+      "id": "github:yyds-8686/leaf-eeg",
+      "name": "leaf-eeg",
+      "owner": "yyds-8686",
+      "author": "yyds-8686",
+      "url": "https://github.com/yyds-8686/leaf-eeg",
+      "homepage": null,
+      "source": "github",
+      "description": "Experiment code for a four-channel accuracy-resource study of EEG foundation models versus lightweight encoders under artefact injection.",
+      "language": "Python",
+      "license": "MIT",
+      "stars": 2,
+      "forks": 0,
+      "topics": [
+        "brain-computer-interface",
+        "edge-ai",
+        "eeg",
+        "foundation-models",
+        "pytorch",
+        "robustness"
+      ],
+      "tags": [
+        "brain-computer-interface",
+        "edge-ai",
+        "eeg",
+        "foundation-models",
+        "pytorch",
+        "robustness"
+      ],
+      "createdAt": "2026-12-01T12:54:14Z",
+      "updatedAt": "2026-12-01T22:52:18Z",
+      "pushedAt": "2026-12-01T13:08:47Z",
+      "archived": false,
+      "outreach": {
+        "contactedAt": "2026-12-02",
+        "batch": "batch53",
+        "contactedAuthor": "yyds-8686"
       }
     }
   ]
