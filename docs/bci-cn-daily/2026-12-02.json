@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-02",
+  "generated_at": "2026-12-01T23:31:11.474Z",
+  "item_count": 2,
+  "types": {
+    "News": 1,
+    "Project": 1
+  },
+  "highlights": [
+    {
+      "title_zh": "上海市科委副主任在《新型工业化》撰文：脑机接口两大卡点是材料标准与数据底座，要打通「脑机＋具身智能」",
+      "title_en": "Shanghai STC Deputy Director in New Industrialization: BCI's Two Bottlenecks Are Material Standards and the Data Base — Open Up 'BCI + Embodied Intelligence'",
+      "url": "https://www.bilibili.com/read/cv54177816",
+      "brief": "B站「企业观察社」12-01 摘编：**上海市科委副主任屈炜**在《新型工业化》撰文，把脑机接口产业化天花板归结为两大卡点——**植入器件长期生物相容性、高质量脑电数据供给不足**，并主张技术研发与**生物相容性标准＋检测能力**同步前置，最终打通「脑机接口＋具身智能」生态。头衔与原文经 `wb_search` 真实浏览器多源核实（观点网称「加快建设脑机接口产业协同…」）。对本 lane 的信号：**「高质量 EEG 数据底座不足」被省一级科技主管部门写进政策文本**——继工信部标委会工作组（11-26）后，数据标准/开放数据集大概率进入上海未来产业的资助与试点清单；做非侵入数据资产、脱敏共享与质控标准的团队应盯紧上海市科委后续申报口径。"
+    },
+    {
+      "title_zh": "MNE 再修两处静默坑：抽取后数据的 TFR 奈奎斯特检查算错、坏配准将有显式警告助手",
+      "title_en": "Two More Silent MNE Fixes: the TFR Nyquist Check Misbehaved on Decimated Data; a Helper Now Warns About Bad Coregistration",
+      "url": "https://github.com/mne-tools/mne-python/pull/14618",
+      "brief": "MNE-Python 本周修复潮继续，今日两条仍属「静默失效」族：**#14618 TFR 奈奎斯特检查对 decimate 后数据算错**——先降采样再做时频的分析（睡眠纺锤、gamma 常见做法）可能把越界频率带进结果且不报错；**#14599 给坏配准加了显式警告助手**——源空间与 MRI 对齐离谱时主动提醒，这是「伪定位照常输出」问题的制度化补丁。外围两条同样实用：**#14608 `read_raw_snirf` 直读 HbT/StO2 等已处理 fNIRS 数据**（此前只认原始强度流，跨工具链要手工转）；#14621 文档写清 `mean_flip` 何时不能用。深部结构三连修、置换检验漏计之后，MNE 社区明显在把「结果照出但悄悄错」的类别逐个点名——**用 decimate＋TFR 的老分析建议按版本重跑**。"
+    }
+  ],
+  "github_path": "docs/bci-cn-daily/2026-12-02.md",
+  "items": [
+    {
+      "type": "News",
+      "level": "Intermediate",
+      "title_zh": "上海市科委副主任在《新型工业化》撰文：脑机接口两大卡点是材料标准与数据底座，要打通「脑机＋具身智能」",
+      "title_en": "Shanghai STC Deputy Director in New Industrialization: BCI's Two Bottlenecks Are Material Standards and the Data Base — Open Up 'BCI + Embodied Intelligence'",
+      "bullets_zh": [
+        "上海市科学技术委员会副主任**屈炜**在《新型工业化》发表《培育发展脑机接口未来产业 推动形成新经济增长点》——**经真实浏览器搜索多源核实**（观点网/搜狐/新浪财经等）。",
+        "点名两大卡点：**植入器件长期生物相容性**与**高质量脑电数据供给不足**；提出「产学研攻器件可靠性＋检测机构同步建生物相容性标准」并行。",
+        "政策定调**脑机接口×人形机器人/智能硬件**融合生态——上海未来产业路线图的明确信号。"
+      ],
+      "bullets_en": [
+        "Qu Wei, Deputy Director of Shanghai's Science and Technology Commission, published 'Cultivating the BCI Future Industry...' in New Industrialization — verified via real-browser search across multiple outlets.",
+        "Two bottlenecks named: long-term biocompatibility of implantable devices and insufficient supply of high-quality EEG data; device R&D and biocompatibility standards/testing capacity must advance in parallel.",
+        "Policy endorses a BCI × humanoid-robot / smart-hardware fusion ecosystem — a clear signal from Shanghai's future-industry roadmap."
+      ],
+      "url": "https://www.bilibili.com/read/cv54177816",
+      "published": "2026-12-01T13:17:00Z",
+      "source": "bilibili",
+      "language": "zh",
+      "brief": "B站「企业观察社」12-01 摘编：**上海市科委副主任屈炜**在《新型工业化》撰文，把脑机接口产业化天花板归结为两大卡点——**植入器件长期生物相容性、高质量脑电数据供给不足**，并主张技术研发与**生物相容性标准＋检测能力**同步前置，最终打通「脑机接口＋具身智能」生态。头衔与原文经 `wb_search` 真实浏览器多源核实（观点网称「加快建设脑机接口产业协同…」）。对本 lane 的信号：**「高质量 EEG 数据底座不足」被省一级科技主管部门写进政策文本**——继工信部标委会工作组（11-26）后，数据标准/开放数据集大概率进入上海未来产业的资助与试点清单；做非侵入数据资产、脱敏共享与质控标准的团队应盯紧上海市科委后续申报口径。",
+      "brief_en": "Shanghai's STC deputy director names BCI's two bottlenecks in New Industrialization — implant biocompatibility and insufficient high-quality EEG data — urging standards/testing capacity alongside R&D and a 'BCI + embodied intelligence' ecosystem; title and article verified via real-browser search.",
+      "tags": [
+        "policy",
+        "shanghai",
+        "stc",
+        "data-infrastructure",
+        "embodied-ai"
+      ],
+      "raw_excerpt": "专栏原文（2026年12月01日 21:17）：「上海市科学技术委员会副主任屈炜在《新型工业化》刊发《培育发展脑机接口未来产业 推动形成新经济增长点》一文，直面…两大卡点：植入器件长期生物相容性、高质量脑电数据供给不足…」；wb_search：「上海市科委副主任屈炜撰文提出加快建设脑机接口产业协同…」观点网/搜狐/新浪财经多源。",
+      "fetched_at": "2026-12-02T00:55:00Z",
+      "platform": "bilibili",
+      "content_type": "column",
+      "upstream_id": "cv54177816",
+      "author_handle": "企业观察社",
+      "metrics": {
+        "play": null,
+        "like": 0,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 7,
+      "why_valuable": "省一级主管部门把 EEG 数据底座写进政策文本，数据标准资助窗口临近。"
+    },
+    {
+      "type": "Project",
+      "level": "Advanced",
+      "title_zh": "MNE 再修两处静默坑：抽取后数据的 TFR 奈奎斯特检查算错、坏配准将有显式警告助手",
+      "title_en": "Two More Silent MNE Fixes: the TFR Nyquist Check Misbehaved on Decimated Data; a Helper Now Warns About Bad Coregistration",
+      "bullets_zh": [
+        "**#14618：TFR 的奈奎斯特检查对抽取（decimate）后数据判断错误**——降采样后的时频分析可能带着越界频率静默出图。",
+        "**#14599 新增「坏配准」警告助手**：源空间与 MRI 对齐离谱时主动提醒，而不是让伪定位结果照常输出。",
+        "#14608 `read_raw_snirf` 支持 HbT/StO2 等处理后的 fNIRS 数据类型；#14621 文档明确 `extract_label_time_course(mean_flip=…)` 的误用场景。"
+      ],
+      "bullets_en": [
+        "#14618: the TFR Nyquist check evaluated decimated data incorrectly — time-frequency analyses could silently include out-of-range frequencies after downsampling.",
+        "#14599 adds a helper that warns when source-to-MRI coregistration is bad, instead of letting mislocated results flow through.",
+        "#14608 lets read_raw_snirf ingest processed fNIRS types (HbT/StO2); #14621 documents when not to use mean_flip in extract_label_time_course."
+      ],
+      "url": "https://github.com/mne-tools/mne-python/pull/14618",
+      "published": "2026-12-01T18:47:00Z",
+      "source": "github",
+      "language": "en",
+      "brief": "MNE-Python 本周修复潮继续，今日两条仍属「静默失效」族：**#14618 TFR 奈奎斯特检查对 decimate 后数据算错**——先降采样再做时频的分析（睡眠纺锤、gamma 常见做法）可能把越界频率带进结果且不报错；**#14599 给坏配准加了显式警告助手**——源空间与 MRI 对齐离谱时主动提醒，这是「伪定位照常输出」问题的制度化补丁。外围两条同样实用：**#14608 `read_raw_snirf` 直读 HbT/StO2 等已处理 fNIRS 数据**（此前只认原始强度流，跨工具链要手工转）；#14621 文档写清 `mean_flip` 何时不能用。深部结构三连修、置换检验漏计之后，MNE 社区明显在把「结果照出但悄悄错」的类别逐个点名——**用 decimate＋TFR 的老分析建议按版本重跑**。",
+      "brief_en": "MNE fix wave continues: #14618 the TFR Nyquist check misjudged decimated data, letting out-of-range frequencies slip into time-frequency results; #14599 adds an explicit bad-coregistration warning helper; #14608 read_raw_snirf now ingests processed HbT/StO2 fNIRS.",
+      "tags": [
+        "mne",
+        "tfr",
+        "decimation",
+        "coregistration",
+        "fnirs"
+      ],
+      "raw_excerpt": "Commits 2026-12-01: \"Fix TFR Nyquist check for decimated data (#14618)\"; \"ENH: helper to warn about bad coregistration (#14599)\"; \"ENH: Read HbT, StO2 and other processed data types in read_raw_snirf (#14608)\"; \"DOC: Say when not to use mean_flip in extract_label_time_course (#14621)\".",
+      "fetched_at": "2026-12-02T00:55:00Z",
+      "platform": "github",
+      "content_type": "repo",
+      "upstream_id": "mne-tools/mne-python#14618",
+      "author_handle": "mne-tools",
+      "metrics": {
+        "play": null,
+        "like": 3622,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 7,
+      "why_valuable": "抽取后 TFR 越界频率无告警；坏配准从静默放行转为主动提醒。"
+    }
+  ],
+  "stats": {
+    "fetched": 132,
+    "prefiltered": 96,
+    "llm_rows": 14,
+    "kept": 2,
+    "llm_failed": false,
+    "llm_skipped_batches": 0,
+    "conflicts_dropped": 0
+  }
+}

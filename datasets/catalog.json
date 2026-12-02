@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-11-27T14:19:18.455Z",
+  "generatedAt": "2026-12-01T23:09:28.165Z",
   "sources": [
     {
       "id": "huggingface",
       "ok": true,
-      "count": 36
+      "count": 39
     },
     {
       "id": "openneuro",
       "ok": true,
-      "count": 18
+      "count": 17
     },
     {
       "id": "physionet",
@@ -19,12 +19,12 @@
     {
       "id": "zenodo",
       "ok": true,
-      "count": 19
+      "count": 17
     },
     {
       "id": "github",
       "ok": true,
-      "count": 9
+      "count": 8
     }
   ],
   "items": [
@@ -105,21 +105,20 @@
       ]
     },
     {
-      "id": "zenodo:24460140",
-      "name": "AASD: An Open Non-Invasive EEG Dataset for Spontaneous Auditory Attention Switch Decoding",
-      "owner": "Wang, Xuefei",
-      "url": "https://doi.org/10.5281/zenodo.24460140",
-      "source": "zenodo",
-      "description": "The Auditory Attention Switching Dataset (AASD) provides a large-scale, open-access collection of electroencephalography (EEG) recordings designed to investigate spontaneous auditory attention switching in natural listening environments. This dataset fills a critical gap in audi…",
+      "id": "openneuro:ds009147",
+      "name": "Production effect in a remember/know paradigm: continuous EEG during study (aloud vs. silent reading) and recognition test",
+      "owner": "OpenNeuro",
+      "url": "https://openneuro.org/datasets/ds009147",
+      "source": "openneuro",
+      "description": "Production effect in a remember/know paradigm: continuous EEG during study (aloud vs. silent reading) and recognition test",
       "tags": [
-        "auditory attention decoding",
-        "spatialized speech",
-        "electroencephalography (EEG)"
+        "BIDS",
+        "eeg"
       ],
-      "license": "cc-by-4.0",
-      "downloads": 22187,
+      "license": "CC0",
+      "downloads": null,
       "likes": null,
-      "updatedAt": "2026-11-23T00:00:00.000Z",
+      "updatedAt": "2026-11-30T20:44:08.637Z",
       "modality": [
         "EEG"
       ]
@@ -375,6 +374,22 @@
       ]
     },
     {
+      "id": "zenodo:24536472",
+      "name": "EEG dataset_Bonfanti et al 2026_Neuroscience of Consciousness",
+      "owner": "Bonfanti, Davide",
+      "url": "https://doi.org/10.5281/zenodo.24536472",
+      "source": "zenodo",
+      "description": "This dataset is from the article \"From encoding to conscious report: Electrophysiological signatures of iconic memory revealed by a partial report task\" by Bonfanti et al., 2026, Neuroscience of Consciousness. &nbsp; It is composed by 23 .set files (raw EEG datasets imported in…",
+      "tags": [],
+      "license": "cc-by-4.0",
+      "downloads": 11440,
+      "likes": null,
+      "updatedAt": "2026-11-25T00:00:00.000Z",
+      "modality": [
+        "EEG"
+      ]
+    },
+    {
       "id": "hf:raei/Brunner-2008-BCICompetition2008GrazDataSetA",
       "name": "Brunner-2008-BCICompetition2008GrazDataSetA",
       "owner": "raei",
@@ -392,7 +407,7 @@
         "bci-competition"
       ],
       "license": "cc-by-nd-4.0",
-      "downloads": 6100,
+      "downloads": 6883,
       "likes": 0,
       "updatedAt": "2026-09-24T11:39:18.000Z",
       "modality": [
@@ -417,30 +432,9 @@
         "clinical reports"
       ],
       "license": null,
-      "downloads": 6698,
+      "downloads": 7479,
       "likes": null,
       "updatedAt": "2026-11-24T00:00:00.000Z",
-      "modality": [
-        "EEG"
-      ]
-    },
-    {
-      "id": "hf:sunweiwei/ai4sci-brain-computer-interface-decoding-data",
-      "name": "ai4sci-brain-computer-interface-decoding-data",
-      "owner": "sunweiwei",
-      "url": "https://huggingface.co/datasets/sunweiwei/ai4sci-brain-computer-interface-decoding-data",
-      "source": "huggingface",
-      "description": "AI4Sci brain-computer-interface decoding: public tracks Prepared data for three of the five tracks of the brain-computer-interface-decoding task in T0-RSI/ai4sci-tasks and sunnweiwei/science-speedrun. Each was built by the task's environment/data/materialize.py from pinned publi…",
-      "tags": [
-        "cc0-1.0",
-        "eeg",
-        "bci",
-        "brain-computer-interface"
-      ],
-      "license": "cc0-1.0",
-      "downloads": 556,
-      "likes": 0,
-      "updatedAt": "2026-10-28T02:30:49.000Z",
       "modality": [
         "EEG"
       ]
@@ -463,9 +457,30 @@
         "arxiv:2609.31167"
       ],
       "license": "cc-by-4.0",
-      "downloads": 461,
+      "downloads": 509,
       "likes": 2,
-      "updatedAt": "2026-11-06T08:56:21.000Z",
+      "updatedAt": "2026-11-30T09:05:31.000Z",
+      "modality": [
+        "EEG"
+      ]
+    },
+    {
+      "id": "hf:sunweiwei/ai4sci-brain-computer-interface-decoding-data",
+      "name": "ai4sci-brain-computer-interface-decoding-data",
+      "owner": "sunweiwei",
+      "url": "https://huggingface.co/datasets/sunweiwei/ai4sci-brain-computer-interface-decoding-data",
+      "source": "huggingface",
+      "description": "AI4Sci brain-computer-interface decoding: public tracks Prepared data for three of the five tracks of the brain-computer-interface-decoding task in T0-RSI/ai4sci-tasks and sunnweiwei/science-speedrun. Each was built by the task's environment/data/materialize.py from pinned publi…",
+      "tags": [
+        "cc0-1.0",
+        "eeg",
+        "bci",
+        "brain-computer-interface"
+      ],
+      "license": "cc0-1.0",
+      "downloads": 546,
+      "likes": 0,
+      "updatedAt": "2026-10-28T02:30:49.000Z",
       "modality": [
         "EEG"
       ]
@@ -488,12 +503,37 @@
         "neuroscience"
       ],
       "license": "other",
-      "downloads": 197,
+      "downloads": 208,
       "likes": 0,
       "updatedAt": "2026-11-09T14:31:28.000Z",
       "modality": [
         "EEG",
         "ECoG"
+      ]
+    },
+    {
+      "id": "hf:sulagnasaharasha/bci-temporal",
+      "name": "bci-temporal",
+      "owner": "sulagnasaharasha",
+      "url": "https://huggingface.co/datasets/sulagnasaharasha/bci-temporal",
+      "source": "huggingface",
+      "description": "BCI Temporal Crown Dataset A multi-temporal, multi-modal dataset of tropical tree crowns from Barro Colorado Island (BCI), Panama. Each tree is observed across 16 acquisition dates spanning June 2024 – September 2025, paired with a ground-level close-up photograph. Dataset Summa…",
+      "tags": [
+        "image-classification",
+        "image-to-image",
+        "cc-by-4.0",
+        "image",
+        "geospatial",
+        "arxiv:2604.23019",
+        "doi:10.57967/hf/8132",
+        "biodiversity"
+      ],
+      "license": "cc-by-4.0",
+      "downloads": 1209,
+      "likes": 0,
+      "updatedAt": "2026-04-28T14:57:22.000Z",
+      "modality": [
+        "EEG"
       ]
     },
     {
@@ -513,9 +553,34 @@
         "bciciv-2a"
       ],
       "license": "other",
-      "downloads": 32,
+      "downloads": 36,
       "likes": 0,
       "updatedAt": "2026-11-25T13:49:01.000Z",
+      "modality": [
+        "EEG"
+      ]
+    },
+    {
+      "id": "hf:dronefreak/EEG-Motor-Movement-Imagery",
+      "name": "EEG-Motor-Movement-Imagery",
+      "owner": "dronefreak",
+      "url": "https://huggingface.co/datasets/dronefreak/EEG-Motor-Movement-Imagery",
+      "source": "huggingface",
+      "description": "EEG Motor Movement/Imagery Dataset Unofficial mirror of the PhysioNet EEG Motor Movement/Imagery Dataset v1.0.0: 1,526 runs of 64-channel EEG from 109 volunteers recorded with BCI2000 during rest, executed and imagined fist and feet movements, in a viewer-ready Parquet layout wi…",
+      "tags": [
+        "odc-by",
+        "image",
+        "tabular",
+        "eeg",
+        "electroencephalography",
+        "brain-computer-interface",
+        "bci",
+        "motor-imagery"
+      ],
+      "license": "odc-by",
+      "downloads": 0,
+      "likes": 0,
+      "updatedAt": "2026-12-01T18:53:26.000Z",
       "modality": [
         "EEG"
       ]
@@ -538,7 +603,7 @@
         "brain-computer-interface"
       ],
       "license": "odc-by",
-      "downloads": 60,
+      "downloads": 65,
       "likes": 0,
       "updatedAt": "2026-11-15T08:12:29.000Z",
       "modality": [
@@ -554,7 +619,7 @@
       "description": "DEEP_LEARNING_FOR_BCI BCI-ToolBox is deep learning pipeline for motor-imagery classification. This repo contains five models: ShallowConvNet, DeepConvNet, EEGNet, FBCNet, BCI2021. (BCI2021 is not an official name.) Category: BRAIN_COMPUTER_INTERFACE · Ecosystem: unknown · Vendor…",
       "tags": [],
       "license": null,
-      "downloads": 38,
+      "downloads": 37,
       "likes": 0,
       "updatedAt": "2026-11-17T11:46:12.000Z",
       "modality": [
@@ -578,7 +643,7 @@
         "bciciv-2a"
       ],
       "license": "other",
-      "downloads": 79,
+      "downloads": 78,
       "likes": 0,
       "updatedAt": "2026-09-24T06:21:41.000Z",
       "modality": [
@@ -603,7 +668,7 @@
         "french"
       ],
       "license": "apache-2.0",
-      "downloads": 34,
+      "downloads": 31,
       "likes": 0,
       "updatedAt": "2026-09-27T13:07:27.000Z",
       "modality": [
@@ -628,103 +693,9 @@
         "desktop-application"
       ],
       "license": "mit",
-      "downloads": 106,
+      "downloads": 99,
       "likes": 0,
       "updatedAt": "2026-09-09T17:57:01.000Z",
-      "modality": [
-        "EEG"
-      ]
-    },
-    {
-      "id": "hf:THULab/bci_grid_movement_v1",
-      "name": "bci_grid_movement_v1",
-      "owner": "THULab",
-      "url": "https://huggingface.co/datasets/THULab/bci_grid_movement_v1",
-      "source": "huggingface",
-      "description": "bci_grid_movement_v1 (TsFile) Apache TsFile version of webxos/BCI-grid-movement-v1. Records: 5,000 Schema (TsFile structure) split (TAG) — device dimension(s). split (FIELD). session_time (FIELD). fire_intent (FIELD). enemy_active (FIELD). current_streak (FIELD). level (FIELD).…",
-      "tags": [
-        "time-series-forecasting",
-        "timeseries",
-        "tsfile",
-        "time-series"
-      ],
-      "license": null,
-      "downloads": 24,
-      "likes": 0,
-      "updatedAt": "2026-09-04T06:07:40.000Z",
-      "modality": [
-        "EEG"
-      ]
-    },
-    {
-      "id": "hf:sulagnasaharasha/bci-temporal",
-      "name": "bci-temporal",
-      "owner": "sulagnasaharasha",
-      "url": "https://huggingface.co/datasets/sulagnasaharasha/bci-temporal",
-      "source": "huggingface",
-      "description": "BCI Temporal Crown Dataset A multi-temporal, multi-modal dataset of tropical tree crowns from Barro Colorado Island (BCI), Panama. Each tree is observed across 16 acquisition dates spanning June 2024 – September 2025, paired with a ground-level close-up photograph. Dataset Summa…",
-      "tags": [
-        "image-classification",
-        "image-to-image",
-        "cc-by-4.0",
-        "optimized-parquet",
-        "image",
-        "geospatial",
-        "arxiv:2604.23019",
-        "doi:10.57967/hf/8132"
-      ],
-      "license": "cc-by-4.0",
-      "downloads": 553,
-      "likes": 0,
-      "updatedAt": "2026-04-28T14:57:22.000Z",
-      "modality": [
-        "EEG"
-      ]
-    },
-    {
-      "id": "zenodo:24279297",
-      "name": "ASEEG: Atieh Schizophrenia EEG, a novel high-quality dataset designed to advance biomarker research",
-      "owner": "Bagherzadeh, Sara",
-      "url": "https://doi.org/10.5281/zenodo.24279297",
-      "source": "zenodo",
-      "description": "Dataset Overview Objective, quantifiable EEG biomarkers for schizophrenia (SZ) research are limited by the scarcity of large, diverse, and high-quality public datasets. To address this gap, we present ASEEG (Atieh Schizophrenia EEG), a resting-state EEG dataset designed to suppo…",
-      "tags": [],
-      "license": "cc-by-4.0",
-      "downloads": 1451,
-      "likes": null,
-      "updatedAt": "2026-11-16T00:00:00.000Z",
-      "modality": [
-        "EEG"
-      ]
-    },
-    {
-      "id": "zenodo:24536472",
-      "name": "EEG dataset_Bonfanti et al 2026_Neuroscience of Consciousness",
-      "owner": "Bonfanti, Davide",
-      "url": "https://doi.org/10.5281/zenodo.24536472",
-      "source": "zenodo",
-      "description": "This dataset is from the article \"From encoding to conscious report: Electrophysiological signatures of iconic memory revealed by a partial report task\" by Bonfanti et al., 2026, Neuroscience of Consciousness. &nbsp; It is composed by 23 .set files (raw EEG datasets imported in…",
-      "tags": [],
-      "license": "cc-by-4.0",
-      "downloads": 1401,
-      "likes": null,
-      "updatedAt": "2026-11-25T00:00:00.000Z",
-      "modality": [
-        "EEG"
-      ]
-    },
-    {
-      "id": "zenodo:24353000",
-      "name": "EEG Biofeedback and Multimodal Neuro-Physiological Monitoring in Elite Male Judokas: Neural Efficiency, Peak Power Preservation, and Strength Recovery under Hypoxia and Normoxia",
-      "owner": "Maszczyk, Adam",
-      "url": "https://doi.org/10.5281/zenodo.24353000",
-      "source": "zenodo",
-      "description": "This record documents a pilot randomized controlled trial investigating whether combining real-time EEG neurofeedback with normobaric hypoxia can improve post-exercise neuromuscular recovery in elite male judokas from the Polish National Judo Senior Team. &nbsp; Eight internatio…",
-      "tags": [],
-      "license": "cc-by-4.0",
-      "downloads": 465,
-      "likes": null,
-      "updatedAt": "2026-11-18T00:00:00.000Z",
       "modality": [
         "EEG"
       ]
@@ -742,7 +713,7 @@
         "Electroencephalography"
       ],
       "license": "cc-by-4.0",
-      "downloads": 68,
+      "downloads": 82,
       "likes": null,
       "updatedAt": "2026-11-23T00:00:00.000Z",
       "modality": [
@@ -764,7 +735,7 @@
         "Hand Movement"
       ],
       "license": "cc-by-4.0",
-      "downloads": 37,
+      "downloads": 38,
       "likes": null,
       "updatedAt": "2026-11-27T00:00:00.000Z",
       "modality": [
@@ -772,20 +743,83 @@
       ]
     },
     {
-      "id": "zenodo:24400646",
-      "name": "Machine Learning based Framework for Characterizing Neural and Affective Dynamics in Real and Immersive Kirtan Meditation Using Multichannel EEG",
-      "owner": "Singh, Swati",
-      "url": "https://doi.org/10.5281/zenodo.24400646",
+      "id": "zenodo:24713737",
+      "name": "Different effects of EEG-guided cerebellar gamma High-Definition transcranial alternate current stimulation (HD-tACS) on social-cognitive operations",
+      "owner": "Ciricugno, Andrea",
+      "url": "https://doi.org/10.5281/zenodo.24713737",
       "source": "zenodo",
-      "description": "This is a dataset used for a paper titled \"Machine Learning based Framework for Characterizing Neural and Affective Dynamics in Real and Immersive Kirtan Meditation Using Multichannel EEG\" under review at Scientific Reports.",
+      "description": "Introduction This database includes the raw data linked with the paper &ldquo; Different effects of EEG-guided cerebellar gamma High-Definition transcranial alternate current stimulation (HD-tACS) on social-cognitive operations&rdquo; submitted to the Human Brain Mapping journal…",
       "tags": [
-        "EEG",
-        "Meditation"
+        "Cerebellum",
+        "social cognition",
+        "EEG-guided neuromodulation"
       ],
       "license": "cc-by-4.0",
-      "downloads": 63,
+      "downloads": 0,
       "likes": null,
-      "updatedAt": "2026-11-20T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z",
+      "modality": [
+        "EEG"
+      ]
+    },
+    {
+      "id": "zenodo:24711315",
+      "name": "EEG and behavioral data: Beta-Band Power Differentiates Stable from Reversal Perception of the Necker Cube Across Levels of Disambiguation",
+      "owner": "Alı, Ahmed",
+      "url": "https://doi.org/10.5281/zenodo.24711315",
+      "source": "zenodo",
+      "description": "Raw EEG and behavioral data from ten healthy adults viewing a Necker cube at five levels of disambiguation (C = 0, 0.25, 0.5, 0.75, 1). Participants reported perceived reversals by key press. EEG was recorded with a 16-channel OpenBCI Cyton + Daisy system at 125 Hz. Each partici…",
+      "tags": [
+        "EEG",
+        "Necker cube",
+        "bistable perception",
+        "beta oscillations",
+        "alpha oscillations",
+        "OpenBCI"
+      ],
+      "license": "cc-by-4.0",
+      "downloads": 0,
+      "likes": null,
+      "updatedAt": "2026-12-01T00:00:00.000Z",
+      "modality": [
+        "EEG"
+      ]
+    },
+    {
+      "id": "zenodo:24710741",
+      "name": "Data supporting Wheeled Humanoid Robot Form Kansei Design Method Based on EEG-Informed Affective Adjustment and Visual Sequence Mapping",
+      "owner": "Yang, Chaoxiang",
+      "url": "https://doi.org/10.5281/zenodo.24710741",
+      "source": "zenodo",
+      "description": "This dataset accompanies the paper &ldquo;Wheeled Humanoid Robot Form Kansei Design Method Based on EEG-Informed Affective Adjustment and Visual Sequence Mapping&rdquo; and contains questionnaire ratings, eye-tracking area of interest (AOI) metrics, event-related potential (ERP)…",
+      "tags": [
+        "Kansei engineering",
+        "human-robot interaction",
+        "wheeled humanoid robots",
+        "eye tracking",
+        "event-related potentials",
+        "affective design"
+      ],
+      "license": "cc-by-4.0",
+      "downloads": 5,
+      "likes": null,
+      "updatedAt": "2026-11-30T00:00:00.000Z",
+      "modality": [
+        "EEG"
+      ]
+    },
+    {
+      "id": "zenodo:24617027",
+      "name": "Replication-support data: Inspiration stimulation in AI-generated graphic art product design — a multimodal neurophysiological and machine learning approach",
+      "owner": "Teng, Jian",
+      "url": "https://doi.org/10.5281/zenodo.24617027",
+      "source": "zenodo",
+      "description": "Aggregated/derived replication-support statistics for the study Inspiration Stimulation in AI-Generated Graphic Art Product Design: A Multimodal Neurophysiological and Machine Learning Approach (N=60, five groups, 32-channel EEG, Random Forest classification). Contents: aggregat…",
+      "tags": [],
+      "license": "cc-by-4.0",
+      "downloads": 7,
+      "likes": null,
+      "updatedAt": "2026-11-28T00:00:00.000Z",
       "modality": [
         "EEG"
       ]
@@ -799,7 +833,7 @@
       "description": "Dataset supporting the manuscript 'Visual Complexity and Attentional Resource Allocation During Creative Inspiration: EEG Evidence from Generative Visual Stimuli'. Contains aggregate group-level summary statistics transcribed from Tables 1 and 2 and inferential results in Sectio…",
       "tags": [],
       "license": "cc-by-4.0",
-      "downloads": 0,
+      "downloads": 12,
       "likes": null,
       "updatedAt": "2026-11-27T00:00:00.000Z",
       "modality": [
@@ -807,21 +841,22 @@
       ]
     },
     {
-      "id": "zenodo:24539622",
-      "name": "Rat 40 Hz click-train EEG exports (filtered and unfiltered) with stimulus channel, animal B98",
-      "owner": "Digavalli, Sivarao V.",
-      "url": "https://doi.org/10.5281/zenodo.24539622",
+      "id": "zenodo:24521066",
+      "name": "Derived dataset and specialist evaluation tables for: Wearable low-channel EEG and edge AI for home monitoring in Parkinson's disease",
+      "owner": "Li, Shiting",
+      "url": "https://doi.org/10.5281/zenodo.24521066",
       "source": "zenodo",
-      "description": "One rat (B98): frontal epidural EEG during 40 Hz click trains (40 clicks from 1.000 to 1.975 s in 4 s sweeps), sampled at 1000 Hz, values in &micro;V. Files: the export band-pass filtered at 38&ndash;42 Hz by the acquisition software; the export of the same sweeps without that s…",
+      "description": "Derived benchmark summary tables, figure-underlying statistical CSVs, and anonymized specialist clinician evaluation ratings accompanying the manuscript Wearable low-channel EEG and edge AI for home monitoring in Parkinson's disease . Contents: tables/ : 17 aggregate benchmark,…",
       "tags": [
-        "40 Hz",
-        "EEG",
-        "rat",
-        "phase locking",
-        "band-pass filter"
+        "Parkinson's disease",
+        "wearable EEG",
+        "edge AI",
+        "aperiodic bursts",
+        "Bayesian power prior",
+        "clinical safety agent"
       ],
       "license": "cc-by-4.0",
-      "downloads": 4,
+      "downloads": 7,
       "likes": null,
       "updatedAt": "2026-11-25T00:00:00.000Z",
       "modality": [
@@ -893,86 +928,34 @@
       ],
       "license": "NOASSERTION",
       "downloads": null,
-      "likes": 2,
-      "updatedAt": "2026-11-20T11:51:27.000Z",
+      "likes": 3,
+      "updatedAt": "2026-12-01T12:25:16.000Z",
       "modality": [
         "EEG",
         "EMG"
       ]
     },
     {
-      "id": "github:openmind-bci/plug",
-      "name": "plug",
-      "owner": "openmind-bci",
-      "url": "https://github.com/openmind-bci/plug",
+      "id": "github:NasserHossam/EEG-Representation-Learning-for-Brain-Signal-Decoding",
+      "name": "EEG-Representation-Learning-for-Brain-Signal-Decoding",
+      "owner": "NasserHossam",
+      "url": "https://github.com/NasserHossam/EEG-Representation-Learning-for-Brain-Signal-Decoding",
       "source": "github",
-      "description": "Universal EEG plug: read any headset, a replayed dataset or a synthetic signal, and stream it as standard LSL.",
+      "description": "Pretrained and self-supervised EEG representations (CBraMod) for sentence decoding on ZuCo 1.0/2.0, with noise-input controls, robustness and cross-subject/cross-dataset generalization",
       "tags": [
-        "bci",
-        "biosignals",
         "brain-computer-interface",
-        "brainflow",
         "eeg",
-        "eeg-acquisition",
-        "lab-streaming-layer",
-        "labstreaminglayer"
+        "foundation-models",
+        "neural-decoding",
+        "pytorch",
+        "representation-learning",
+        "self-supervised-learning",
+        "zuco"
       ],
-      "license": "Apache-2.0",
+      "license": null,
       "downloads": null,
-      "likes": 0,
-      "updatedAt": "2026-11-26T18:01:04.000Z",
-      "modality": [
-        "EEG"
-      ]
-    },
-    {
-      "id": "github:lrgthu/neuroscience-datasets",
-      "name": "neuroscience-datasets",
-      "owner": "lrgthu",
-      "url": "https://github.com/lrgthu/neuroscience-datasets",
-      "source": "github",
-      "description": "Citation-verified, machine-readable knowledge base of neuroscience datasets for neural encoding, decoding, alignment, and population dynamics.",
-      "tags": [
-        "ecog",
-        "eeg",
-        "fmri",
-        "knowledge-base",
-        "meg",
-        "neural-encoding",
-        "neuropixels",
-        "neuroscience"
-      ],
-      "license": "NOASSERTION",
-      "downloads": null,
-      "likes": 0,
-      "updatedAt": "2026-11-25T21:27:15.000Z",
-      "modality": [
-        "EEG",
-        "MEG",
-        "ECoG"
-      ]
-    },
-    {
-      "id": "github:Zapparelo/post-eeg-solar-germany",
-      "name": "post-eeg-solar-germany",
-      "owner": "Zapparelo",
-      "url": "https://github.com/Zapparelo/post-eeg-solar-germany",
-      "source": "github",
-      "description": "Open data: 417,003 German PV systems losing EEG feed-in tariff 2020–2028, by district (Kreis), state & size. CSV, CC BY 4.0, from Marktstammdatenregister.",
-      "tags": [
-        "csv",
-        "dataset",
-        "deutschland",
-        "eeg",
-        "energy-data",
-        "germany",
-        "marktstammdatenregister",
-        "mastr"
-      ],
-      "license": "NOASSERTION",
-      "downloads": null,
-      "likes": 0,
-      "updatedAt": "2026-11-25T17:46:18.000Z",
+      "likes": 1,
+      "updatedAt": "2026-12-01T22:52:30.000Z",
       "modality": [
         "EEG"
       ]
@@ -997,53 +980,77 @@
       "license": "MIT",
       "downloads": null,
       "likes": 0,
-      "updatedAt": "2026-11-25T05:32:19.000Z",
+      "updatedAt": "2026-12-01T10:47:53.000Z",
       "modality": [
         "EEG"
       ]
     },
     {
-      "id": "github:Advik-Singhal/Replicate-Project",
-      "name": "Replicate-Project",
-      "owner": "Advik-Singhal",
-      "url": "https://github.com/Advik-Singhal/Replicate-Project",
+      "id": "github:Pbharathwajan/Major-project",
+      "name": "Major-project",
+      "owner": "Pbharathwajan",
+      "url": "https://github.com/Pbharathwajan/Major-project",
       "source": "github",
-      "description": "This project explores how the brain responds to human faces, animal faces, and inanimate objects by comparing averaged EEG signals. Using the Kaneshiro2015 dataset, it visualises differences in the timing and strength of these responses for one participant.",
+      "description": "Epileptic seizure detection on the UCI EEG dataset — DWT/AR/fractal features + voting ensemble (~99.1% acc), with VAE/GAN augmentation and autoencoder features.",
       "tags": [
-        "artificial-intelligence",
-        "brain-computer-interface",
-        "data-analysis",
-        "data-visualization"
+        "eeg",
+        "epilepsy",
+        "gan",
+        "generative-ai",
+        "machine-learning",
+        "seizure-detection",
+        "vae",
+        "wavelet"
       ],
       "license": null,
       "downloads": null,
-      "likes": 1,
-      "updatedAt": "2026-11-02T17:59:24.000Z",
+      "likes": 0,
+      "updatedAt": "2026-12-01T09:45:50.000Z",
       "modality": [
         "EEG"
       ]
     },
     {
-      "id": "github:JDAppleseed/Individual-Finger-Movement-Identification-From-Muse-2-EEG",
-      "name": "Individual-Finger-Movement-Identification-From-Muse-2-EEG",
-      "owner": "JDAppleseed",
-      "url": "https://github.com/JDAppleseed/Individual-Finger-Movement-Identification-From-Muse-2-EEG",
+      "id": "github:eegdash/eegdash-corpus",
+      "name": "eegdash-corpus",
+      "owner": "eegdash",
+      "url": "https://github.com/eegdash/eegdash-corpus",
       "source": "github",
-      "description": "Open-Source EEG signal decoding for real time control of a 5 finger robot hand using a highly modular and reproducible ui-based pipeline on CNN/LSTM model architecture with applications in prosthetics and general BCI research and advancement, bringing a python-based research lab…",
+      "description": "Code and records for EEGDash Corpus v0: 77 public EEG datasets (14,000+ hours) converted into a training-ready Zarr store for EEG foundation models. MLESP 2026.",
+      "tags": [
+        "brain-decoding",
+        "corpus",
+        "eeg"
+      ],
+      "license": "BSD-3-Clause",
+      "downloads": null,
+      "likes": 3,
+      "updatedAt": "2026-11-19T00:48:47.000Z",
+      "modality": [
+        "EEG"
+      ]
+    },
+    {
+      "id": "github:openmind-bci/plug",
+      "name": "plug",
+      "owner": "openmind-bci",
+      "url": "https://github.com/openmind-bci/plug",
+      "source": "github",
+      "description": "Universal EEG plug: read any headset, a replayed dataset or a synthetic signal, and stream it as standard LSL.",
       "tags": [
         "bci",
-        "cnn",
+        "biosignals",
+        "brain-computer-interface",
+        "brainflow",
         "eeg",
-        "eeg-analysis",
-        "isef",
-        "lstm",
-        "lstm-neural-networks",
-        "muse2"
+        "eeg-acquisition",
+        "lab-streaming-layer",
+        "labstreaminglayer"
       ],
-      "license": "NOASSERTION",
+      "license": "Apache-2.0",
       "downloads": null,
-      "likes": 2,
-      "updatedAt": "2026-09-21T10:59:59.000Z",
+      "likes": 0,
+      "updatedAt": "2026-11-26T18:01:04.000Z",
       "modality": [
         "EEG"
       ]

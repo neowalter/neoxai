@@ -1,0 +1,212 @@
+{
+  "date": "2026-11-30",
+  "generated_at": "2026-11-29T23:41:27.201Z",
+  "item_count": 4,
+  "types": {
+    "Project": 4
+  },
+  "highlights": [
+    {
+      "title_zh": "MOABB 修复日：置换检验漏计并列置换致 p 值偏小、FilterBankSSVEP 跨数据集串用滤波器组",
+      "title_en": "MOABB Fix Day: Missing Tied Permutations Made p-Values Too Small; FilterBankSSVEP Reused First Dataset's Bands",
+      "url": "https://github.com/NeuroTechX/moabb/pull/1373",
+      "brief": "BCI 基准之母 MOABB 单日合并 12 个修复，两条正中本 lane 主题：**#1373 `_pairedttest_exact/_random` 里置换和与观测和「计算路径不同、差一个舍入误差」——恰好并列的置换被漏计，p 值系统性偏小**：跑过 MOABB 置换检验（尤其准确率类得分）的论文/基准，显著性可能被悄悄放大，属假阳性方向的反保守错误。**#1368 FilterBankSSVEP 复用第一个数据集的滤波器组**——同进程连跑两个 SSVEP 数据集时频带错位且无告警。另有 CrossSubjectEvaluation（n_splits＋random_state）崩溃、`n_trials` 误为全局值等修复，并新增 Dzianok2022 P300 数据集。**用 MOABB 出显著性结论的团队请核对版本边界并重跑置换检验**——这是「基准框架自身出错」的又一例。"
+    },
+    {
+      "title_zh": "braindecode filterbank 丢 bads：被标坏通道滤波后「复活」当好通道用",
+      "title_en": "braindecode Filterbank Dropped Bads: Channels Marked Bad Came Back as Good After Filtering",
+      "url": "https://github.com/braindecode/braindecode/pull/1825",
+      "brief": "braindecode v2.0 审计第三波（单日约 14 提交）里最典型的一条：**#1825 `filterbank` 重建每个频带的 `info` 时把 `info[\"bads\"]` 丢了——被标坏的通道经滤波后「复活」，后续预处理与训练把它们当好通道继续用**。凡走 filterbank→下游管线的 EEG 深度模型（运动想象/睡眠分期常见），坏电极伪迹会静默混入特征；PR 附最小复现（3 通道 2000 点）。同日 **#1827 MOABBDataset 在 `first_samp≠0` 时试次整体错位**、**#1826 channels_shuffle 掩码与置换改同一 RNG 抽取**、`from_pretrained` 支持 lazy parameters。「坏通道标记在 API 边界蒸发」与本 lane 连日主题同构：**跨函数传递的元数据，处处都要断点验证**。"
+    },
+    {
+      "title_zh": "NeuroKit2 发布 AI 贡献政策：「人必须在环内」——改数值结果就是改别人的发现",
+      "title_en": "NeuroKit2 Ships an AI Contribution Policy: 'A Human Stays in the Loop' — Changing a Number Changes Someone's Finding",
+      "url": "https://github.com/neuropsychology/NeuroKit/pull/1282",
+      "brief": "生理信号工具箱 NeuroKit2 合并 **#1282：把 AI 协助政策与 AGENTS.md 移植到 master**，理由直白——「AI 模型在 dev 分支会无视 AGENTS 文件」。政策核心：**人必须在环内；AI 不得自行开 PR/issue、发评论或推送**；PR 模板新增 AI 小节且只在确实用了 AI 时填写。AGENTS.md 的立论一句话堪称本 lane 连日主题的注脚：**「NeuroKit2 是科研用生理信号处理工具箱：一个数值结果的改变就会改变人们的发现」**。结合近三日动态——MNE 修复挂 OpenAI Codex 署名审查、维护者致谢 Claude 定位 eLORETA 根因——EEG/生理信号社区的 AI 治理正从默契走向成文：**披露＋人审＋禁止自主行动**三件套。做科研软件的你可直接抄这份政策模板；审稿人也该问一句：这段预处理代码是谁写的？"
+    }
+  ],
+  "github_path": "docs/bci-cn-daily/2026-11-30.md",
+  "items": [
+    {
+      "type": "Project",
+      "level": "Advanced",
+      "title_zh": "MOABB 修复日：置换检验漏计并列置换致 p 值偏小、FilterBankSSVEP 跨数据集串用滤波器组",
+      "title_en": "MOABB Fix Day: Missing Tied Permutations Made p-Values Too Small; FilterBankSSVEP Reused First Dataset's Bands",
+      "bullets_zh": [
+        "**#1373：置换求和与观测值算法路径不同、差一个舍入误差——与观测值并列的置换被漏计，p 值系统性偏小**（准确率类得分取整后更易触发）。",
+        "**#1368：FilterBankSSVEP 复用第一个数据集的滤波器组**——同一会话跑第二个数据集时频带悄悄错位。",
+        "单日 12 提交还包括 CrossSubjectEvaluation 崩溃修复、`n_trials` 归一为逐被试计数，及新增 **Dzianok2022 Nencki-Symfonia 视觉 oddball P300 数据集**。"
+      ],
+      "bullets_en": [
+        "#1373: permuted sums and the observed sum are computed along different paths, differ by rounding error — permutations tying with the observed value dropped out of the count, making p-values systematically too small (accuracy scores, being quantized, trigger it most).",
+        "#1368: FilterBankSSVEP reused the first dataset's filter bands, so a second dataset in the same session silently got misaligned frequency bands.",
+        "The 12-commit day also fixed a CrossSubjectEvaluation crash (n_splits + random_state), normalised n_trials to per-subject counts and added the Dzianok2022 Nencki-Symfonia visual oddball P300 dataset."
+      ],
+      "url": "https://github.com/NeuroTechX/moabb/pull/1373",
+      "published": "2026-11-29T02:33:00Z",
+      "source": "github",
+      "language": "en",
+      "brief": "BCI 基准之母 MOABB 单日合并 12 个修复，两条正中本 lane 主题：**#1373 `_pairedttest_exact/_random` 里置换和与观测和「计算路径不同、差一个舍入误差」——恰好并列的置换被漏计，p 值系统性偏小**：跑过 MOABB 置换检验（尤其准确率类得分）的论文/基准，显著性可能被悄悄放大，属假阳性方向的反保守错误。**#1368 FilterBankSSVEP 复用第一个数据集的滤波器组**——同进程连跑两个 SSVEP 数据集时频带错位且无告警。另有 CrossSubjectEvaluation（n_splits＋random_state）崩溃、`n_trials` 误为全局值等修复，并新增 Dzianok2022 P300 数据集。**用 MOABB 出显著性结论的团队请核对版本边界并重跑置换检验**——这是「基准框架自身出错」的又一例。",
+      "brief_en": "MOABB's 12-commit fix day: #1373 tied permutations dropped out due to a rounding-error path difference, making p-values systematically too small (anti-conservative); #1368 FilterBankSSVEP reused the first dataset's filter bands. Plus crash fixes and a new Dzianok2022 P300 dataset.",
+      "tags": [
+        "moabb",
+        "permutation-test",
+        "p-value",
+        "ssvep",
+        "silent-failure"
+      ],
+      "raw_excerpt": "PR #1373 body: \"`_pairedttest_exact` and `_pairedttest_random` compare the permuted sums (`perms @ data`) with the observed sum… differ by rounding error and a permutation that ties with the observed sum can fall just below it. Tied permutations then drop out of the count and the p-value is too small.\"; commit 03af6138e6: \"Fix FilterBankSSVEP reusing the first dataset's filter bands (#1368)\".",
+      "fetched_at": "2026-11-30T00:55:00Z",
+      "platform": "github",
+      "content_type": "repo",
+      "upstream_id": "NeuroTechX/moabb#1373",
+      "author_handle": "neurotechx",
+      "metrics": {
+        "play": null,
+        "like": 1093,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 8,
+      "why_valuable": "置换检验漏计=假阳性方向误差；用 MOABB 出显著性结论者需按版本重跑核查。"
+    },
+    {
+      "type": "Project",
+      "level": "Advanced",
+      "title_zh": "braindecode filterbank 丢 bads：被标坏通道滤波后「复活」当好通道用",
+      "title_en": "braindecode Filterbank Dropped Bads: Channels Marked Bad Came Back as Good After Filtering",
+      "bullets_zh": [
+        "**#1825：`filterbank` 重建每个频带的 `info` 时丢掉 `info[\"bads\"]`**——坏通道的各频带不再标坏，后续步骤把它们当好通道继续用。",
+        "**#1827 MOABBDataset 在 `first_samp≠0` 时试次错位**；**#1826 channels_shuffle 的掩码与置换改由同一随机数发生器抽取**（可复现性）。",
+        "v2.0 审计第三波单日约 14 提交：`from_pretrained` 支持 lazy parameters、窗口 offset 越界显式拒绝等——静默失效逐个转成显式失败。"
+      ],
+      "bullets_en": [
+        "#1825: filterbank rebuilt each band's info and lost info[\"bads\"] — bands of a bad channel were no longer marked, so later steps treated them as good.",
+        "#1827 fixed MOABBDataset trial misalignment when first_samp is not 0; #1826 draws the channel mask and permutation from one generator for reproducibility.",
+        "The v2.0 audit's third wave (~14 commits) added lazy-parameter checkpoint loading and explicit rejection of out-of-recording window offsets — silent failures keep becoming loud ones."
+      ],
+      "url": "https://github.com/braindecode/braindecode/pull/1825",
+      "published": "2026-11-29T17:46:00Z",
+      "source": "github",
+      "language": "en",
+      "brief": "braindecode v2.0 审计第三波（单日约 14 提交）里最典型的一条：**#1825 `filterbank` 重建每个频带的 `info` 时把 `info[\"bads\"]` 丢了——被标坏的通道经滤波后「复活」，后续预处理与训练把它们当好通道继续用**。凡走 filterbank→下游管线的 EEG 深度模型（运动想象/睡眠分期常见），坏电极伪迹会静默混入特征；PR 附最小复现（3 通道 2000 点）。同日 **#1827 MOABBDataset 在 `first_samp≠0` 时试次整体错位**、**#1826 channels_shuffle 掩码与置换改同一 RNG 抽取**、`from_pretrained` 支持 lazy parameters。「坏通道标记在 API 边界蒸发」与本 lane 连日主题同构：**跨函数传递的元数据，处处都要断点验证**。",
+      "brief_en": "braindecode audit wave three: #1825 filterbank lost info['bads'] when rebuilding band infos, so bad channels silently returned as good downstream; #1827 fixed trial misalignment for nonzero first_samp; #1826 unified the RNG for channel shuffling — metadata evaporating at API boundaries again.",
+      "tags": [
+        "braindecode",
+        "filterbank",
+        "bad-channels",
+        "metadata-loss",
+        "silent-failure"
+      ],
+      "raw_excerpt": "PR #1825 body: \"`filterbank` rebuilds each band's `info` and loses `info[\"bads\"]`: the bands of a channel marked bad are no longer marked, so later steps treat them as good channels.\"; commits 2026-11-29: \"FIX MOABBDataset: keep trials in place when first_samp is not 0 (#1827)\"; \"FIX channels_shuffle: draw the channel mask and the permutation from one generator (#1826…)\".",
+      "fetched_at": "2026-11-30T00:55:00Z",
+      "platform": "github",
+      "content_type": "repo",
+      "upstream_id": "braindecode/braindecode#1825",
+      "author_handle": "braindecode",
+      "metrics": {
+        "play": null,
+        "like": 1345,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 8,
+      "why_valuable": "坏通道标记在滤波边界蒸发即伪迹静默入模；跨 API 元数据须逐段验证。"
+    },
+    {
+      "type": "Project",
+      "level": "Beginner",
+      "title_zh": "NeuroKit2 发布 AI 贡献政策：「人必须在环内」——改数值结果就是改别人的发现",
+      "title_en": "NeuroKit2 Ships an AI Contribution Policy: 'A Human Stays in the Loop' — Changing a Number Changes Someone's Finding",
+      "bullets_zh": [
+        "PR #1282 把 **AGENTS.md＋AI 协助政策**移植到 master：不让人类参与就**禁止开 PR/issue、评论或推送**。",
+        "政策一句话立论：**「NeuroKit2 是科研用生理信号工具箱——一个数值结果的改变就会改变人们的发现」**。",
+        "PR 模板同步加 AI 小节（仅用过 AI 才填）；作者吐槽「AI 模型在 dev 分支会无视 AGENTS 文件」，故政策上主分支提高可见性。"
+      ],
+      "bullets_en": [
+        "PR #1282 ports the AGENTS.md plus AI-assistance policy onto master: no opening PRs/issues, commenting or pushing without a human in the loop.",
+        "The policy's one-line rationale: \"a change to a numerical result changes people's findings\" — NeuroKit2 is a research toolbox for physiological signals.",
+        "PR templates gain AI sections (filled only when AI was used); the author notes 'AI models seem to ignore the AGENTS file in dev', hence moving it onto master for visibility."
+      ],
+      "url": "https://github.com/neuropsychology/NeuroKit/pull/1282",
+      "published": "2026-11-29T14:44:00Z",
+      "source": "github",
+      "language": "en",
+      "brief": "生理信号工具箱 NeuroKit2 合并 **#1282：把 AI 协助政策与 AGENTS.md 移植到 master**，理由直白——「AI 模型在 dev 分支会无视 AGENTS 文件」。政策核心：**人必须在环内；AI 不得自行开 PR/issue、发评论或推送**；PR 模板新增 AI 小节且只在确实用了 AI 时填写。AGENTS.md 的立论一句话堪称本 lane 连日主题的注脚：**「NeuroKit2 是科研用生理信号处理工具箱：一个数值结果的改变就会改变人们的发现」**。结合近三日动态——MNE 修复挂 OpenAI Codex 署名审查、维护者致谢 Claude 定位 eLORETA 根因——EEG/生理信号社区的 AI 治理正从默契走向成文：**披露＋人审＋禁止自主行动**三件套。做科研软件的你可直接抄这份政策模板；审稿人也该问一句：这段预处理代码是谁写的？",
+      "brief_en": "NeuroKit2 ported its AI policy and AGENTS.md onto master (#1282): a human stays in the loop, no autonomous PRs/issues/comments/pushes; rationale — 'a change to a numerical result changes people's findings'. Disclosure-plus-human-review governance arrives in neuro-signal software.",
+      "tags": [
+        "ai-policy",
+        "governance",
+        "neurokit",
+        "agents-md",
+        "open-source"
+      ],
+      "raw_excerpt": "PR #1282: \"Port the ai policy to master such that it is more visible… AI models seem to ignore the AGENTS file in dev.\"; AGENTS.md: \"NeuroKit2 is a Python toolbox for physiological signal processing used in research: a change to a numerical result changes people's findings. … **A human stays in the loop.** Do not open PRs or issues, post comments, or push on your own.\"",
+      "fetched_at": "2026-11-30T00:55:00Z",
+      "platform": "github",
+      "content_type": "repo",
+      "upstream_id": "neuropsychology/NeuroKit#1282",
+      "author_handle": "neuropsychology",
+      "metrics": {
+        "play": null,
+        "like": 2441,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 7,
+      "why_valuable": "科研信号库成文 AI 三件套（披露＋人审＋禁自主），政策模板可直接抄。"
+    },
+    {
+      "type": "Project",
+      "level": "Intermediate",
+      "title_zh": "开源八通道脑电 YuEEG 公开 Rev G 打样与台架测试全套：原理图到嘉立创 SMT 贴片文件齐了",
+      "title_en": "Open-Source 8-Channel EEG YuEEG Publishes Full Rev G Fabrication & Bench-Test Docs: Schematic to JLCPCB SMT Files",
+      "bullets_zh": [
+        "11-29 提交「Document Rev G fabrication and bench testing」一次性入库 **26 个文件**：嘉立创 SMT 贴片审查件（MAIN/DISPLAY BOM＋CPL REVIEW.csv）与打样/台架测试文档。",
+        "**ADS1299＋ESP32-S3、八通道湿电极，70×80mm 四层板**；隔离 USB CDC 与 Wi-Fi UDP 双输出，「首次打样验证选 Rev G 主板即可」。",
+        "182 星中文开源硬件：从原理图到**可直接下单贴片**的完整链条，国内自制 EEG 设备的最低门槛路径。"
+      ],
+      "bullets_en": [
+        "The Nov 29 commit 'Document Rev G fabrication and bench testing' lands 26 files at once: JLCPCB SMT review artifacts (MAIN/DISPLAY BOM + CPL REVIEW.csv) plus fab and bench-test docs.",
+        "ADS1299 + ESP32-S3, eight wet-electrode channels on a 70x80 mm four-layer board; isolated USB CDC and Wi-Fi UDP outputs — 'for first prototyping just pick the Rev G mainboard'.",
+        "182-star Chinese open hardware: a complete schematic-to-orderable-SMT chain, the lowest-threshold route to building your own EEG device domestically."
+      ],
+      "url": "https://github.com/YuTaoV5/YuEEG/commit/107b1b0e55",
+      "published": "2026-11-29T12:56:00Z",
+      "source": "github",
+      "language": "zh",
+      "brief": "中文开源硬件 **YuEEG**（八通道 ADS1299＋ESP32-S3 湿电极脑电，70×80mm 四层板、隔离 USB CDC＋Wi-Fi UDP）11-29 一次性公开 **Rev G 打样与台架测试全套资料：26 个文件含嘉立创 SMT 贴片审查件（BOM/CPL REVIEW.csv）**——意味着按仓库清单可直接在嘉立创下单「PCB＋贴片一条龙」，不用自己焊 QFN。README 明确「首次打样验证 ADS1299 和 ESP32-S3，选 Rev G 主板即可；屏幕/充电副板可后补」。对国内想做自采 EEG 的实验室/个人：这是**从原理图到贴片的完整可复现路径**（182 星），比零散教程可靠得多。注意：湿电极与 ADS1299 右腿驱动接法需按文档调试，医用场景另走注册。",
+      "brief_en": "Chinese open hardware YuEEG (8-ch ADS1299 + ESP32-S3 wet-electrode EEG) published full Rev G fabrication and bench-test docs — 26 files including JLCPCB SMT review artifacts, so boards can be ordered fully assembled; a complete schematic-to-fab path for DIY EEG labs.",
+      "tags": [
+        "eeg-hardware",
+        "ads1299",
+        "esp32",
+        "open-hardware",
+        "jlcpcb"
+      ],
+      "raw_excerpt": "Commit 107b1b0e55 (2026-11-29): \"Document Rev G fabrication and bench testing\", 26 files incl. hardware/YuEEG_8CH_RevG/jlc_smt_review/{MAIN,DISPLAY}_{BOM,CPL}_REVIEW.csv; README: \"YuEEG 使用 ADS1299 和 ESP32-S3 采集八通道湿电极信号，支持隔离 USB CDC 和 Wi-Fi UDP。首次打样验证…选 Rev G 主板即可。\"",
+      "fetched_at": "2026-11-30T00:55:00Z",
+      "platform": "github",
+      "content_type": "repo",
+      "upstream_id": "YuTaoV5/YuEEG@107b1b0e55",
+      "author_handle": "YuTaoV5",
+      "metrics": {
+        "play": null,
+        "like": 182,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 7,
+      "why_valuable": "原理图到嘉立创贴片一条龙，自制八通道脑电的最低门槛中文路径。"
+    }
+  ],
+  "stats": {
+    "fetched": 132,
+    "prefiltered": 96,
+    "llm_rows": 20,
+    "kept": 4,
+    "llm_failed": false,
+    "llm_skipped_batches": 0,
+    "conflicts_dropped": 0
+  }
+}
