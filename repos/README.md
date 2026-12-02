@@ -2,7 +2,7 @@
 
 Open-source **BCI / EEG / agent** GitHub projects whose authors were contacted through neoxai outreach. This folder is a **link + metadata** catalog for [neox-ai.com](https://neox-ai.com). We do **not** vendor their source trees.
 
-Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **600** entries after batch53.
+Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **611** entries after batch54.
 
 | Repo | Author | Description | Last push | Stars |
 | --- | --- | --- | --- | --- |
@@ -606,3 +606,14 @@ Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.co
 | [EEG-motor-imagery-calibration](https://github.com/samikshasain03/EEG-motor-imagery-calibration) | @samikshasain03 | Cross-participant left versus right motor-imagery decoding on PhysioNet, with a few-sho... | 2026-12-01 | 1 |
 | [EEG-Motor-Imagery-Smart-Home-Control](https://github.com/tanishaladde30/EEG-Motor-Imagery-Smart-Home-Control) | @tanishaladde30 | Leakage-aware left/right and four-class motor-imagery experiments with cross-session, c... | 2026-12-01 | 1 |
 | [leaf-eeg](https://github.com/yyds-8686/leaf-eeg) | @yyds-8686 | Experiment code for a four-channel accuracy-resource study of EEG foundation models ver... | 2026-12-01 | 2 |
+| [NEUC231-Final-Project](https://github.com/ABehal2020/NEUC231-Final-Project) | @ABehal2020 | Held-out ECoG finger-flexion decoding on BCI Competition IV Dataset 4, comparing GRU, F... | 2026-12-02 | 1 |
+| [Muse-S-EEG-prep](https://github.com/Drorhaz/Muse-S-EEG-prep) | @Drorhaz | Modular Muse S (Mind Monitor) preprocessing: rate checks, artifact flagging, rank-aware... | 2026-12-02 | 1 |
+| [NeuroLens](https://github.com/Hero-Sphinx/NeuroLens) | @Hero-Sphinx | Browser EEG viewer over BrainFlow and WebSocket, with a CSP+LDA motor-imagery decoder t... | 2026-12-01 | 1 |
+| [motor-imagery-eeg](https://github.com/Hoda-Magdy/motor-imagery-eeg) | @Hoda-Magdy | Cross-validated CSP+LDA motor-imagery pipeline on EEGMMIDB, comparing mu, beta and join... | 2026-12-02 | 1 |
+| [P6-EEGMMIDB-Research](https://github.com/Qussai-BME/P6-EEGMMIDB-Research) | @Qussai-BME | Full-cohort EEGMMIDB study of whether decoder accuracy predicts simulated pick-and-plac... | 2026-12-02 | 1 |
+| [brainwave-coding](https://github.com/Sungeun02/brainwave-coding) | @Sungeun02 | One-channel occipital SSVEP coding system that uses FBCCA to enter short English comman... | 2026-12-02 | 1 |
+| [same-movement-different-past](https://github.com/abrikruger/same-movement-different-past) | @abrikruger | BR41N.IO ECoG hand-pose study separating coarse cortical movement history from fine ges... | 2026-12-02 | 1 |
+| [alcmaeon-one](https://github.com/alcmaeon-labs/alcmaeon-one) | @alcmaeon-labs | Eight-channel wireless ADS1299 EEG/EMG/ECG board with measured rev 0.7 noise, BLE strea... | 2026-12-02 | 2 |
+| [mind-to-move](https://github.com/bektassh1-oss/mind-to-move) | @bektassh1-oss | Prerecorded PhysioNet motor-imagery classifier that selects CSP models on a held-out su... | 2026-11-22 | 1 |
+| [jamica](https://github.com/snesmaeili/jamica) | @snesmaeili | JAX implementation of AMICA for EEG, with MNE-Python integration and Fortran AMICA 1.7 ... | 2026-12-02 | 7 |
+| [cyberether-eeg](https://github.com/tellmore/cyberether-eeg) | @tellmore | CyberEther plugin for browsing BrainVision EEG with sleep and ERP montages, derivations... | 2026-12-02 | 1 |

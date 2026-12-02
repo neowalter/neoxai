@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-01T22:57:50Z",
+  "generatedAt": "2026-12-02T22:57:59Z",
   "sort": "contactedAt,id",
   "purpose": "GitHub repos of builders contacted via neoxai outreach \u2014 link + metadata for neox-ai.com",
-  "count": 600,
+  "count": 611,
   "sources": [
     {
       "id": "github",
       "ok": true,
-      "count": 600
+      "count": 611
     }
   ],
   "items": [
@@ -20241,6 +20241,383 @@
         "contactedAt": "2026-12-02",
         "batch": "batch53",
         "contactedAuthor": "yyds-8686"
+      }
+    },
+    {
+      "id": "github:ABehal2020/NEUC231-Final-Project",
+      "name": "NEUC231-Final-Project",
+      "owner": "ABehal2020",
+      "author": "ABehal2020",
+      "url": "https://github.com/ABehal2020/NEUC231-Final-Project",
+      "homepage": null,
+      "source": "github",
+      "description": "Held-out ECoG finger-flexion decoding on BCI Competition IV Dataset 4, comparing GRU, FingerFlex and ridge in offline and causal finger-selection tasks.",
+      "language": "Jupyter Notebook",
+      "license": null,
+      "stars": 1,
+      "forks": 0,
+      "topics": [],
+      "tags": [],
+      "createdAt": "2026-12-02T12:07:25Z",
+      "updatedAt": "2026-12-02T22:53:23Z",
+      "pushedAt": "2026-12-02T12:09:18Z",
+      "archived": false,
+      "outreach": {
+        "contactedAt": "2026-12-03",
+        "batch": "batch54",
+        "contactedAuthor": "ABehal2020"
+      }
+    },
+    {
+      "id": "github:Drorhaz/Muse-S-EEG-prep",
+      "name": "Muse-S-EEG-prep",
+      "owner": "Drorhaz",
+      "author": "Drorhaz",
+      "url": "https://github.com/Drorhaz/Muse-S-EEG-prep",
+      "homepage": null,
+      "source": "github",
+      "description": "Modular Muse S (Mind Monitor) preprocessing: rate checks, artifact flagging, rank-aware ICA blink removal and per-band export.",
+      "language": "Python",
+      "license": null,
+      "stars": 1,
+      "forks": 0,
+      "topics": [
+        "eeg",
+        "ica",
+        "mne-python",
+        "muse",
+        "neuroscience",
+        "signal-processing"
+      ],
+      "tags": [
+        "eeg",
+        "ica",
+        "mne-python",
+        "muse",
+        "neuroscience",
+        "signal-processing"
+      ],
+      "createdAt": "2026-12-02T20:09:12Z",
+      "updatedAt": "2026-12-02T22:53:11Z",
+      "pushedAt": "2026-12-02T20:09:19Z",
+      "archived": false,
+      "outreach": {
+        "contactedAt": "2026-12-03",
+        "batch": "batch54",
+        "contactedAuthor": "Drorhaz"
+      }
+    },
+    {
+      "id": "github:Hero-Sphinx/NeuroLens",
+      "name": "NeuroLens",
+      "owner": "Hero-Sphinx",
+      "author": "Hero-Sphinx",
+      "url": "https://github.com/Hero-Sphinx/NeuroLens",
+      "homepage": null,
+      "source": "github",
+      "description": "Browser EEG viewer over BrainFlow and WebSocket, with a CSP+LDA motor-imagery decoder tested on held-out PhysioNet runs.",
+      "language": "Python",
+      "license": null,
+      "stars": 1,
+      "forks": 0,
+      "topics": [
+        "bci",
+        "brain-computer-interface",
+        "eeg",
+        "fastapi",
+        "mne",
+        "neuroscience",
+        "neurotechnology",
+        "python",
+        "signal-processing"
+      ],
+      "tags": [
+        "bci",
+        "brain-computer-interface",
+        "eeg",
+        "fastapi",
+        "mne",
+        "neuroscience",
+        "neurotechnology",
+        "python",
+        "signal-processing"
+      ],
+      "createdAt": "2026-11-29T23:00:20Z",
+      "updatedAt": "2026-12-02T22:53:29Z",
+      "pushedAt": "2026-12-01T18:07:11Z",
+      "archived": false,
+      "outreach": {
+        "contactedAt": "2026-12-03",
+        "batch": "batch54",
+        "contactedAuthor": "Hero-Sphinx"
+      }
+    },
+    {
+      "id": "github:Hoda-Magdy/motor-imagery-eeg",
+      "name": "motor-imagery-eeg",
+      "owner": "Hoda-Magdy",
+      "author": "Hoda-Magdy",
+      "url": "https://github.com/Hoda-Magdy/motor-imagery-eeg",
+      "homepage": null,
+      "source": "github",
+      "description": "Cross-validated CSP+LDA motor-imagery pipeline on EEGMMIDB, comparing mu, beta and joint bands and reporting class-imbalance-aware scores.",
+      "language": "Python",
+      "license": "MIT",
+      "stars": 1,
+      "forks": 0,
+      "topics": [],
+      "tags": [],
+      "createdAt": "2026-12-02T18:05:18Z",
+      "updatedAt": "2026-12-02T22:53:00Z",
+      "pushedAt": "2026-12-02T18:05:33Z",
+      "archived": false,
+      "outreach": {
+        "contactedAt": "2026-12-03",
+        "batch": "batch54",
+        "contactedAuthor": "Hoda-Magdy"
+      }
+    },
+    {
+      "id": "github:Qussai-BME/P6-EEGMMIDB-Research",
+      "name": "P6-EEGMMIDB-Research",
+      "owner": "Qussai-BME",
+      "author": "Qussai-BME",
+      "url": "https://github.com/Qussai-BME/P6-EEGMMIDB-Research",
+      "homepage": null,
+      "source": "github",
+      "description": "Full-cohort EEGMMIDB study of whether decoder accuracy predicts simulated pick-and-place utility under confidence gating.",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "stars": 1,
+      "forks": 0,
+      "topics": [],
+      "tags": [],
+      "createdAt": "2026-12-02T18:13:56Z",
+      "updatedAt": "2026-12-02T22:52:54Z",
+      "pushedAt": "2026-12-02T20:48:10Z",
+      "archived": false,
+      "outreach": {
+        "contactedAt": "2026-12-03",
+        "batch": "batch54",
+        "contactedAuthor": "Qussai-BME"
+      }
+    },
+    {
+      "id": "github:Sungeun02/brainwave-coding",
+      "name": "brainwave-coding",
+      "owner": "Sungeun02",
+      "author": "Sungeun02",
+      "url": "https://github.com/Sungeun02/brainwave-coding",
+      "homepage": null,
+      "source": "github",
+      "description": "One-channel occipital SSVEP coding system that uses FBCCA to enter short English commands and choose between two AI-generated Python programs.",
+      "language": "Python",
+      "license": null,
+      "stars": 1,
+      "forks": 0,
+      "topics": [
+        "assistive-technology",
+        "bci",
+        "brain-computer-interface",
+        "capstone-project",
+        "claude-api",
+        "eeg",
+        "fbcca",
+        "pygame",
+        "python",
+        "signal-processing",
+        "ssvep"
+      ],
+      "tags": [
+        "assistive-technology",
+        "bci",
+        "brain-computer-interface",
+        "capstone-project",
+        "claude-api",
+        "eeg",
+        "fbcca",
+        "pygame",
+        "python",
+        "signal-processing",
+        "ssvep"
+      ],
+      "createdAt": "2026-07-08T12:13:16Z",
+      "updatedAt": "2026-12-02T22:53:18Z",
+      "pushedAt": "2026-12-02T10:11:35Z",
+      "archived": false,
+      "outreach": {
+        "contactedAt": "2026-12-03",
+        "batch": "batch54",
+        "contactedAuthor": "Sungeun02"
+      }
+    },
+    {
+      "id": "github:abrikruger/same-movement-different-past",
+      "name": "same-movement-different-past",
+      "owner": "abrikruger",
+      "author": "abrikruger",
+      "url": "https://github.com/abrikruger/same-movement-different-past",
+      "homepage": null,
+      "source": "github",
+      "description": "BR41N.IO ECoG hand-pose study separating coarse cortical movement history from fine gesture identity left in glove posture.",
+      "language": "Python",
+      "license": null,
+      "stars": 1,
+      "forks": 0,
+      "topics": [],
+      "tags": [],
+      "createdAt": "2026-12-02T00:33:03Z",
+      "updatedAt": "2026-12-02T22:53:06Z",
+      "pushedAt": "2026-12-02T00:33:10Z",
+      "archived": false,
+      "outreach": {
+        "contactedAt": "2026-12-03",
+        "batch": "batch54",
+        "contactedAuthor": "abrikruger"
+      }
+    },
+    {
+      "id": "github:alcmaeon-labs/alcmaeon-one",
+      "name": "alcmaeon-one",
+      "owner": "alcmaeon-labs",
+      "author": "alcmaeon-labs",
+      "url": "https://github.com/alcmaeon-labs/alcmaeon-one",
+      "homepage": null,
+      "source": "github",
+      "description": "Eight-channel wireless ADS1299 EEG/EMG/ECG board with measured rev 0.7 noise, BLE streaming tests, and daisy-chain expansion for 16 channels.",
+      "language": null,
+      "license": null,
+      "stars": 2,
+      "forks": 0,
+      "topics": [
+        "ads1299",
+        "biosignals",
+        "eeg",
+        "emg",
+        "esp32",
+        "open-hardware"
+      ],
+      "tags": [
+        "ads1299",
+        "biosignals",
+        "eeg",
+        "emg",
+        "esp32",
+        "open-hardware"
+      ],
+      "createdAt": "2026-12-02T22:16:40Z",
+      "updatedAt": "2026-12-02T22:53:45Z",
+      "pushedAt": "2026-12-02T22:24:15Z",
+      "archived": false,
+      "outreach": {
+        "contactedAt": "2026-12-03",
+        "batch": "batch54",
+        "contactedAuthor": "alcmaeon-labs"
+      }
+    },
+    {
+      "id": "github:bektassh1-oss/mind-to-move",
+      "name": "mind-to-move",
+      "owner": "bektassh1-oss",
+      "author": "bektassh1-oss",
+      "url": "https://github.com/bektassh1-oss/mind-to-move",
+      "homepage": null,
+      "source": "github",
+      "description": "Prerecorded PhysioNet motor-imagery classifier that selects CSP models on a held-out subject and reports a confidence-gated NO ACTION tradeoff.",
+      "language": "Jupyter Notebook",
+      "license": null,
+      "stars": 1,
+      "forks": 0,
+      "topics": [],
+      "tags": [],
+      "createdAt": "2026-11-22T19:33:21Z",
+      "updatedAt": "2026-12-02T22:53:50Z",
+      "pushedAt": "2026-11-22T19:35:27Z",
+      "archived": false,
+      "outreach": {
+        "contactedAt": "2026-12-03",
+        "batch": "batch54",
+        "contactedAuthor": "bektassh1-oss"
+      }
+    },
+    {
+      "id": "github:snesmaeili/jamica",
+      "name": "jamica",
+      "owner": "snesmaeili",
+      "author": "snesmaeili",
+      "url": "https://github.com/snesmaeili/jamica",
+      "homepage": "https://snesmaeili.github.io/jamica/",
+      "source": "github",
+      "description": "JAX implementation of AMICA for EEG, with MNE-Python integration and Fortran AMICA 1.7 numerical validation on single-model fits.",
+      "language": "Python",
+      "license": "BSD-3-Clause",
+      "stars": 7,
+      "forks": 2,
+      "topics": [
+        "eeg",
+        "ica",
+        "meg",
+        "mne-python",
+        "neuroscience",
+        "signal-processing"
+      ],
+      "tags": [
+        "eeg",
+        "ica",
+        "meg",
+        "mne-python",
+        "neuroscience",
+        "signal-processing"
+      ],
+      "createdAt": "2025-09-18T01:34:44Z",
+      "updatedAt": "2026-12-02T22:53:40Z",
+      "pushedAt": "2026-12-02T20:45:09Z",
+      "archived": false,
+      "outreach": {
+        "contactedAt": "2026-12-03",
+        "batch": "batch54",
+        "contactedAuthor": "snesmaeili"
+      }
+    },
+    {
+      "id": "github:tellmore/cyberether-eeg",
+      "name": "cyberether-eeg",
+      "owner": "tellmore",
+      "author": "tellmore",
+      "url": "https://github.com/tellmore/cyberether-eeg",
+      "homepage": null,
+      "source": "github",
+      "description": "CyberEther plugin for browsing BrainVision EEG with sleep and ERP montages, derivations, and multitaper spectral waterfalls.",
+      "language": "C++",
+      "license": "MIT",
+      "stars": 1,
+      "forks": 0,
+      "topics": [
+        "brainvision",
+        "cyberether",
+        "eeg",
+        "erp",
+        "neuroscience",
+        "sdr",
+        "sleep"
+      ],
+      "tags": [
+        "brainvision",
+        "cyberether",
+        "eeg",
+        "erp",
+        "neuroscience",
+        "sdr",
+        "sleep"
+      ],
+      "createdAt": "2026-12-02T18:18:44Z",
+      "updatedAt": "2026-12-02T22:53:34Z",
+      "pushedAt": "2026-12-02T18:59:05Z",
+      "archived": false,
+      "outreach": {
+        "contactedAt": "2026-12-03",
+        "batch": "batch54",
+        "contactedAuthor": "tellmore"
       }
     }
   ]
