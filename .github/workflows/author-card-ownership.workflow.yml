@@ -2,15 +2,15 @@ name: Author card ownership
 
 on:
   pull_request:
-    paths:
-      - "repos/cards/**"
+    types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
   contents: read
   pull-requests: read
 
 jobs:
-  check:
+  author-card-ownership:
+    name: author-card-ownership
     runs-on: ubuntu-latest
     steps:
       - name: Check out pull request
