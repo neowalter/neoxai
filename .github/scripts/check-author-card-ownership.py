@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
-"""Allow a PR to change repos/cards/<owner>/<repo>.md only if the PR author
-owns that GitHub repository or is listed in its .neox-ai.yml editors list.
+"""Gate pull requests to the public hub.
+
+A repository owner (or a login listed in that repository's .neox-ai.yml
+editors list) may change only their own repos/cards/<owner>/<repo>.md file.
+
+Hub maintainers (neowalter, dependabot, and github-actions) may change any
+path, including delisting a card. Everyone else is denied if they touch
+another person's card, the card template, catalog files, README, datasets,
+methods, workflows, or any other hub path.
 
 This is the hub-side check described at https://neox-ai.com/repos/maintainers/.
-The website does not run that check. Admins delist cards; they do not edit
-someone else's author file through this workflow.
+The website does not run that check and has no write API for cards.
 """
 
 from __future__ import annotations
@@ -27,6 +33,17 @@ SKIP_PATHS = {
     "repos/cards/README.md",
     "repos/cards/_template.md",
 }
+
+# Only these actors may change hub files other than their own author card.
+HUB_MAINTAINERS = {
+    "neowalter",
+    "dependabot[bot]",
+    "github-actions[bot]",
+}
+
+
+def is_hub_maintainer(actor: str) -> bool:
+    return actor.lower() in {name.lower() for name in HUB_MAINTAINERS}
 API = "https://api.github.com"
 RAW = "https://raw.githubusercontent.com"
 
@@ -206,8 +223,9 @@ def allowed(actor: str, owner: str, repo: str) -> tuple[bool, str]:
 
 def check_file(path: str, actor: str) -> None:
     if path in SKIP_PATHS:
-        print(f"skip hub file {path}")
-        return
+        fail(
+            f"{path}: only a hub maintainer may change the card template or cards README"
+        )
     lowered = path.lower()
     if lowered.startswith("repos/cards/") and lowered.endswith(".md") and path not in SKIP_PATHS:
         if path != lowered:
@@ -244,12 +262,20 @@ def main() -> None:
     if not actor or not base or not head:
         fail("PR_AUTHOR, BASE_SHA, and HEAD_SHA must be set")
     files = changed_files(base, head)
-    card_files = [path for path in files if path.startswith("repos/cards/")]
-    if not card_files:
-        print("no repos/cards changes")
-        return
     print(f"PR author: {actor}")
-    for path in card_files:
+    if is_hub_maintainer(actor):
+        print(f"hub maintainer {actor}: {len(files)} file(s) allowed")
+        return
+    if not files:
+        print("no file changes")
+        return
+    for path in files:
+        if path in SKIP_PATHS or not path.startswith("repos/cards/"):
+            fail(
+                f"{path}: only a hub maintainer may change this path. "
+                "Outside maintainers may change only their own "
+                "repos/cards/<owner>/<repo>.md file"
+            )
         check_file(path, actor)
     print("author-card ownership: ok")
 
