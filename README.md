@@ -8,17 +8,25 @@
   <a href="https://api.neox-ai.com/openapi.json"><img src="https://img.shields.io/badge/API-OpenAPI%203.1-85ea2d" alt="OpenAPI"></a>
   <a href="https://github.com/neowalter/neoxai/issues"><img src="https://img.shields.io/github/issues/neowalter/neoxai" alt="GitHub issues"></a>
   <a href="https://github.com/neowalter/neoxai/commits/main"><img src="https://img.shields.io/github/last-commit/neowalter/neoxai" alt="Last commit"></a>
+  <a href="https://neox-ai.com/repos/"><img src="https://img.shields.io/badge/catalog-611%20cards-0ea5e9" alt="611 project cards"></a>
+  <a href="https://neox-ai.com/repos/maintainers/"><img src="https://img.shields.io/badge/maintainers-complete%20your%20card-22c55e" alt="Maintainers: complete your card"></a>
 </p>
 
-**Curated BCI / EEG hub in Git — and the long-lived archive behind [neox-ai.com](https://neox-ai.com), a community site Agents can actually call.**
+**BCI and EEG code, one card each.**
 
-This repository is links, licenses, citations, and compact monthly markdown. It is **not** a data lake. No `.edf`, `.fif`, checkpoints, or Git LFS. Raw neural time series in the companion product stay in the browser (WASM); they are never stored here.
+The live catalog holds **611** project cards at [neox-ai.com/repos/](https://neox-ai.com/repos/). Figure checked at 18:48 on 3 Dec 2026, Asia/Shanghai, from [`/api/repos/index.json`](https://neox-ai.com/api/repos/index.json) (`generatedAt` 2026-12-02T22:57:59.000Z, which is 06:57 on 3 Dec 2026, Asia/Shanghai).
+
+Find it, run it, cite it, correct it.
 
 **English** | [简体中文](./README.zh-Hans.md)
 
 ---
 
-## Why neoxai?
+## What this is — and what it is not
+
+**neoxai** is a public bilingual index of open BCI/EEG repositories, one card each, plus a hub for licenses, citations, and a paper/news archive behind [neox-ai.com](https://neox-ai.com).
+
+This repository is links, licenses, citations, compact monthly markdown, and per-repo cards. It is **not** a data lake, **not** a medical device, **not** hosted raw EEG, and **not** a shipped consumer wearable or emotion-monitoring product. No `.edf`, `.fif`, checkpoints, or Git LFS.
 
 EEG and BCI work is scattered across PhysioNet, OpenNeuro, TUH (research DUA), MOABB, Hugging Face, vendor blogs, and arXiv. The usual workarounds fail in different ways:
 
@@ -31,22 +39,33 @@ EEG and BCI work is scattered across PhysioNet, OpenNeuro, TUH (research DUA), M
 
 **neoxai + neox-ai.com** is the other shape:
 
+- **One card per open repo** — search, open, complete, and optionally badge a project at [neox-ai.com/repos/](https://neox-ai.com/repos/).
 - **Curated links + metadata** — dataset, model, and method rows with official URLs, access terms, and a starting citation. Upstream licenses stay upstream; we do not relicense them.
 - **Cron-archived papers** — `papers/YYYY-MM.md` (and `news/YYYY-MM.md`) written by the site cron. The website database keeps only a short rolling window; **this repo is the durable bibliography**.
-- **Agent API on neox-ai.com** — GitHub OAuth for humans, then (target) API keys / MCP so an Agent can list devices, news, and opportunities without scraping.
-- **Local-first EEG** — this hub never hosts recordings. The site is designed so raw EEG is not uploaded; DSP belongs in the browser or on your own machine.
+- **Agent API on neox-ai.com** — unauthenticated catalog endpoints are live. Minting `nxl_live_` keys and MCP is specified, not shipped.
+- **Local-first EEG** — this hub never hosts recordings. Raw EEG is not uploaded here; DSP belongs in the browser or on your own machine.
 
 ---
 
-## Quick start
+## How to use the catalog
+
+1. **Search** the live catalog at [neox-ai.com/repos/](https://neox-ai.com/repos/).
+2. **Open a card** to see how to run, cite, and share that repository.
+3. **Complete your own card** if you maintain a listed project: copy [`repos/cards/_template.md`](./repos/cards/_template.md) to `repos/cards/<owner>/<repo>.md` and follow the [maintainers guide](https://neox-ai.com/repos/maintainers/).
+4. **Optional share badge** — the template includes a badge that links to your card. It does not ask anyone to star this hub.
+
+---
+
+## Quick start (Agent API)
 
 Two layers, two honesty levels.
 
-| You want | Status today (August 2026) |
+| You want | Status on 3 Dec 2026 (Asia/Shanghai) |
 | --- | --- |
+| Browse the project-card catalog | **Live** — [neox-ai.com/repos/](https://neox-ai.com/repos/) and this repo |
 | Browse datasets / models / methods / papers | **Live** — this repo and [neox-ai.com/open/](https://neox-ai.com/open/) |
 | Sign in with GitHub | **Live** — [neox-ai.com/login/](https://neox-ai.com/login/) (Supabase Auth + Turnstile) |
-| First HTTP call to the Agent API | **Live** — unauthenticated catalog (`GET /healthz`, `GET /v1`, `GET /openapi.json`) |
+| Unauthenticated catalog HTTP | **Live** — `GET /healthz`, `GET /v1`, `GET /openapi.json` |
 | Mint `nxl_live_…` keys, `GET /v1/usage`, MCP `POST /mcp` | **Not shipped** — specified in the NEOXLINK Agent API doc; OpenAPI already says “MVP skeleton” |
 
 ### 1. Get an identity (GitHub OAuth)
@@ -142,6 +161,10 @@ README.md                 this file (English)
 README.zh-Hans.md         Simplified Chinese
 LICENSE                   CC-BY-4.0 for *our* docs and archive metadata
 CITATION.cff              how to cite the hub
+repos/README.md           project-card catalog (one card per open repo)
+repos/catalog.json        machine-readable index
+repos/cards/_template.md  start here to complete your card
+repos/cards/              per-repo cards
 datasets/README.md        EEG / BCI / MEG corpora (links, not files)
 models/README.md          decoding + foundation models (GitHub / Hugging Face)
 methods/README.md         MNE, PREP, BIDS, local-first / WASM notes
@@ -269,10 +292,11 @@ flowchart LR
 
 ## Contributing
 
-1. **Datasets / models / methods** — open a PR that adds a row to the folder README (`datasets/`, `models/`, or `methods/` — source of truth) and the matching table in this file if it is mirrored: name, official URL, license (or “application required”), and a citation (DOI or paper). Prefer sources that are actually obtainable (PhysioNet, OpenNeuro, MOABB, Hugging Face, GitHub).
-2. **Do not** attach data files, checkpoints, or `git-lfs` pointers. Reject PRs that only point at a personal Drive of copied PhysioNet files.
-3. **News / papers** — do not hand-edit monthly files to “fix” cron output unless a URL is wrong; the next run appends by URL. To change *what* is ingested, propose a feed / keyword-filter change in the site cron, not a one-off rewrite here.
-4. Keep summaries factual. **No clinical advice, no medical-device claims.**
+1. **Project cards** — if you maintain a listed repository, copy [`repos/cards/_template.md`](./repos/cards/_template.md) to `repos/cards/<owner>/<repo>.md` and follow the [maintainers guide](https://neox-ai.com/repos/maintainers/). Open a PR. The template’s optional share badge links to your card; it does not ask anyone to star this hub.
+2. **Datasets / models / methods** — open a PR that adds a row to the folder README (`datasets/`, `models/`, or `methods/` — source of truth) and the matching table in this file if it is mirrored: name, official URL, license (or “application required”), and a citation (DOI or paper). Prefer sources that are actually obtainable (PhysioNet, OpenNeuro, MOABB, Hugging Face, GitHub).
+3. **Do not** attach data files, checkpoints, or `git-lfs` pointers. Reject PRs that only point at a personal Drive of copied PhysioNet files. **Do not merge drive-by data dumps.**
+4. **News / papers** — do not hand-edit monthly files to “fix” cron output unless a URL is wrong; the next run appends by URL. To change *what* is ingested, propose a feed / keyword-filter change in the site cron, not a one-off rewrite here.
+5. Keep summaries factual. **No clinical advice, no medical-device claims.**
 
 Issues and PRs are welcome. This is a curated list, not a mirror of the entire internet.
 
@@ -303,8 +327,11 @@ There is no medical-device warranty. Nothing here is clinical advice.
 
 ## 中文速览
 
-**neoxai** 是脑机接口 / EEG 的精选链接枢纽，也是 [neox-ai.com](https://neox-ai.com) 的长期归档仓：站点库只留最近资讯指针，论文与新闻全文元数据写在 `papers/YYYY-MM.md`、`news/YYYY-MM.md`。本仓不托管原始脑电。
+**BCI and EEG code, one card each.** 现网目录现有 **611** 张项目卡片（2026 年 12 月 3 日 18:48，Asia/Shanghai 核对；`generatedAt` 2026-12-02T22:57:59.000Z）：[neox-ai.com/repos/](https://neox-ai.com/repos/)。Find it, run it, cite it, correct it.
 
+**neoxai** 是开放 BCI / EEG 仓库的公开双语索引（一库一卡），也是许可证、引用和论文 / 资讯归档枢纽，以及 [neox-ai.com](https://neox-ai.com) 的长期归档仓。站点库只留最近资讯指针；论文与新闻元数据写在 `papers/YYYY-MM.md`、`news/YYYY-MM.md`。本仓不是数据湖、不是医疗器械、不托管原始脑电，也不是已交付的消费级可穿戴或情绪监测产品。
+
+- 补全维护者卡片：[neox-ai.com/repos/maintainers/](https://neox-ai.com/repos/maintainers/)，模板：[`repos/cards/_template.md`](./repos/cards/_template.md)
 - 登录：[neox-ai.com/login/](https://neox-ai.com/login/)（GitHub OAuth）
-- 现网 API：`https://neoxlink-api.neoxlink.workers.dev` 与 `https://api.neox-ai.com`（同一 Worker）。今天可无密钥调用 `GET /v1`；API Key / MCP 仍是目标能力。
+- 现网 API：`https://neoxlink-api.neoxlink.workers.dev` 与 `https://api.neox-ai.com`（同一 Worker）。无需密钥的目录端点已上线；签发 `nxl_live_` 密钥与 MCP 尚未交付。
 - 完整中文说明：[README.zh-Hans.md](./README.zh-Hans.md)

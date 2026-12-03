@@ -8,17 +8,25 @@
   <a href="https://api.neox-ai.com/openapi.json"><img src="https://img.shields.io/badge/API-OpenAPI%203.1-85ea2d" alt="OpenAPI"></a>
   <a href="https://github.com/neowalter/neoxai/issues"><img src="https://img.shields.io/github/issues/neowalter/neoxai" alt="GitHub issues"></a>
   <a href="https://github.com/neowalter/neoxai/commits/main"><img src="https://img.shields.io/github/last-commit/neowalter/neoxai" alt="Last commit"></a>
+  <a href="https://neox-ai.com/repos/"><img src="https://img.shields.io/badge/catalog-611%20cards-0ea5e9" alt="611 张项目卡片"></a>
+  <a href="https://neox-ai.com/repos/maintainers/"><img src="https://img.shields.io/badge/maintainers-complete%20your%20card-22c55e" alt="维护者：补全你的卡片"></a>
 </p>
 
-**Git 里的精选 BCI / EEG 枢纽，也是 [neox-ai.com](https://neox-ai.com) 背后可被 Agent 调用的长期归档。**
+**BCI and EEG code, one card each.**
 
-本仓库只有链接、许可、引用和紧凑的按月 Markdown。**不是数据湖。** 没有 `.edf`、`.fif`、权重文件或 Git LFS。配套产品里的原始神经时序留在浏览器（WASM），不会进本仓。
+现网目录现有 **611** 张项目卡片，见 [neox-ai.com/repos/](https://neox-ai.com/repos/)。数字于 2026 年 12 月 3 日 18:48（Asia/Shanghai）从 [`/api/repos/index.json`](https://neox-ai.com/api/repos/index.json) 核对（`generatedAt` 2026-12-02T22:57:59.000Z，即 2026 年 12 月 3 日 06:57，Asia/Shanghai）。
+
+Find it, run it, cite it, correct it.
 
 [English](./README.md) | **简体中文**
 
 ---
 
-## 为什么是 neoxai？
+## 这是什么，不是什么
+
+**neoxai** 是开放 BCI / EEG 仓库的公开双语索引（一库一卡），也是许可证、引用和论文 / 资讯归档枢纽，以及 [neox-ai.com](https://neox-ai.com) 背后的长期归档。
+
+本仓库只有链接、许可、引用、紧凑的按月 Markdown，以及按仓库划分的卡片。**不是数据湖，不是医疗器械，不托管原始脑电，也不是已交付的消费级可穿戴或情绪监测产品。** 没有 `.edf`、`.fif`、权重文件或 Git LFS。
 
 EEG / BCI 资源散落在 PhysioNet、OpenNeuro、TUH（研究 DUA）、MOABB、Hugging Face、厂商博客和 arXiv。常见权宜之计会在不同地方翻车：
 
@@ -31,22 +39,33 @@ EEG / BCI 资源散落在 PhysioNet、OpenNeuro、TUH（研究 DUA）、MOABB、
 
 **neoxai + neox-ai.com** 是另一种形状：
 
+- **一库一卡** — 在 [neox-ai.com/repos/](https://neox-ai.com/repos/) 搜索、打开、补全，并可选择为项目加上分享徽章。
 - **精选链接 + 元数据** — 数据集、模型、方法行带官方 URL、获取条件、起始引用。上游许可仍归上游，我们不重新授权。
 - **定时归档论文** — `papers/YYYY-MM.md`（以及 `news/YYYY-MM.md`）由站点 cron 写入。站点数据库只留短滚动窗口；**本仓才是耐久书目**。
-- **neox-ai.com 上的 Agent API** — 人类走 GitHub OAuth，目标形态下再用 API Key / MCP，让 Agent 列出设备、资讯、机会，而不去刮页面。
-- **本地优先的 EEG** — 本枢纽不托管记录。站点设计上不上传原始 EEG；DSP 属于浏览器或你自己的机器。
+- **neox-ai.com 上的 Agent API** — 无需密钥的目录端点已上线。签发 `nxl_live_` 密钥与 MCP 已有规格，尚未交付。
+- **本地优先的 EEG** — 本枢纽不托管记录。这里不上传原始 EEG；DSP 属于浏览器或你自己的机器。
 
 ---
 
-## 快速开始
+## 如何使用目录
+
+1. **搜索** 现网目录：[neox-ai.com/repos/](https://neox-ai.com/repos/)。
+2. **打开一张卡片**，查看该仓库如何运行、引用和分享。
+3. **补全你自己的卡片**（若你维护其中某个项目）：把 [`repos/cards/_template.md`](./repos/cards/_template.md) 复制为 `repos/cards/<owner>/<repo>.md`，并遵循[维护者指南](https://neox-ai.com/repos/maintainers/)。
+4. **可选分享徽章** — 模板里有一枚指向你卡片的徽章，不会要求任何人给本枢纽加星。
+
+---
+
+## 快速开始（Agent API）
 
 两层能力，两档诚实。
 
-| 你想做的事 | 今天的状态（2026 年 8 月） |
+| 你想做的事 | 2026 年 12 月 3 日的状态（Asia/Shanghai） |
 | --- | --- |
+| 浏览项目卡片目录 | **已上线** — [neox-ai.com/repos/](https://neox-ai.com/repos/) 与本仓 |
 | 浏览数据集 / 模型 / 方法 / 论文 | **已上线** — 本仓与 [neox-ai.com/open/](https://neox-ai.com/open/) |
 | 用 GitHub 登录 | **已上线** — [neox-ai.com/login/](https://neox-ai.com/login/)（Supabase Auth + Turnstile） |
-| 对 Agent API 发出第一次 HTTP 调用 | **已上线** — 无需密钥的目录（`GET /healthz`、`GET /v1`、`GET /openapi.json`） |
+| 无需密钥的目录 HTTP | **已上线** — `GET /healthz`、`GET /v1`、`GET /openapi.json` |
 | 签发 `nxl_live_…`、`GET /v1/usage`、MCP `POST /mcp` | **尚未交付** — 写在 NEOXLINK Agent API 文档里；OpenAPI 已标明 “MVP skeleton” |
 
 ### 1. 取得身份（GitHub OAuth）
@@ -142,6 +161,10 @@ README.md                 英文说明（GitHub 默认）
 README.zh-Hans.md         本文件
 LICENSE                   我们撰写的文档与归档元数据：CC-BY-4.0
 CITATION.cff              如何引用本枢纽
+repos/README.md           项目卡片目录（一库一卡）
+repos/catalog.json        机读索引
+repos/cards/_template.md  补全卡片从这里开始
+repos/cards/              按仓库划分的卡片
 datasets/README.md        EEG / BCI / MEG 语料（链接，不是文件）
 models/README.md          解码与基础模型（GitHub / Hugging Face）
 methods/README.md         MNE、PREP、BIDS、本地优先 / WASM 笔记
@@ -269,10 +292,11 @@ flowchart LR
 
 ## 如何贡献
 
-1. **数据集 / 模型 / 方法** — 开 PR，在目录 README（`datasets/`、`models/` 或 `methods/`，以它们为准）加一行，若根 README 有镜像表也一并改：名称、官方 URL、许可（或「需要申请」）、引用（DOI 或论文）。优先真正能拿到的来源（PhysioNet、OpenNeuro、MOABB、Hugging Face、GitHub）。
-2. **不要**附上数据文件、checkpoint 或 `git-lfs` 指针。只指向个人网盘里搬运的 PhysioNet 副本的 PR 应拒绝。
-3. **资讯 / 论文** — 不要为了「修正」cron 输出而手改按月文件（URL 错误除外）；下次运行按 URL 追加。要改 *摄入范围*，去改站点 cron 的源 / 关键词过滤，而不是在这里一次性重写。
-4. 摘要保持事实性。**不做临床建议，不做医疗器械宣称。**
+1. **项目卡片** — 若你维护目录中的某个仓库，把 [`repos/cards/_template.md`](./repos/cards/_template.md) 复制为 `repos/cards/<owner>/<repo>.md`，并遵循[维护者指南](https://neox-ai.com/repos/maintainers/)。然后开 PR。模板里的可选分享徽章指向你的卡片，不会要求任何人给本枢纽加星。
+2. **数据集 / 模型 / 方法** — 开 PR，在目录 README（`datasets/`、`models/` 或 `methods/`，以它们为准）加一行，若根 README 有镜像表也一并改：名称、官方 URL、许可（或「需要申请」）、引用（DOI 或论文）。优先真正能拿到的来源（PhysioNet、OpenNeuro、MOABB、Hugging Face、GitHub）。
+3. **不要**附上数据文件、checkpoint 或 `git-lfs` 指针。只指向个人网盘里搬运的 PhysioNet 副本的 PR 应拒绝。**不要合并路过式的数据倾销。**
+4. **资讯 / 论文** — 不要为了「修正」cron 输出而手改按月文件（URL 错误除外）；下次运行按 URL 追加。要改 *摄入范围*，去改站点 cron 的源 / 关键词过滤，而不是在这里一次性重写。
+5. 摘要保持事实性。**不做临床建议，不做医疗器械宣称。**
 
 欢迎 Issue 和 PR。这是一份精选列表，不是整个互联网的镜像。
 
