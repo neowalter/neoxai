@@ -2,7 +2,7 @@
 
 Open-source **BCI / EEG / agent** GitHub projects whose authors were contacted through neoxai outreach. This folder is a **link + metadata** catalog for [neox-ai.com](https://neox-ai.com). We do **not** vendor their source trees.
 
-Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **611** entries after batch54.
+Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **622** entries after batch55.
 
 | Repo | Author | Description | Last push | Stars |
 | --- | --- | --- | --- | --- |
@@ -617,3 +617,14 @@ Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.co
 | [mind-to-move](https://github.com/bektassh1-oss/mind-to-move) | @bektassh1-oss | Prerecorded PhysioNet motor-imagery classifier that selects CSP models on a held-out su... | 2026-11-22 | 1 |
 | [jamica](https://github.com/snesmaeili/jamica) | @snesmaeili | JAX implementation of AMICA for EEG, with MNE-Python integration and Fortran AMICA 1.7 ... | 2026-12-02 | 7 |
 | [cyberether-eeg](https://github.com/tellmore/cyberether-eeg) | @tellmore | CyberEther plugin for browsing BrainVision EEG with sleep and ERP montages, derivations... | 2026-12-02 | 1 |
+| [synapsys](https://github.com/AtharvKashyap/synapsys) | @AtharvKashyap | SSVEP YES/NO/HELP prototype: PsychoPy flicker, Python CCA reference, on-chip C++ decode... | 2026-11-22 | 1 |
+| [snn-bci](https://github.com/BenFalken/snn-bci) | @BenFalken | Spiking decoders of movement, heard words and attempted speech: a recurrent adaptive LS... | 2026-12-03 | 1 |
+| [ear-to-scalp-eeg](https://github.com/Fantiflex/ear-to-scalp-eeg) | @Fantiflex | Leave-one-participant-out reconstruction of 29-channel scalp EEG from sparse in-ear and... | 2026-12-03 | 1 |
+| [embedded-neural-decoding](https://github.com/M1NG688/embedded-neural-decoding) | @M1NG688 | Undergraduate benchmark of nine EEG and fNIRS decoding pipelines on an ESP32-S3, report... | 2026-12-02 | 1 |
+| [thinkflow](https://github.com/amywork777/thinkflow) | @amywork777 | Visual-concept retrieval from THINGS-EEG2 with an honest 100-way evaluation, plus a con... | 2026-12-03 | 1 |
+| [frequency_online](https://github.com/hmhardandsoft/frequency_online) | @hmhardandsoft | Frequency-coded online SSVEP experiment with shared recorder, stimulator, LDA/TRCA/eTRC... | 2026-12-02 | 1 |
+| [gomuse](https://github.com/itsmostafa/gomuse) | @itsmostafa | Go tool that streams Muse 2, Muse S and Muse S Athena EEG, pulse and motion over BLE to... | 2026-11-29 | 3 |
+| [fnirs-neurofeedback-pfc](https://github.com/lucasgemal/fnirs-neurofeedback-pfc) | @lucasgemal | Real-time fNIRS neurofeedback for NIRSport2 and Aurora: mean frontal HbO, normalized to... | 2026-11-10 | 1 |
+| [ssvep-cross-participant-decoding](https://github.com/mx923/ssvep-cross-participant-decoding) | @mx923 | Cross-participant SSVEP study on Nakanishi 2015: training-free CCA versus spectral logi... | 2026-11-28 | 1 |
+| [RT-fNIRS](https://github.com/najemabdennour/RT-fNIRS) | @najemabdennour | PyQt5 desktop toolbox for acquiring, preprocessing and running real-time fNIRS neurofee... | 2026-12-02 | 1 |
+| [SSVEP_PCB](https://github.com/swissskimmilk/SSVEP_PCB) | @swissskimmilk | Four-channel BLE EEG board (ADS131M08, XIAO nRF52840) with a photodiode sampled in the ... | 2026-11-14 | 1 |
