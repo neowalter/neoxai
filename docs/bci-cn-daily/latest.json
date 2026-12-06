@@ -1,118 +1,68 @@
 {
-  "date": "2026-12-03",
-  "generated_at": "2026-12-02T23:08:57.362Z",
-  "item_count": 2,
+  "date": "2026-12-06",
+  "generated_at": "2026-12-06T06:49:05.929Z",
+  "item_count": 1,
   "types": {
-    "Project": 2
+    "Project": 1
   },
   "highlights": [
     {
-      "title_zh": "pyRiemann 修 Wasserstein 距离：秩亏协方差矩阵此前直接 ValueError/nan——EEG 试次短于通道数时人人中招",
-      "title_en": "pyRiemann Fixes the Wasserstein Distance: Rank-Deficient Covariances Used to Raise ValueError or Return NaN — Ubiquitous When EEG Epochs Are Shorter Than Channels",
-      "url": "https://github.com/pyRiemann/pyRiemann/pull/521",
-      "brief": "黎曼几何 BCI 工具箱 pyRiemann 合并 **#521：`distance_wasserstein` 对秩亏矩阵鲁棒化**——此前两个矩阵平方根遇半正定输入（特征值为 0）直接 `ValueError` 或 **nan**。这不是边角料：**EEG 试次窗口短于通道数时协方差必然秩亏**，高导联＋运动想象短试次是行业常态；用 Wasserstein/相似性度量的流水线要么崩在明处、更常见的是 nan 悄悄混进特征矩阵，直到分类器报错才回溯。修复方式克制：距离内部把特征值截零、`sqrtm` 不动，并加对易矩阵已知平方距离=2 的回归测试。**用 pyRiemann 出过论文的团队应检查所用版本边界，并对协方差做秩检查**——本 lane「静默失效」主题在流形方法上的对应物。"
-    },
-    {
-      "title_zh": "MNE：重叠相加 FIR 滤波不再让 NaN 扩散、偶数长度最小相位高通修复、正/逆算子可 save()",
-      "title_en": "MNE: Overlap-Add FIR Filtering Stops Propagating NaN, Even-Length Minimum-Phase High-Pass Fixed, and Operators Now Save",
-      "url": "https://github.com/mne-tools/mne-python/pull/14614",
-      "brief": "MNE 修复潮第四日，两条继续点名「静默失效」：**#14614 overlap-add FIR 滤波此前让 NaN 一路扩散**——含坏段的原始数据一次 `filter` 就把可用段也变成 NaN（与昨日 FFT 重采样 #14580 同族：坏样本毒化整条轨迹）；**最小相位 firwin2 高通在偶数滤波器长度下算错已修**——「能跑但滤波响应不对」的配置陷阱少一个。实用补充：**#14612 `ConductorModel`/`InverseOperator` 支持 `save()`**，大样本源分析可缓存正/逆算子、跨会话复用；聚类检验文档首次写明 **`adjacency=None` 对传感器或源数据「几乎总是错的」**——此前默认值放任空间约束形同虚设。用 MNE 长时程数据（含坏段）出过结果的建议按版本重跑滤波步骤。"
+      "title_zh": "braindecode 审计进入文档层：批量修正「docstring 里根本不存在的参数」，split() 开始接受 NumPy 数组",
+      "title_en": "braindecode's Audit Enters the Documentation Layer: Batch-Fixing 'Parameters That Don't Exist in Docstrings'; split() Now Accepts NumPy Arrays",
+      "url": "https://github.com/braindecode/braindecode/pull/1879",
+      "brief": "braindecode v2.0 审计推进到**文档与签名一致性层**：12-06 批量提交把 ContraWR/LaBraM/MLP/_FullyConnected 等模块**私有块的真实参数名写进 docstring**，并删除 `fetch_pc18_data`、LUNA 分类头「文档里存在但函数根本不接收」的幻影参数——**API 文档说谎与代码出错同属静默失效**：照文档传参只会得到被吞的 kwargs。功能侧 **#1879 `BaseConcatDataset.split` 接受 NumPy 数组/range**（此前只认 list，`np.arange` 切片习惯直接 TypeError）。另有 #1880 把「改动要小、先复用」写进 AGENTS.md——连日审计的 AI 协作守则首次成文。**值得重读你所依赖函数的真实签名**。"
     }
   ],
-  "github_path": "docs/bci-cn-daily/2026-12-03.md",
+  "github_path": "docs/bci-cn-daily/2026-12-06.md",
   "items": [
     {
       "type": "Project",
       "level": "Advanced",
-      "title_zh": "pyRiemann 修 Wasserstein 距离：秩亏协方差矩阵此前直接 ValueError/nan——EEG 试次短于通道数时人人中招",
-      "title_en": "pyRiemann Fixes the Wasserstein Distance: Rank-Deficient Covariances Used to Raise ValueError or Return NaN — Ubiquitous When EEG Epochs Are Shorter Than Channels",
+      "title_zh": "braindecode 审计进入文档层：批量修正「docstring 里根本不存在的参数」，split() 开始接受 NumPy 数组",
+      "title_en": "braindecode's Audit Enters the Documentation Layer: Batch-Fixing 'Parameters That Don't Exist in Docstrings'; split() Now Accepts NumPy Arrays",
       "bullets_zh": [
-        "**#521：`distance_wasserstein` 的两个矩阵平方根改为特征值截零**——秩亏 SPSD/HPSD 输入不再抛 `ValueError` 或返回 `nan`。",
-        "EEG 里**试次时长 < 通道数**（高导联＋短窗口的常态）协方差必为秩亏：此前距离计算静默产出 nan，污染下游切空间特征与分类。",
-        "新增对易矩阵已知平方距离（=2）的回归测试；`sqrtm` 本体未动——修复面精准。"
+        "12-06 单日约 8 提交：ContraWR/LaBraM/MLP/_FullyConnected 等**私有块真实参数名逐个写进文档**，`fetch_pc18_data` 等两处「文档里有、签名里没有」的参数删除。",
+        "**#1879 `BaseConcatDataset.split` 接受 NumPy 数组与 range**——此前只认 list，切片习惯直接 TypeError。",
+        "AGENTS.md 新增「改动要小、先复用已有实现」（#1880）——审计的 AI 协作规范同步成文。"
       ],
       "bullets_en": [
-        "#521 clips the two matrix square roots inside distance_wasserstein at zero eigenvalues, so rank-deficient SPSD/HPSD inputs no longer raise ValueError or return nan.",
-        "In EEG, epochs shorter than the channel count (the norm for high-density short-window pipelines) make covariances necessarily rank-deficient: distances silently produced nan that poisoned downstream tangent-space features and classification.",
-        "Adds a regression test with commuting rank-deficient matrices of known squared distance (=2); sqrtm itself is untouched — a surgical fix."
+        "~8 commits on Dec 6: real parameter names of private blocks (ContraWR/LaBraM/MLP/_FullyConnected) documented; two phantom parameters removed from fetch_pc18_data's docs.",
+        "#1879 lets BaseConcatDataset.split accept NumPy arrays and ranges — previously list-only, so common slicing habits raised TypeError.",
+        "AGENTS.md gains 'keep changes small, reuse what exists' (#1880) — the audit's AI-collaboration norms get written down."
       ],
-      "url": "https://github.com/pyRiemann/pyRiemann/pull/521",
-      "published": "2026-12-02T17:01:00Z",
+      "url": "https://github.com/braindecode/braindecode/pull/1879",
+      "published": "2026-12-06T01:33:00Z",
       "source": "github",
       "language": "en",
-      "brief": "黎曼几何 BCI 工具箱 pyRiemann 合并 **#521：`distance_wasserstein` 对秩亏矩阵鲁棒化**——此前两个矩阵平方根遇半正定输入（特征值为 0）直接 `ValueError` 或 **nan**。这不是边角料：**EEG 试次窗口短于通道数时协方差必然秩亏**，高导联＋运动想象短试次是行业常态；用 Wasserstein/相似性度量的流水线要么崩在明处、更常见的是 nan 悄悄混进特征矩阵，直到分类器报错才回溯。修复方式克制：距离内部把特征值截零、`sqrtm` 不动，并加对易矩阵已知平方距离=2 的回归测试。**用 pyRiemann 出过论文的团队应检查所用版本边界，并对协方差做秩检查**——本 lane「静默失效」主题在流形方法上的对应物。",
-      "brief_en": "pyRiemann #521 makes distance_wasserstein robust to rank-deficient covariances (eigenvalues clipped at zero): previously ValueError or nan — and EEG epochs shorter than channel counts are always rank-deficient, so nan silently poisoned tangent-space features. Regression test added.",
+      "brief": "braindecode v2.0 审计推进到**文档与签名一致性层**：12-06 批量提交把 ContraWR/LaBraM/MLP/_FullyConnected 等模块**私有块的真实参数名写进 docstring**，并删除 `fetch_pc18_data`、LUNA 分类头「文档里存在但函数根本不接收」的幻影参数——**API 文档说谎与代码出错同属静默失效**：照文档传参只会得到被吞的 kwargs。功能侧 **#1879 `BaseConcatDataset.split` 接受 NumPy 数组/range**（此前只认 list，`np.arange` 切片习惯直接 TypeError）。另有 #1880 把「改动要小、先复用」写进 AGENTS.md——连日审计的 AI 协作守则首次成文。**值得重读你所依赖函数的真实签名**。",
+      "brief_en": "braindecode audit wave moves to docs: batch commits name real parameters of private blocks and delete phantom docstring params (fetch_pc18_data, LUNA head); #1879 makes split() accept NumPy arrays/ranges; AGENTS.md codifies 'keep changes small'.",
       "tags": [
-        "riemannian",
-        "covariance",
-        "rank-deficient",
-        "silent-failure",
-        "pyriemann"
+        "braindecode",
+        "docstrings",
+        "api-consistency",
+        "silent-failure"
       ],
-      "raw_excerpt": "PR #521 body: \"`distance_wasserstein` now computes its two matrix square roots with eigenvalues clipped at zero, so rank-deficient SPSD/HPSD inputs no longer give a `ValueError` or `nan`. `sqrtm` itself is unchanged. Added `test_distance_wasserstein_rank_deficient`: commuting rank-deficient matrices with a known squared distance (2)\".",
-      "fetched_at": "2026-12-03T00:55:00Z",
+      "raw_excerpt": "Commits 2026-12-06: \"DOC: name the parameters ContraWR's private blocks take (#1876)\"; \"DOC: drop two parameters fetch_pc18_data does not take (#1872)\"; \"FIX: accept NumPy arrays and ranges in BaseConcatDataset.split (#1879)\"; \"DOC AGENTS.md: keep changes small and reuse what exists (#1880)\".",
+      "fetched_at": "2026-12-06T05:30:00Z",
       "platform": "github",
       "content_type": "repo",
-      "upstream_id": "pyRiemann/pyRiemann#521",
-      "author_handle": "pyRiemann",
+      "upstream_id": "braindecode/braindecode#1879",
+      "author_handle": "braindecode",
       "metrics": {
         "play": null,
-        "like": 786,
+        "like": 1350,
         "collect": null,
         "comment": null
       },
       "quality_score": 7,
-      "why_valuable": "短试次高导联必秩亏；nan 混入切空间特征的隐患需按版本回查。"
-    },
-    {
-      "type": "Project",
-      "level": "Advanced",
-      "title_zh": "MNE：重叠相加 FIR 滤波不再让 NaN 扩散、偶数长度最小相位高通修复、正/逆算子可 save()",
-      "title_en": "MNE: Overlap-Add FIR Filtering Stops Propagating NaN, Even-Length Minimum-Phase High-Pass Fixed, and Operators Now Save",
-      "bullets_zh": [
-        "**#14614：overlap-add FIR 滤波限制 NaN 传播**——此前一段坏数据会把整条滤波输出污染成 NaN（继 FFT 重采样之后的同族修复）。",
-        "**firwin2 最小相位高通在偶数滤波器长度下失效已修**——这类配置错误过去静默产出错误滤波器。",
-        "#14612 `ConductorModel`/`InverseOperator` 新增 `save()`；文档明确聚类检验 `adjacency=None`「对传感器/源数据几乎总是错的」。"
-      ],
-      "bullets_en": [
-        "#14614 limits NaN propagation in overlap-add FIR filtering — one bad segment used to poison the whole filtered output with NaN (same family as yesterday's FFT-resample fix).",
-        "Minimum-phase firwin2 high-pass filters now work with even filter lengths; such configurations previously produced silently wrong filters.",
-        "#14612 adds save() to ConductorModel and InverseOperator; docs state that adjacency=None is 'rarely right' for sensor or source data in cluster tests."
-      ],
-      "url": "https://github.com/mne-tools/mne-python/pull/14614",
-      "published": "2026-12-02T17:37:00Z",
-      "source": "github",
-      "language": "en",
-      "brief": "MNE 修复潮第四日，两条继续点名「静默失效」：**#14614 overlap-add FIR 滤波此前让 NaN 一路扩散**——含坏段的原始数据一次 `filter` 就把可用段也变成 NaN（与昨日 FFT 重采样 #14580 同族：坏样本毒化整条轨迹）；**最小相位 firwin2 高通在偶数滤波器长度下算错已修**——「能跑但滤波响应不对」的配置陷阱少一个。实用补充：**#14612 `ConductorModel`/`InverseOperator` 支持 `save()`**，大样本源分析可缓存正/逆算子、跨会话复用；聚类检验文档首次写明 **`adjacency=None` 对传感器或源数据「几乎总是错的」**——此前默认值放任空间约束形同虚设。用 MNE 长时程数据（含坏段）出过结果的建议按版本重跑滤波步骤。",
-      "brief_en": "MNE fix wave day four: #14614 stops NaN propagation in overlap-add FIR filtering (one bad segment poisoned whole outputs; sibling of yesterday's FFT-resample fix); even-length minimum-phase firwin2 high-pass corrected; #14612 adds save() for ConductorModel/InverseOperator.",
-      "tags": [
-        "mne",
-        "nan",
-        "fir-filter",
-        "overlap-add",
-        "operator-cache"
-      ],
-      "raw_excerpt": "Commits 2026-12-02: \"FIX: Limit NaN propagation during overlap-add FIR filtering (#14614)\"; \"FIX: Make minimum-phase firwin2 high-pass filters work with even filter lengths (#14…)\"; \"ENH: Add save() to ConductorModel and InverseOperator (#14612)\"; \"DOC: Say adjacency=None is rarely right for sensor or source data in cluster tests\".",
-      "fetched_at": "2026-12-03T00:55:00Z",
-      "platform": "github",
-      "content_type": "repo",
-      "upstream_id": "mne-tools/mne-python#14614",
-      "author_handle": "mne-tools",
-      "metrics": {
-        "play": null,
-        "like": 3623,
-        "collect": null,
-        "comment": null
-      },
-      "quality_score": 7,
-      "why_valuable": "坏段毒化整条滤波输出；adjacency=None 放任聚类检验失去空间约束。"
+      "why_valuable": "文档说谎也是静默失效；签名与 docstring 一致性开始被机器审计。"
     }
   ],
   "stats": {
     "fetched": 132,
     "prefiltered": 95,
     "llm_rows": 13,
-    "kept": 2,
+    "kept": 1,
     "llm_failed": false,
     "llm_skipped_batches": 0,
     "conflicts_dropped": 0
