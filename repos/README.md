@@ -2,7 +2,7 @@
 
 Open-source **BCI / EEG / agent** GitHub projects whose authors were contacted through neoxai outreach. This folder is a **link + metadata** catalog for [neox-ai.com](https://neox-ai.com). We do **not** vendor their source trees.
 
-Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **622** entries after batch55.
+Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **633** entries after batch56.
 
 | Repo | Author | Description | Last push | Stars |
 | --- | --- | --- | --- | --- |
@@ -628,3 +628,14 @@ Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.co
 | [ssvep-cross-participant-decoding](https://github.com/mx923/ssvep-cross-participant-decoding) | @mx923 | Cross-participant SSVEP study on Nakanishi 2015: training-free CCA versus spectral logi... | 2026-11-28 | 1 |
 | [RT-fNIRS](https://github.com/najemabdennour/RT-fNIRS) | @najemabdennour | PyQt5 desktop toolbox for acquiring, preprocessing and running real-time fNIRS neurofee... | 2026-12-02 | 1 |
 | [SSVEP_PCB](https://github.com/swissskimmilk/SSVEP_PCB) | @swissskimmilk | Four-channel BLE EEG board (ADS131M08, XIAO nRF52840) with a photodiode sampled in the ... | 2026-11-14 | 1 |
+| [ml-motion-artifact-removal](https://github.com/BenjaminDanker/ml-motion-artifact-removal) | @BenjaminDanker | Benchmark and denoising pipeline for fNIRS motion artifacts, comparin... | 2026-12-05 | 1 |
+| [flutter-brainflow](https://github.com/berndie/flutter-brainflow) | @berndie | Dart/Flutter FFI bindings for BrainFlow 5.23.0, with a build hook tha... | 2026-12-03 | 1 |
+| [eegdrift](https://github.com/EsmeAbha/eegdrift) | @EsmeAbha | Label-free causal Riemannian test-time adaptation for cross-session E... | 2026-12-03 | 1 |
+| [paralysis-machine-learning-pipeline](https://github.com/Gestusition/paralysis-machine-learning-pipeline) | @Gestusition | Reproducible attempted-speech decoding on the 2026 BrainGate T15 rele... | 2026-12-05 | 3 |
+| [ssvep-speller](https://github.com/gserbai/ssvep-speller) | @gserbai | SSVEP speller on the Nakanishi 2015 12-class EEG set: a shared 6–80 H... | 2026-12-04 | 1 |
+| [Cyber-BCI](https://github.com/MsCrouchley/Cyber-BCI) | @MsCrouchley | Deterministic C++20 simulator of an on-chip intracortical BCI pipelin... | 2026-12-06 | 1 |
+| [emg-keystroke-decoding](https://github.com/Schanna02/emg-keystroke-decoding) | @Schanna02 | Wrist sEMG keystroke decoding on one emg2qwerty subject, comparing si... | 2026-12-04 | 1 |
+| [ekagra](https://github.com/Thegradlew-official/ekagra) | @Thegradlew-official | Open-source 3D-printed single-channel EEG headset and focus-training... | 2026-12-06 | 2 |
+| [eeg-gsr-stress-headband](https://github.com/wcflewelling/eeg-gsr-stress-headband) | @wcflewelling | Single-electrode-pair frontal EEG and skin-conductance biofeedback he... | 2026-12-06 | 1 |
+| [leakproof](https://github.com/wshuv-o/leakproof) | @wshuv-o | Evaluation-leakage auditor for EEG and other grouped time-series spli... | 2026-12-03 | 1 |
+| [Fnir-Analysis](https://github.com/yytfjtyphoon/Fnir-Analysis) | @yytfjtyphoon | Local-first fNIRS hyperscanning tool that computes IBC and frequency-... | 2026-12-02 | 1 |
