@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-06",
+  "generated_at": "2026-12-06T06:49:05.929Z",
+  "item_count": 1,
+  "types": {
+    "Project": 1
+  },
+  "highlights": [
+    {
+      "title_zh": "braindecode 审计进入文档层：批量修正「docstring 里根本不存在的参数」，split() 开始接受 NumPy 数组",
+      "title_en": "braindecode's Audit Enters the Documentation Layer: Batch-Fixing 'Parameters That Don't Exist in Docstrings'; split() Now Accepts NumPy Arrays",
+      "url": "https://github.com/braindecode/braindecode/pull/1879",
+      "brief": "braindecode v2.0 审计推进到**文档与签名一致性层**：12-06 批量提交把 ContraWR/LaBraM/MLP/_FullyConnected 等模块**私有块的真实参数名写进 docstring**，并删除 `fetch_pc18_data`、LUNA 分类头「文档里存在但函数根本不接收」的幻影参数——**API 文档说谎与代码出错同属静默失效**：照文档传参只会得到被吞的 kwargs。功能侧 **#1879 `BaseConcatDataset.split` 接受 NumPy 数组/range**（此前只认 list，`np.arange` 切片习惯直接 TypeError）。另有 #1880 把「改动要小、先复用」写进 AGENTS.md——连日审计的 AI 协作守则首次成文。**值得重读你所依赖函数的真实签名**。"
+    }
+  ],
+  "github_path": "docs/bci-cn-daily/2026-12-06.md",
+  "items": [
+    {
+      "type": "Project",
+      "level": "Advanced",
+      "title_zh": "braindecode 审计进入文档层：批量修正「docstring 里根本不存在的参数」，split() 开始接受 NumPy 数组",
+      "title_en": "braindecode's Audit Enters the Documentation Layer: Batch-Fixing 'Parameters That Don't Exist in Docstrings'; split() Now Accepts NumPy Arrays",
+      "bullets_zh": [
+        "12-06 单日约 8 提交：ContraWR/LaBraM/MLP/_FullyConnected 等**私有块真实参数名逐个写进文档**，`fetch_pc18_data` 等两处「文档里有、签名里没有」的参数删除。",
+        "**#1879 `BaseConcatDataset.split` 接受 NumPy 数组与 range**——此前只认 list，切片习惯直接 TypeError。",
+        "AGENTS.md 新增「改动要小、先复用已有实现」（#1880）——审计的 AI 协作规范同步成文。"
+      ],
+      "bullets_en": [
+        "~8 commits on Dec 6: real parameter names of private blocks (ContraWR/LaBraM/MLP/_FullyConnected) documented; two phantom parameters removed from fetch_pc18_data's docs.",
+        "#1879 lets BaseConcatDataset.split accept NumPy arrays and ranges — previously list-only, so common slicing habits raised TypeError.",
+        "AGENTS.md gains 'keep changes small, reuse what exists' (#1880) — the audit's AI-collaboration norms get written down."
+      ],
+      "url": "https://github.com/braindecode/braindecode/pull/1879",
+      "published": "2026-12-06T01:33:00Z",
+      "source": "github",
+      "language": "en",
+      "brief": "braindecode v2.0 审计推进到**文档与签名一致性层**：12-06 批量提交把 ContraWR/LaBraM/MLP/_FullyConnected 等模块**私有块的真实参数名写进 docstring**，并删除 `fetch_pc18_data`、LUNA 分类头「文档里存在但函数根本不接收」的幻影参数——**API 文档说谎与代码出错同属静默失效**：照文档传参只会得到被吞的 kwargs。功能侧 **#1879 `BaseConcatDataset.split` 接受 NumPy 数组/range**（此前只认 list，`np.arange` 切片习惯直接 TypeError）。另有 #1880 把「改动要小、先复用」写进 AGENTS.md——连日审计的 AI 协作守则首次成文。**值得重读你所依赖函数的真实签名**。",
+      "brief_en": "braindecode audit wave moves to docs: batch commits name real parameters of private blocks and delete phantom docstring params (fetch_pc18_data, LUNA head); #1879 makes split() accept NumPy arrays/ranges; AGENTS.md codifies 'keep changes small'.",
+      "tags": [
+        "braindecode",
+        "docstrings",
+        "api-consistency",
+        "silent-failure"
+      ],
+      "raw_excerpt": "Commits 2026-12-06: \"DOC: name the parameters ContraWR's private blocks take (#1876)\"; \"DOC: drop two parameters fetch_pc18_data does not take (#1872)\"; \"FIX: accept NumPy arrays and ranges in BaseConcatDataset.split (#1879)\"; \"DOC AGENTS.md: keep changes small and reuse what exists (#1880)\".",
+      "fetched_at": "2026-12-06T05:30:00Z",
+      "platform": "github",
+      "content_type": "repo",
+      "upstream_id": "braindecode/braindecode#1879",
+      "author_handle": "braindecode",
+      "metrics": {
+        "play": null,
+        "like": 1350,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 7,
+      "why_valuable": "文档说谎也是静默失效；签名与 docstring 一致性开始被机器审计。"
+    }
+  ],
+  "stats": {
+    "fetched": 132,
+    "prefiltered": 95,
+    "llm_rows": 13,
+    "kept": 1,
+    "llm_failed": false,
+    "llm_skipped_batches": 0,
+    "conflicts_dropped": 0
+  }
+}
