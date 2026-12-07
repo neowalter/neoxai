@@ -2,7 +2,7 @@
 
 Open-source **BCI / EEG / agent** GitHub projects whose authors were contacted through neoxai outreach. This folder is a **link + metadata** catalog for [neox-ai.com](https://neox-ai.com). We do **not** vendor their source trees.
 
-Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **633** entries after batch56.
+Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **645** entries after batch57.
 
 | Repo | Author | Description | Last push | Stars |
 | --- | --- | --- | --- | --- |
@@ -639,3 +639,15 @@ Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.co
 | [eeg-gsr-stress-headband](https://github.com/wcflewelling/eeg-gsr-stress-headband) | @wcflewelling | Single-electrode-pair frontal EEG and skin-conductance biofeedback he... | 2026-12-06 | 1 |
 | [leakproof](https://github.com/wshuv-o/leakproof) | @wshuv-o | Evaluation-leakage auditor for EEG and other grouped time-series spli... | 2026-12-03 | 1 |
 | [Fnir-Analysis](https://github.com/yytfjtyphoon/Fnir-Analysis) | @yytfjtyphoon | Local-first fNIRS hyperscanning tool that computes IBC and frequency-... | 2026-12-02 | 1 |
+| [PILOT-SSVEP](https://github.com/123jc-hu/PILOT-SSVEP) | @123jc-hu | Code for PILOT: population stimulus priors as plug-in teachers for ca... | 2026-12-06 | 1 |
+| [BCI-leakage-audit](https://github.com/anasshwahen442-code/BCI-leakage-audit) | @anasshwahen442-code | Leakage-aware evaluation of motor-imagery EEG decoding on MOABB, comp... | 2026-12-06 | 1 |
+| [FPGA-SSVEP-Wheelchair](https://github.com/DBW051333/FPGA-SSVEP-Wheelchair) | @DBW051333 | FPGA brain-controlled wheelchair prototype on a Gowin GW5AT-60B: five... | 2026-12-05 | 1 |
+| [EEG](https://github.com/eliaslehner/EEG) | @eliaslehner | Bachelor-thesis web visual-analytics framework for EEG motor imagery:... | 2026-12-07 | 1 |
+| [eeg-mcp](https://github.com/emeelkaa/eeg-mcp) | @emeelkaa | MCP server that lets Claude analyze EEG recordings: EDF loading, freq... | 2026-12-06 | 2 |
+| [BCI_PROJECT](https://github.com/hae-wwn/BCI_PROJECT) | @hae-wwn | 26 Fall BCI seminar project: one GUI for Unicorn Hybrid Black left/ri... | 2026-12-07 | 1 |
+| [EEG-agent](https://github.com/Jahani-dev/EEG-agent) | @Jahani-dev | LLM agent for EEG analysis with MNE-Python tools, automated evals, an... | 2026-12-02 | 1 |
+| [forceloop-bci](https://github.com/JP-Mendez/forceloop-bci) | @JP-Mendez | Browser neuroprosthesis simulator for grip transfer and delayed force... | 2026-12-07 | 1 |
+| [nexus](https://github.com/kushwahaamar-dev/nexus) | @kushwahaamar-dev | Rice Datathon 2026 NeuroTrack solution for cross-subject motor-imager... | 2026-12-07 | 1 |
+| [BCI](https://github.com/LeoWH08/BCI) | @LeoWH08 | Semester BCI project in which recorded motor-imagery EEG selects an o... | 2026-12-07 | 1 |
+| [gtec-unicorn_studio](https://github.com/myunghyunj/gtec-unicorn_studio) | @myunghyunj | Cross-platform 8-channel 250 Hz EEG studio for the g.tec Unicorn Hybr... | 2026-12-07 | 1 |
+| [cross-subject-eeg](https://github.com/ShreyasxAnand/cross-subject-eeg) | @ShreyasxAnand | CS230 project that simulates virtual EEG subjects to diagnose, adapt... | 2026-12-05 | 2 |
