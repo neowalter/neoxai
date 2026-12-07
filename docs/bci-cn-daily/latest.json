@@ -1,167 +1,118 @@
 {
-  "date": "2026-12-07",
-  "generated_at": "2026-12-06T22:16:49.839Z",
-  "item_count": 3,
+  "date": "2026-12-08",
+  "generated_at": "2026-12-07T22:50:03.398Z",
+  "item_count": 2,
   "types": {
-    "Project": 3
+    "Project": 2
   },
   "highlights": [
     {
-      "title_zh": "antropy 修复 EEG 特征双坑：Hjorth 导数整数溢出、Petrosian 分形维丢符号——广泛使用的熵特征此前静默出错",
-      "title_en": "antropy Fixes Two EEG Feature Traps: Integer Overflow in Hjorth Derivatives and Sign Loss in Petrosian Dimension — Widely Used Entropy Features Had Been Silently Wrong",
-      "url": "https://github.com/raphaelvallat/antropy/pull/57",
-      "brief": "EEG 熵与复杂度库 antropy（`entropy_*`/`hjorth` 被大量中文 EEG 论文直接调用）合并两条**静默失效级修复**：**#57 `hjorth` 的 mobility/complexity 用差分计算，整型输入（int16 采集数据直传是常态）发生整数溢出——特征值变垃圾但形状不变、不报错**；#56 Petrosian 分形维同类「整型＋差分」路径丢导数符号。这类错误的杀伤力在于**下游完全无感**：分类器照跑、论文照发，直到有人转 float64 才发现结果对不上。**凡用原始 int16 数据直接喂 antropy/自研特征库出过结论的研究，建议统一在入口强制 `astype(float64)` 并抽查历史结果**——本 lane「静默失效」主题第 N 次在特征层复现。"
+      "title_zh": "braindecode 数据层审计：TUHEvents 事件挂错导联、TUH「仅年份」目录被静默跳过、双极通道镜像修复",
+      "title_en": "braindecode Data-Layer Audit: TUHEvents Events Attached to Wrong Electrodes, Year-Only TUH Folders Silently Skipped, Bipolar Mirroring Fixed",
+      "url": "https://github.com/braindecode/braindecode/pull/1886",
+      "brief": "braindecode v2.0 审计从文档层推进到**数据装载层**，三条都砸在大语料的正确性上：**TUHEvents 的通道事件此前按默认名匹配电极、而非其 TCP 导联**——用 TUH 事件做标注/监督学习的模型，标签与电极可能整体错位；**#1886 TUH v2.0.1 存在「仅年份」命名的会话目录，解析失败即被静默跳过**——训练集无声缺块、复现数字对不上；#1887 对称性增广不镜像双极通道电极（增广悄悄失真）。另有传感器旋转未知通道显式报错＋大小写不敏感匹配。**凡用 TUH/TUHEvents 出过结果：核对样本数与官方清单、检查事件-电极映射**——本 lane「静默失效」主题在数据层的又一例。"
     },
     {
-      "title_zh": "Eelbrain 修复：Pipeline 里 depth=0.8 的深度加权被静默丢弃——源定位偏差方向可预期却无人察觉",
-      "title_en": "Eelbrain Fix: Depth Weighting Silently Dropped at depth=0.8 in Pipeline — a Predictable Source-Localization Bias Nobody Noticed",
-      "url": "https://github.com/Eelbrain/Eelbrain/pull/296",
-      "brief": "Eelbrain（MEG/EEG 大规模回归建模主工具）修复一条典型**配置静默失效**：**#296 `Pipeline` 组装逆算子时把 `depth=0.8` 的深度加权丢掉**——深度加权正是为补偿「深部源投影到头皮衰减快、幅值被低估」而设；加权丢失后**深部 ROI 的效应量系统性偏小**，做跨条件比较时会稳定地「看不见海马/脑岛一类深部结构」，而一切运行正常、无警告。这与本 lane 连日点名的 MNE `adjacency=None`、braindecode 幻影参数同族：**用户写在配置里的意图没有被执行**。用 Eelbrain Pipeline＋深度加权出过源空间结论的，建议直接构造 `InverseOperator` 复核一遍关键对比。"
-    },
-    {
-      "title_zh": "eeg-mcp：让 Claude 等大模型用自然语言分析 EDF——脑电接入 MCP 工具层的第一步",
-      "title_en": "eeg-mcp: Letting LLMs Like Claude Analyze EDF in Natural Language — EEG's First Step into the MCP Tool Layer",
-      "url": "https://github.com/emeelkaa/eeg-mcp",
-      "brief": "新仓 **eeg-mcp** 把 EDF 脑电分析包成 MCP server：LLM（Claude 等）获得「列文件→查元数据→算频段功率→找异常段→画频谱图」的工具集，**由模型自主编排调用链回答自然语言问题**。体量小但踩在节点上：**MCP 已成神经影像/电生理工具接入 agent 的事实标准接口**（FSL、Brain Imaging Data 等相继出 MCP server），而本 lane 三日连看 NeuroKit2「人必须在环内」、braindecode AGENTS.md——**治理与接入同时发生**。对国内团队的现实问题：①让模型直接读原始电生理数据的权限边界与脱敏；②异常段检测的工具输出如何标注不确定性。建议以只读沙箱＋数据集白名单方式试用，勿直连临床库。"
+      "title_zh": "MNE 匿名化修复：机器码十六进制解码出错、HPI/处理配置里的标识符此前漏脱敏、daysback 溢出",
+      "title_en": "MNE Anonymization Fixes: Machine-ID Hex Decoding, HPI/Processing Config IDs Previously Left Un-anonymized, and daysback Overflow",
+      "url": "https://github.com/mne-tools/mne-python/pull/14640",
+      "brief": "MNE 匿名化工具链（`anonymize_info`，BIDS de-identify 流程的地基）合并两条**合规级修复**：**#14640 `get_machid` 十六进制解码出错，且 HPI/处理配置里的标识符此前不在脱敏范围**——意味着按官方流程「已匿名化」的文件仍可能残留设备侧 ID；**#14656 daysback（日期回拨）溢出**使去标识文件的日期静默错乱。这与本周中文政策线（国家级数据中心筹建、数据底座标准）正面对撞：**共享前的脱敏本身若有洞，伦理批件与审查都拦不住**。建议：①用旧版 MNE 匿名化后对外共享过的数据集，按版本边界重跑脱敏并 diff；②发布前抽查 `hpi_meas`/`proc_history` 字段残留。"
     }
   ],
-  "github_path": "docs/bci-cn-daily/2026-12-07.md",
+  "github_path": "docs/bci-cn-daily/2026-12-08.md",
   "items": [
     {
       "type": "Project",
-      "level": "Intermediate",
-      "title_zh": "antropy 修复 EEG 特征双坑：Hjorth 导数整数溢出、Petrosian 分形维丢符号——广泛使用的熵特征此前静默出错",
-      "title_en": "antropy Fixes Two EEG Feature Traps: Integer Overflow in Hjorth Derivatives and Sign Loss in Petrosian Dimension — Widely Used Entropy Features Had Been Silently Wrong",
-      "bullets_zh": [
-        "**#57：Hjorth 参数导数在整数输入下溢出**——activity/mobility/complexity 是 EEG 文献最常用特征，int16 原始数据直接算出垃圾值且不报错。",
-        "**#56：Petrosian 分形维未保留整数导数符号**——同一族「整型输入＋差分」的静默错误。",
-        "#63 允许 NumPy 标量入参；修复均带回归测试。"
-      ],
-      "bullets_en": [
-        "#57: Hjorth derivatives overflowed on integer input — activity/mobility/complexity are among the most-used EEG features; int16 raw data silently produced garbage.",
-        "#56: Petrosian fractal dimension failed to preserve derivative signs for integer arrays — same family of silent 'integer + differencing' errors.",
-        "#63 accepts NumPy scalars; both fixes ship with regression tests."
-      ],
-      "url": "https://github.com/raphaelvallat/antropy/pull/57",
-      "published": "2026-12-06T15:04:00Z",
-      "source": "github",
-      "language": "en",
-      "brief": "EEG 熵与复杂度库 antropy（`entropy_*`/`hjorth` 被大量中文 EEG 论文直接调用）合并两条**静默失效级修复**：**#57 `hjorth` 的 mobility/complexity 用差分计算，整型输入（int16 采集数据直传是常态）发生整数溢出——特征值变垃圾但形状不变、不报错**；#56 Petrosian 分形维同类「整型＋差分」路径丢导数符号。这类错误的杀伤力在于**下游完全无感**：分类器照跑、论文照发，直到有人转 float64 才发现结果对不上。**凡用原始 int16 数据直接喂 antropy/自研特征库出过结论的研究，建议统一在入口强制 `astype(float64)` 并抽查历史结果**——本 lane「静默失效」主题第 N 次在特征层复现。",
-      "brief_en": "antropy ships silent-failure fixes: #57 Hjorth derivatives overflowed on integer (int16) input — mobility/complexity became garbage without error; #56 Petrosian dimension lost derivative signs for int arrays. Force float64 at feature entry and re-check published results.",
-      "tags": [
-        "eeg-features",
-        "integer-overflow",
-        "hjorth",
-        "silent-failure",
-        "antropy"
-      ],
-      "raw_excerpt": "Commits 2026-12-06: \"Prevent integer overflow in Hjorth derivatives (#57)\"; \"Preserve integer derivative signs in Petrosian dimension (#56)\"; \"Allow NumPy scalar values in entropy and Hjorth functions (#63)\".",
-      "fetched_at": "2026-12-07T00:55:00Z",
-      "platform": "github",
-      "content_type": "repo",
-      "upstream_id": "raphaelvallat/antropy#57",
-      "author_handle": "raphaelvallat",
-      "metrics": {
-        "play": null,
-        "like": 387,
-        "collect": null,
-        "comment": null
-      },
-      "quality_score": 8,
-      "why_valuable": "Hjorth/Petrosian 是 EEG 文献标配特征；int16 直喂即静默出垃圾。"
-    },
-    {
-      "type": "Project",
       "level": "Advanced",
-      "title_zh": "Eelbrain 修复：Pipeline 里 depth=0.8 的深度加权被静默丢弃——源定位偏差方向可预期却无人察觉",
-      "title_en": "Eelbrain Fix: Depth Weighting Silently Dropped at depth=0.8 in Pipeline — a Predictable Source-Localization Bias Nobody Noticed",
+      "title_zh": "braindecode 数据层审计：TUHEvents 事件挂错导联、TUH「仅年份」目录被静默跳过、双极通道镜像修复",
+      "title_en": "braindecode Data-Layer Audit: TUHEvents Events Attached to Wrong Electrodes, Year-Only TUH Folders Silently Skipped, Bipolar Mirroring Fixed",
       "bullets_zh": [
-        "**#296：`Pipeline` 在 `inv(depth=0.8)` 配置下丢失深度加权**——深部源增益被系统性压低，且无任何提示。",
-        "同日 #29x API 放宽：NCRF 不再强制 `inv=''`（显式传感器空间请求）。",
-        "Eelbrain 是 MEG/EEG 回归建模（LMM/NCRF）主工具之一——配置管道丢参数属「配置静默失效」族。"
+        "**#188x TUHEvents：通道事件要挂到其 TCP 导联对应的电极**——此前按默认名匹配，事件与电极错位。",
+        "**#1886 TUH v2.0.1「仅年份」会话目录解析失败被静默跳过**——语料无声缺一块；ChannelsSymmetry 双极通道镜像同步修复（#1887）。",
+        "传感器旋转对未知通道改为显式报错＋大小写不敏感匹配；窗口超试次长度直接 raise。"
       ],
       "bullets_en": [
-        "#296: Pipeline dropped the depth weighting when configured with inv(depth=0.8) — deep-source gains were systematically suppressed, silently.",
-        "Same day an API relaxation stopped requiring inv='' for NCRF (explicit sensor-space requests).",
-        "Eelbrain is a mainstay for MEG/EEG regression modeling (LMM/NCRF); a config pipeline dropping parameters belongs to the 'silent configuration failure' family."
+        "#188x: TUHEvents now attaches channel events to the electrodes of their TCP derivation — previously name-matched against defaults, misaligning events and electrodes.",
+        "#1886 year-only v2.0.1 session folders in TUH failed to parse and were silently skipped; ChannelsSymmetry now mirrors bipolar channels' electrodes (#1887).",
+        "Sensor rotation raises on unknown channels with case-insensitive name matching; oversized windows raise instead of misbehaving."
       ],
-      "url": "https://github.com/Eelbrain/Eelbrain/pull/296",
-      "published": "2026-12-06T13:11:00Z",
+      "url": "https://github.com/braindecode/braindecode/pull/1886",
+      "published": "2026-12-07T08:38:00Z",
       "source": "github",
       "language": "en",
-      "brief": "Eelbrain（MEG/EEG 大规模回归建模主工具）修复一条典型**配置静默失效**：**#296 `Pipeline` 组装逆算子时把 `depth=0.8` 的深度加权丢掉**——深度加权正是为补偿「深部源投影到头皮衰减快、幅值被低估」而设；加权丢失后**深部 ROI 的效应量系统性偏小**，做跨条件比较时会稳定地「看不见海马/脑岛一类深部结构」，而一切运行正常、无警告。这与本 lane 连日点名的 MNE `adjacency=None`、braindecode 幻影参数同族：**用户写在配置里的意图没有被执行**。用 Eelbrain Pipeline＋深度加权出过源空间结论的，建议直接构造 `InverseOperator` 复核一遍关键对比。",
-      "brief_en": "Eelbrain #296: Pipeline silently dropped depth weighting configured via inv(depth=0.8), systematically suppressing deep-source gains — same 'configuration intent not executed' family as this lane's running silent-failure series.",
+      "brief": "braindecode v2.0 审计从文档层推进到**数据装载层**，三条都砸在大语料的正确性上：**TUHEvents 的通道事件此前按默认名匹配电极、而非其 TCP 导联**——用 TUH 事件做标注/监督学习的模型，标签与电极可能整体错位；**#1886 TUH v2.0.1 存在「仅年份」命名的会话目录，解析失败即被静默跳过**——训练集无声缺块、复现数字对不上；#1887 对称性增广不镜像双极通道电极（增广悄悄失真）。另有传感器旋转未知通道显式报错＋大小写不敏感匹配。**凡用 TUH/TUHEvents 出过结果：核对样本数与官方清单、检查事件-电极映射**——本 lane「静默失效」主题在数据层的又一例。",
+      "brief_en": "braindecode data-layer audit: TUHEvents channel events now attach to their TCP derivation's electrodes (previously misaligned); year-only v2.0.1 TUH folders were silently skipped (#1886); bipolar channels now mirrored in symmetry augmentation (#1887).",
       "tags": [
-        "eelbrain",
-        "depth-weighting",
-        "source-localization",
+        "tuh",
+        "data-loading",
         "silent-failure",
-        "meg"
+        "braindecode",
+        "label-alignment"
       ],
-      "raw_excerpt": "Commits 2026-12-06: \"FIX Pipeline: inv with depth=0.8 losing the depth weighting (#296)\"; \"API: Don't require `inv=''` for NCRF (and other explicit sensor space requests) (#29…)\".",
-      "fetched_at": "2026-12-07T00:55:00Z",
+      "raw_excerpt": "Commits 2026-12-07: \"FIX TUHEvents: attach channel events to the electrodes of their TCP derivation (#188…)\"; \"FIX TUH: parse year-only v2.0.1 session folders (#1886)\"; \"FIX ChannelsSymmetry: mirror the electrodes of bipolar channels (#1887)\"; \"FIX: sensors rotation rejects unknown channels and matches names case-insensitively\".",
+      "fetched_at": "2026-12-08T00:55:00Z",
       "platform": "github",
       "content_type": "repo",
-      "upstream_id": "Eelbrain/Eelbrain#296",
-      "author_handle": "Eelbrain",
+      "upstream_id": "braindecode/braindecode#1886",
+      "author_handle": "braindecode",
       "metrics": {
         "play": null,
-        "like": 90,
+        "like": 1350,
         "collect": null,
         "comment": null
       },
       "quality_score": 7,
-      "why_valuable": "深部源增益被静默压低；配置意图未执行且无警告。"
+      "why_valuable": "TUH 事件-电极错位＋目录静默跳过；大语料标签完整性需回查。"
     },
     {
       "type": "Project",
-      "level": "Beginner",
-      "title_zh": "eeg-mcp：让 Claude 等大模型用自然语言分析 EDF——脑电接入 MCP 工具层的第一步",
-      "title_en": "eeg-mcp: Letting LLMs Like Claude Analyze EDF in Natural Language — EEG's First Step into the MCP Tool Layer",
+      "level": "Intermediate",
+      "title_zh": "MNE 匿名化修复：机器码十六进制解码出错、HPI/处理配置里的标识符此前漏脱敏、daysback 溢出",
+      "title_en": "MNE Anonymization Fixes: Machine-ID Hex Decoding, HPI/Processing Config IDs Previously Left Un-anonymized, and daysback Overflow",
       "bullets_zh": [
-        "12-06 新建：MCP server，向 LLM 暴露 **EDF 文件浏览、元数据检查、频段功率计算、异常段检测、频谱图可视化**等工具。",
-        "**由 LLM 自主决定调用链**——自然语言提问直接驱动 EDF 分析流程。",
-        "与 NeuroKit2 AI 政策（11-30）、braindecode AGENTS.md（今日）同屏：agent 正进入神经信息学工具层。"
+        "**#14640：`get_machid` 十六进制解码修复＋把 HPI/处理配置中的标识符纳入匿名化**——此前「已脱敏」文件仍残留设备侧 ID。",
+        "**#14656 daysback 溢出**：大幅回拨日期时溢出，去标识文件的日期字段可静默错乱。",
+        "对临床/多中心共享场景是合规级修复：脱敏完整性直接影响 BIDS 数据集发布审查。"
       ],
       "bullets_en": [
-        "Created Dec 6: an MCP server exposing tools for EDF browsing, metadata inspection, frequency-band power, anomalous-segment detection and spectrogram plotting to LLMs.",
-        "The LLM decides the tool-call chain — natural-language questions drive the EDF analysis workflow directly.",
-        "Screens alongside NeuroKit2's AI policy (Nov 30) and braindecode's AGENTS.md: agents are entering the neuroinformatics tool layer."
+        "#14640 fixes get_machid hex decoding and brings HPI/processing config identifiers into anonymization — device-side IDs previously survived in 'anonymized' files.",
+        "#14656 daysback overflow: large date shifts silently corrupted the date fields of de-identified files.",
+        "For clinical/multi-site sharing this is a compliance-grade fix: de-identification integrity directly gates BIDS dataset publication."
       ],
-      "url": "https://github.com/emeelkaa/eeg-mcp",
-      "published": "2026-12-06T13:12:00Z",
+      "url": "https://github.com/mne-tools/mne-python/pull/14640",
+      "published": "2026-12-07T16:07:00Z",
       "source": "github",
       "language": "en",
-      "brief": "新仓 **eeg-mcp** 把 EDF 脑电分析包成 MCP server：LLM（Claude 等）获得「列文件→查元数据→算频段功率→找异常段→画频谱图」的工具集，**由模型自主编排调用链回答自然语言问题**。体量小但踩在节点上：**MCP 已成神经影像/电生理工具接入 agent 的事实标准接口**（FSL、Brain Imaging Data 等相继出 MCP server），而本 lane 三日连看 NeuroKit2「人必须在环内」、braindecode AGENTS.md——**治理与接入同时发生**。对国内团队的现实问题：①让模型直接读原始电生理数据的权限边界与脱敏；②异常段检测的工具输出如何标注不确定性。建议以只读沙箱＋数据集白名单方式试用，勿直连临床库。",
-      "brief_en": "New eeg-mcp exposes EDF analysis (metadata, band power, anomaly detection, spectrograms) to LLMs via MCP with model-chosen tool chains — EEG entering the agent tool layer just as NeuroKit2/braindecode codify AI governance.",
+      "brief": "MNE 匿名化工具链（`anonymize_info`，BIDS de-identify 流程的地基）合并两条**合规级修复**：**#14640 `get_machid` 十六进制解码出错，且 HPI/处理配置里的标识符此前不在脱敏范围**——意味着按官方流程「已匿名化」的文件仍可能残留设备侧 ID；**#14656 daysback（日期回拨）溢出**使去标识文件的日期静默错乱。这与本周中文政策线（国家级数据中心筹建、数据底座标准）正面对撞：**共享前的脱敏本身若有洞，伦理批件与审查都拦不住**。建议：①用旧版 MNE 匿名化后对外共享过的数据集，按版本边界重跑脱敏并 diff；②发布前抽查 `hpi_meas`/`proc_history` 字段残留。",
+      "brief_en": "MNE anonymization fixes: get_machid hex decoding corrected and HPI/processing-config identifiers now covered (device IDs previously survived de-identification); daysback overflow silently corrupted dates — compliance-grade for BIDS sharing.",
       "tags": [
-        "mcp",
-        "llm",
-        "edf",
-        "agent-tooling",
-        "eeg"
+        "anonymization",
+        "bids",
+        "privacy",
+        "mne",
+        "compliance"
       ],
-      "raw_excerpt": "README: \"An MCP server that enables LLMs such as Claude to analyze EEG recordings through natural language. It provides tools to explore EDF files, inspect recording metadata, compute frequency band power, detect potentially anomalous segments, and visualize spectrograms. The LLM decides which tools to call…\"; repo created 2026-12-06.",
-      "fetched_at": "2026-12-07T00:55:00Z",
+      "raw_excerpt": "Commits 2026-12-07: \"FIX: Fix get_machid hex decoding and anonymize HPI/processing IDs (#14640)\"; \"Fix daysback overflow bug (#14656)\".",
+      "fetched_at": "2026-12-08T00:55:00Z",
       "platform": "github",
       "content_type": "repo",
-      "upstream_id": "emeelkaa/eeg-mcp",
-      "author_handle": "emeelkaa",
+      "upstream_id": "mne-tools/mne-python#14640",
+      "author_handle": "mne-tools",
       "metrics": {
         "play": null,
-        "like": 1,
+        "like": 3627,
         "collect": null,
         "comment": null
       },
       "quality_score": 7,
-      "why_valuable": "MCP 成电生理接入 agent 的事实标准；治理与接入同日发生。"
+      "why_valuable": "脱敏漏项＝已共享数据仍带设备 ID；多中心发布前需按版本回查。"
     }
   ],
   "stats": {
     "fetched": 132,
-    "prefiltered": 94,
+    "prefiltered": 97,
     "llm_rows": 12,
-    "kept": 3,
+    "kept": 2,
     "llm_failed": false,
     "llm_skipped_batches": 0,
     "conflicts_dropped": 0
