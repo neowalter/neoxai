@@ -2,7 +2,7 @@
 
 Open-source **BCI / EEG / agent** GitHub projects whose authors were contacted through neoxai outreach. This folder is a **link + metadata** catalog for [neox-ai.com](https://neox-ai.com). We do **not** vendor their source trees.
 
-Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **645** entries after batch57.
+Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **655** entries after batch58.
 
 | Repo | Author | Description | Last push | Stars |
 | --- | --- | --- | --- | --- |
@@ -651,3 +651,13 @@ Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.co
 | [BCI](https://github.com/LeoWH08/BCI) | @LeoWH08 | Semester BCI project in which recorded motor-imagery EEG selects an o... | 2026-12-07 | 1 |
 | [gtec-unicorn_studio](https://github.com/myunghyunj/gtec-unicorn_studio) | @myunghyunj | Cross-platform 8-channel 250 Hz EEG studio for the g.tec Unicorn Hybr... | 2026-12-07 | 1 |
 | [cross-subject-eeg](https://github.com/ShreyasxAnand/cross-subject-eeg) | @ShreyasxAnand | CS230 project that simulates virtual EEG subjects to diagnose, adapt... | 2026-12-05 | 2 |
+| [gaze_aad](https://github.com/Loki3306/gaze_aad) | @Loki3306 | MAESTRO EEG-only Auditory Attention Decoding (AAD) research track | 2026-12-08 | 1 |
+| [P300Calib](https://github.com/Senfier-LiqiJing/P300Calib) | @Senfier-LiqiJing | Reducing calibration data in a P300 speller by fine-tuning a pretra... | 2026-12-07 | 1 |
+| [bigp3bci-personalized-strategies](https://github.com/chloe-xintong/bigp3bci-personalized-strategies) | @chloe-xintong | Toward personalized P300 BCI decoding on bigP3BCI StudyF: causal pr... | 2026-12-08 | 2 |
+| [BCI_LSL](https://github.com/jansaklak/BCI_LSL) | @jansaklak | Auditory dichotic P300 BCI procedure (Polish): PsychoPy stimuli ove... | 2026-12-08 | 1 |
+| [eeg-mi-wheelchair-bci](https://github.com/morvarid-ghafouri/eeg-mi-wheelchair-bci) | @morvarid-ghafouri | EEG motor-imagery decoding pipeline for a BCI-controlled wheelchair | 2026-12-08 | 1 |
+| [brain-profile-agent](https://github.com/qicongwei/brain-profile-agent) | @qicongwei | 离线网页应用：读原始脑电电压判断真性/假性疲劳，浏览器内跑 Qwen2.5，档案本地 AES-GCM 加密 | 2026-11-27 | 1 |
+| [LLM-Assisted-Agent-Harness-for-EEG-Preprocessing](https://github.com/qwedcccq/LLM-Assisted-Agent-Harness-for-EEG-Preprocessing) | @qwedcccq | LLM-assisted harness for state-conditioned EEG preprocessing decisi... | 2026-11-26 | 1 |
+| [ECE590-MI-BCI](https://github.com/tacticalECHO/ECE590-MI-BCI) | @tacticalECHO | ECE590 motor-imagery BCI generalization baselines on Lee2019 (OpenB... | 2026-12-08 | 1 |
+| [Agent-for-EEG](https://github.com/vector985/Agent-for-EEG) | @vector985 | Agent4EEG: local workbench for EEG analysis and research review wit... | 2026-12-07 | 1 |
+| [brain-rhythm-lab](https://github.com/vinukj/brain-rhythm-lab) | @vinukj | Conference-stall demo for the FRENZ band: resting baseline plus BCI... | 2026-12-07 | 1 |
