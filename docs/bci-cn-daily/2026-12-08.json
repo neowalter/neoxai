@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-08",
+  "generated_at": "2026-12-07T22:50:03.398Z",
+  "item_count": 2,
+  "types": {
+    "Project": 2
+  },
+  "highlights": [
+    {
+      "title_zh": "braindecode 数据层审计：TUHEvents 事件挂错导联、TUH「仅年份」目录被静默跳过、双极通道镜像修复",
+      "title_en": "braindecode Data-Layer Audit: TUHEvents Events Attached to Wrong Electrodes, Year-Only TUH Folders Silently Skipped, Bipolar Mirroring Fixed",
+      "url": "https://github.com/braindecode/braindecode/pull/1886",
+      "brief": "braindecode v2.0 审计从文档层推进到**数据装载层**，三条都砸在大语料的正确性上：**TUHEvents 的通道事件此前按默认名匹配电极、而非其 TCP 导联**——用 TUH 事件做标注/监督学习的模型，标签与电极可能整体错位；**#1886 TUH v2.0.1 存在「仅年份」命名的会话目录，解析失败即被静默跳过**——训练集无声缺块、复现数字对不上；#1887 对称性增广不镜像双极通道电极（增广悄悄失真）。另有传感器旋转未知通道显式报错＋大小写不敏感匹配。**凡用 TUH/TUHEvents 出过结果：核对样本数与官方清单、检查事件-电极映射**——本 lane「静默失效」主题在数据层的又一例。"
+    },
+    {
+      "title_zh": "MNE 匿名化修复：机器码十六进制解码出错、HPI/处理配置里的标识符此前漏脱敏、daysback 溢出",
+      "title_en": "MNE Anonymization Fixes: Machine-ID Hex Decoding, HPI/Processing Config IDs Previously Left Un-anonymized, and daysback Overflow",
+      "url": "https://github.com/mne-tools/mne-python/pull/14640",
+      "brief": "MNE 匿名化工具链（`anonymize_info`，BIDS de-identify 流程的地基）合并两条**合规级修复**：**#14640 `get_machid` 十六进制解码出错，且 HPI/处理配置里的标识符此前不在脱敏范围**——意味着按官方流程「已匿名化」的文件仍可能残留设备侧 ID；**#14656 daysback（日期回拨）溢出**使去标识文件的日期静默错乱。这与本周中文政策线（国家级数据中心筹建、数据底座标准）正面对撞：**共享前的脱敏本身若有洞，伦理批件与审查都拦不住**。建议：①用旧版 MNE 匿名化后对外共享过的数据集，按版本边界重跑脱敏并 diff；②发布前抽查 `hpi_meas`/`proc_history` 字段残留。"
+    }
+  ],
+  "github_path": "docs/bci-cn-daily/2026-12-08.md",
+  "items": [
+    {
+      "type": "Project",
+      "level": "Advanced",
+      "title_zh": "braindecode 数据层审计：TUHEvents 事件挂错导联、TUH「仅年份」目录被静默跳过、双极通道镜像修复",
+      "title_en": "braindecode Data-Layer Audit: TUHEvents Events Attached to Wrong Electrodes, Year-Only TUH Folders Silently Skipped, Bipolar Mirroring Fixed",
+      "bullets_zh": [
+        "**#188x TUHEvents：通道事件要挂到其 TCP 导联对应的电极**——此前按默认名匹配，事件与电极错位。",
+        "**#1886 TUH v2.0.1「仅年份」会话目录解析失败被静默跳过**——语料无声缺一块；ChannelsSymmetry 双极通道镜像同步修复（#1887）。",
+        "传感器旋转对未知通道改为显式报错＋大小写不敏感匹配；窗口超试次长度直接 raise。"
+      ],
+      "bullets_en": [
+        "#188x: TUHEvents now attaches channel events to the electrodes of their TCP derivation — previously name-matched against defaults, misaligning events and electrodes.",
+        "#1886 year-only v2.0.1 session folders in TUH failed to parse and were silently skipped; ChannelsSymmetry now mirrors bipolar channels' electrodes (#1887).",
+        "Sensor rotation raises on unknown channels with case-insensitive name matching; oversized windows raise instead of misbehaving."
+      ],
+      "url": "https://github.com/braindecode/braindecode/pull/1886",
+      "published": "2026-12-07T08:38:00Z",
+      "source": "github",
+      "language": "en",
+      "brief": "braindecode v2.0 审计从文档层推进到**数据装载层**，三条都砸在大语料的正确性上：**TUHEvents 的通道事件此前按默认名匹配电极、而非其 TCP 导联**——用 TUH 事件做标注/监督学习的模型，标签与电极可能整体错位；**#1886 TUH v2.0.1 存在「仅年份」命名的会话目录，解析失败即被静默跳过**——训练集无声缺块、复现数字对不上；#1887 对称性增广不镜像双极通道电极（增广悄悄失真）。另有传感器旋转未知通道显式报错＋大小写不敏感匹配。**凡用 TUH/TUHEvents 出过结果：核对样本数与官方清单、检查事件-电极映射**——本 lane「静默失效」主题在数据层的又一例。",
+      "brief_en": "braindecode data-layer audit: TUHEvents channel events now attach to their TCP derivation's electrodes (previously misaligned); year-only v2.0.1 TUH folders were silently skipped (#1886); bipolar channels now mirrored in symmetry augmentation (#1887).",
+      "tags": [
+        "tuh",
+        "data-loading",
+        "silent-failure",
+        "braindecode",
+        "label-alignment"
+      ],
+      "raw_excerpt": "Commits 2026-12-07: \"FIX TUHEvents: attach channel events to the electrodes of their TCP derivation (#188…)\"; \"FIX TUH: parse year-only v2.0.1 session folders (#1886)\"; \"FIX ChannelsSymmetry: mirror the electrodes of bipolar channels (#1887)\"; \"FIX: sensors rotation rejects unknown channels and matches names case-insensitively\".",
+      "fetched_at": "2026-12-08T00:55:00Z",
+      "platform": "github",
+      "content_type": "repo",
+      "upstream_id": "braindecode/braindecode#1886",
+      "author_handle": "braindecode",
+      "metrics": {
+        "play": null,
+        "like": 1350,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 7,
+      "why_valuable": "TUH 事件-电极错位＋目录静默跳过；大语料标签完整性需回查。"
+    },
+    {
+      "type": "Project",
+      "level": "Intermediate",
+      "title_zh": "MNE 匿名化修复：机器码十六进制解码出错、HPI/处理配置里的标识符此前漏脱敏、daysback 溢出",
+      "title_en": "MNE Anonymization Fixes: Machine-ID Hex Decoding, HPI/Processing Config IDs Previously Left Un-anonymized, and daysback Overflow",
+      "bullets_zh": [
+        "**#14640：`get_machid` 十六进制解码修复＋把 HPI/处理配置中的标识符纳入匿名化**——此前「已脱敏」文件仍残留设备侧 ID。",
+        "**#14656 daysback 溢出**：大幅回拨日期时溢出，去标识文件的日期字段可静默错乱。",
+        "对临床/多中心共享场景是合规级修复：脱敏完整性直接影响 BIDS 数据集发布审查。"
+      ],
+      "bullets_en": [
+        "#14640 fixes get_machid hex decoding and brings HPI/processing config identifiers into anonymization — device-side IDs previously survived in 'anonymized' files.",
+        "#14656 daysback overflow: large date shifts silently corrupted the date fields of de-identified files.",
+        "For clinical/multi-site sharing this is a compliance-grade fix: de-identification integrity directly gates BIDS dataset publication."
+      ],
+      "url": "https://github.com/mne-tools/mne-python/pull/14640",
+      "published": "2026-12-07T16:07:00Z",
+      "source": "github",
+      "language": "en",
+      "brief": "MNE 匿名化工具链（`anonymize_info`，BIDS de-identify 流程的地基）合并两条**合规级修复**：**#14640 `get_machid` 十六进制解码出错，且 HPI/处理配置里的标识符此前不在脱敏范围**——意味着按官方流程「已匿名化」的文件仍可能残留设备侧 ID；**#14656 daysback（日期回拨）溢出**使去标识文件的日期静默错乱。这与本周中文政策线（国家级数据中心筹建、数据底座标准）正面对撞：**共享前的脱敏本身若有洞，伦理批件与审查都拦不住**。建议：①用旧版 MNE 匿名化后对外共享过的数据集，按版本边界重跑脱敏并 diff；②发布前抽查 `hpi_meas`/`proc_history` 字段残留。",
+      "brief_en": "MNE anonymization fixes: get_machid hex decoding corrected and HPI/processing-config identifiers now covered (device IDs previously survived de-identification); daysback overflow silently corrupted dates — compliance-grade for BIDS sharing.",
+      "tags": [
+        "anonymization",
+        "bids",
+        "privacy",
+        "mne",
+        "compliance"
+      ],
+      "raw_excerpt": "Commits 2026-12-07: \"FIX: Fix get_machid hex decoding and anonymize HPI/processing IDs (#14640)\"; \"Fix daysback overflow bug (#14656)\".",
+      "fetched_at": "2026-12-08T00:55:00Z",
+      "platform": "github",
+      "content_type": "repo",
+      "upstream_id": "mne-tools/mne-python#14640",
+      "author_handle": "mne-tools",
+      "metrics": {
+        "play": null,
+        "like": 3627,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 7,
+      "why_valuable": "脱敏漏项＝已共享数据仍带设备 ID；多中心发布前需按版本回查。"
+    }
+  ],
+  "stats": {
+    "fetched": 132,
+    "prefiltered": 97,
+    "llm_rows": 12,
+    "kept": 2,
+    "llm_failed": false,
+    "llm_skipped_batches": 0,
+    "conflicts_dropped": 0
+  }
+}
