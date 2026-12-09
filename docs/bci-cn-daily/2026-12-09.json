@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-09",
+  "generated_at": "2026-12-09T00:23:42.265Z",
+  "item_count": 2,
+  "types": {
+    "Project": 1,
+    "News": 1
+  },
+  "highlights": [
+    {
+      "title_zh": "EEGDash 语料库改走 Zarr：download_zarr/open_zarr＋服务端语料注册表——大规模 EEG 数据的云原生分发落地",
+      "title_en": "EEGDash Corpora Move to Zarr: download_zarr/open_zarr Plus a Server-Side Corpus Registry — Cloud-Native Distribution for Large-Scale EEG Lands",
+      "url": "https://github.com/eegdash/EEGDash/pull/546",
+      "brief": "开放 EEG 数据基建本周最实质的一步：**EEGDash #546 给语料库加上 Zarr 分发**——`download_zarr` 从公开桶拉预转换 store（文件清单由 data.eegdash.org 的 bundle 指定），`open_zarr` 懒加载；配套服务端注册表 `list_corpora()/get_corpus()/from_server()`，受限条目自动隐身。**为什么重要**：EEG 基础模型（LaBraM/BrainGPT 谱系）训练卡在「先拖几百 GB EDF 再本地重采样」的旧范式，Zarr 分块＋对象存储让 dataloader 直接云端切片、多机分片不再手工切文件。与本周中文政策线（国家级数据中心筹建）**同周落地**——建议评估自有语料转 Zarr，并盯注册表会否纳入中文数据集。"
+    },
+    {
+      "title_zh": "开源脑电硬件 VolksEEG 宣布停更：网站与邮件列表退役，「所有设计仍在仓库里」——连退役声明都由 AI agent 代笔",
+      "title_en": "Open-Source EEG Hardware VolksEEG Declares Inactive: Website and Mailing List Retired, 'Everything We Built Is Still Here' — Even the Farewell Was Drafted by an AI Agent",
+      "url": "https://github.com/VolksEEG/VolksEEG/commit/8ba2551733",
+      "brief": "开源医疗级 EEG 放大器项目 **VolksEEG 正式挂「inactive」**：网站与邮件列表退役，硬件设计留在仓库自述「everything we built is still here」。生态信号有二：**①开源脑电硬件的存活周期普遍短**——继 SigViewer 让位 Kymo（12-05）后一周内第二起工具链换代/停更，做设备自研的团队应把「依赖项目的维护状态」纳入选型清单；**②提交记录里 `Co-Authored-By: Claude Opus 5.5`＋Claude-Session 尾注**——项目收尾这种最琐碎的维护劳动正被 AI agent 接管，与昨日 eeg-mcp、前日 braindecode AGENTS.md 连成一线：**agent 已进入开源项目的生命周期管理**。对国内做开源硬件的团队：学它把设计文档留在版本库而非自建网站，退役成本才低。"
+    }
+  ],
+  "github_path": "docs/bci-cn-daily/2026-12-09.md",
+  "items": [
+    {
+      "type": "Project",
+      "level": "Advanced",
+      "title_zh": "EEGDash 语料库改走 Zarr：download_zarr/open_zarr＋服务端语料注册表——大规模 EEG 数据的云原生分发落地",
+      "title_en": "EEGDash Corpora Move to Zarr: download_zarr/open_zarr Plus a Server-Side Corpus Registry — Cloud-Native Distribution for Large-Scale EEG Lands",
+      "bullets_zh": [
+        "**#546：`EEGDashCorpus` 可直接下载预转换的 Zarr store**（公开桶＋bundle 内文件清单），`open_zarr` 懒加载打开。",
+        "服务端语料注册表：`list_corpora()`/`get_corpus()`/`from_server(name)`，私有与受限条目自动排除。",
+        "Zarr 分块格式＝云端切片读取——训练 EEG 基础模型不再先拖整库 EDF。"
+      ],
+      "bullets_en": [
+        "#546: EEGDashCorpus downloads pre-converted Zarr stores from the public bucket via the bundle's file list; open_zarr opens them lazily.",
+        "A server-side registry arrives: list_corpora()/get_corpus()/from_server(name), with private and restricted entries excluded automatically.",
+        "Chunked Zarr means reading slices in the cloud — training EEG foundation models no longer requires pulling whole EDF libraries first."
+      ],
+      "url": "https://github.com/eegdash/EEGDash/pull/546",
+      "published": "2026-12-08T08:04:00Z",
+      "source": "github",
+      "language": "en",
+      "brief": "开放 EEG 数据基建本周最实质的一步：**EEGDash #546 给语料库加上 Zarr 分发**——`download_zarr` 从公开桶拉预转换 store（文件清单由 data.eegdash.org 的 bundle 指定），`open_zarr` 懒加载；配套服务端注册表 `list_corpora()/get_corpus()/from_server()`，受限条目自动隐身。**为什么重要**：EEG 基础模型（LaBraM/BrainGPT 谱系）训练卡在「先拖几百 GB EDF 再本地重采样」的旧范式，Zarr 分块＋对象存储让 dataloader 直接云端切片、多机分片不再手工切文件。与本周中文政策线（国家级数据中心筹建）**同周落地**——建议评估自有语料转 Zarr，并盯注册表会否纳入中文数据集。",
+      "brief_en": "EEGDash #546: corpora now distribute as pre-converted Zarr stores (download_zarr/open_zarr, lazy chunked reads) with a server-side registry list_corpora()/from_server() — cloud-native distribution lands for EEG foundation-model training the same week China announces its national BCI data center.",
+      "tags": [
+        "eegdash",
+        "zarr",
+        "data-infrastructure",
+        "cloud",
+        "foundation-models"
+      ],
+      "raw_excerpt": "Commit 2026-12-08: \"Corpus record to Zarr store: download_zarr, open_zarr, and the eegdash-corpus-reve-v0 table (#546) — EEGDashCorpus can now download a corpus's pre-converted Zarr store from EEGDash's public bucket… EEGDash.list_corpora(), get_corpus() and get_corpus_bundle(); EEGDashCorpus.from_server(name) (private and restricted entries are left out)\".",
+      "fetched_at": "2026-12-09T00:55:00Z",
+      "platform": "github",
+      "content_type": "repo",
+      "upstream_id": "eegdash/EEGDash#546",
+      "author_handle": "eegdash",
+      "metrics": {
+        "play": null,
+        "like": 94,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 8,
+      "why_valuable": "基础模型训练摆脱整库 EDF 搬运；与国家级数据中心同周落地。"
+    },
+    {
+      "type": "News",
+      "level": "Beginner",
+      "title_zh": "开源脑电硬件 VolksEEG 宣布停更：网站与邮件列表退役，「所有设计仍在仓库里」——连退役声明都由 AI agent 代笔",
+      "title_en": "Open-Source EEG Hardware VolksEEG Declares Inactive: Website and Mailing List Retired, 'Everything We Built Is Still Here' — Even the Farewell Was Drafted by an AI Agent",
+      "bullets_zh": [
+        "12-08 README 挂出 **「Project status: inactive」**：开发停止，volkseeg.org 网站与邮件列表退役。",
+        "硬件设计/镜像/规格仍留在仓库（77★，2021 立项的开源医疗级 EEG 放大器）。",
+        "**提交署名 `Co-Authored-By: Claude Opus 5.5`**——维护性收尾由 AI agent 完成。"
+      ],
+      "bullets_en": [
+        "Dec 8 README banner: 'Project status: inactive' — development stopped; volkseeg.org and its mailing list are retired.",
+        "Hardware designs, images and specs remain in the repo (77 stars; a medical-grade open EEG amplifier started in 2021).",
+        "The commit is co-authored by Claude Opus 5.5 — maintenance wrap-up performed by an AI agent."
+      ],
+      "url": "https://github.com/VolksEEG/VolksEEG/commit/8ba2551733",
+      "published": "2026-12-08T02:59:00Z",
+      "source": "github",
+      "language": "en",
+      "brief": "开源医疗级 EEG 放大器项目 **VolksEEG 正式挂「inactive」**：网站与邮件列表退役，硬件设计留在仓库自述「everything we built is still here」。生态信号有二：**①开源脑电硬件的存活周期普遍短**——继 SigViewer 让位 Kymo（12-05）后一周内第二起工具链换代/停更，做设备自研的团队应把「依赖项目的维护状态」纳入选型清单；**②提交记录里 `Co-Authored-By: Claude Opus 5.5`＋Claude-Session 尾注**——项目收尾这种最琐碎的维护劳动正被 AI agent 接管，与昨日 eeg-mcp、前日 braindecode AGENTS.md 连成一线：**agent 已进入开源项目的生命周期管理**。对国内做开源硬件的团队：学它把设计文档留在版本库而非自建网站，退役成本才低。",
+      "brief_en": "VolksEEG marks itself inactive (site/mailing list retired, designs remain) — second EEG tooling retirement in a week; notably the farewell commit is co-authored by an AI agent, extending this lane's 'agents enter project lifecycle' thread.",
+      "tags": [
+        "open-hardware",
+        "volkseeg",
+        "project-retirement",
+        "ai-agent",
+        "ecosystem"
+      ],
+      "raw_excerpt": "Commit 2026-12-08: \"README: mark project inactive and remove volkseeg.org signup link — The volkseeg.org website and mailing list are being retired. Co-Authored-By: Claude Opus 5.5\"; README banner: \"Project status: inactive… Everything we built is still here: the hardware designs, images and specs in this repository…\".",
+      "fetched_at": "2026-12-09T00:55:00Z",
+      "platform": "github",
+      "content_type": "repo",
+      "upstream_id": "VolksEEG/VolksEEG@8ba2551733",
+      "author_handle": "VolksEEG",
+      "metrics": {
+        "play": null,
+        "like": 77,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 7,
+      "why_valuable": "一周内第二起工具退役；AI agent 接管开源项目收尾已成事实。"
+    }
+  ],
+  "stats": {
+    "fetched": 132,
+    "prefiltered": 98,
+    "llm_rows": 12,
+    "kept": 2,
+    "llm_failed": false,
+    "llm_skipped_batches": 0,
+    "conflicts_dropped": 0
+  }
+}
