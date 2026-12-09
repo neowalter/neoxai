@@ -2,7 +2,7 @@
 
 Open-source **BCI / EEG / agent** GitHub projects whose authors were contacted through neoxai outreach. This folder is a **link + metadata** catalog for [neox-ai.com](https://neox-ai.com). We do **not** vendor their source trees.
 
-Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **655** entries after batch58.
+Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **666** entries after batch59.
 
 | Repo | Author | Description | Last push | Stars |
 | --- | --- | --- | --- | --- |
@@ -661,3 +661,14 @@ Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.co
 | [ECE590-MI-BCI](https://github.com/tacticalECHO/ECE590-MI-BCI) | @tacticalECHO | ECE590 motor-imagery BCI generalization baselines on Lee2019 (OpenB... | 2026-12-08 | 1 |
 | [Agent-for-EEG](https://github.com/vector985/Agent-for-EEG) | @vector985 | Agent4EEG: local workbench for EEG analysis and research review wit... | 2026-12-07 | 1 |
 | [brain-rhythm-lab](https://github.com/vinukj/brain-rhythm-lab) | @vinukj | Conference-stall demo for the FRENZ band: resting baseline plus BCI... | 2026-12-07 | 1 |
+| [eeg-motor-imagery](https://github.com/0yuv/eeg-motor-imagery) | @0yuv | EEGNet from scratch on BCI IV 2a: 45.7% LOSO vs 39.1% CSP baseline. | 2026-12-09 | 1 |
+| [bci-mi-paradigm](https://github.com/781226451/bci-mi-paradigm) | @781226451 | PsychoPy BCI MI paradigm framework (web-grid and center-out) with L... | 2026-12-07 | 2 |
+| [ssvep-pattern-transfer](https://github.com/HTLin1018/ssvep-pattern-transfer) | @HTLin1018 | SSVEP decoding: does spatial-pattern similarity predict cross-subje... | 2026-12-05 | 1 |
+| [eeg-diffusion](https://github.com/Neighborc/eeg-diffusion) | @Neighborc | Conditional 1D diffusion for EEG artifact removal, benchmarked on a... | 2026-12-09 | 1 |
+| [TESS-MI-Decoding](https://github.com/PranavThurgam05/TESS-MI-Decoding) | @PranavThurgam05 | Stim-guided feature regularization for motor imagery EEG decoding (... | 2026-12-08 | 1 |
+| [eeg-bci-robot-demo](https://github.com/Usmana74/eeg-bci-robot-demo) | @Usmana74 | Brain → Robot: EEG motor-imagery decoder (EEGNet, Euclidean alignme... | 2026-12-09 | 1 |
+| [BCI](https://github.com/greenbean-tf/BCI) | @greenbean-tf | Closed-loop motor-imagery BCI: play a 4-lane rhythm game with EEG, ... | 2026-12-09 | 1 |
+| [eeg-motor-imagery-decoding](https://github.com/julia-r13/eeg-motor-imagery-decoding) | @julia-r13 | Decoding imagined left vs right hand movements from EEG: CSP + LDA ... | 2026-12-09 | 1 |
+| [neuronics-eeg](https://github.com/kamenzh/neuronics-eeg) | @kamenzh | A budget-focused EEG brain–computer interface project exploring a c... | 2026-12-09 | 3 |
+| [BCI_MazeGame](https://github.com/mcjiansheng/BCI_MazeGame) | @mcjiansheng | BCI Maze: motor-imagery decoding on BCI Competition IV 2a/2b (FBCNe... | 2026-12-09 | 2 |
+| [eeg_emotion_decoding](https://github.com/sapphire-cision/eeg_emotion_decoding) | @sapphire-cision | Leakage-controlled EEG emotion decoding: nested leave-one-session-o... | 2026-12-07 | 1 |
