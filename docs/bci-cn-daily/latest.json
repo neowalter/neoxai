@@ -1,116 +1,117 @@
 {
-  "date": "2026-12-08",
-  "generated_at": "2026-12-07T22:50:03.398Z",
+  "date": "2026-12-09",
+  "generated_at": "2026-12-09T00:23:42.265Z",
   "item_count": 2,
   "types": {
-    "Project": 2
+    "Project": 1,
+    "News": 1
   },
   "highlights": [
     {
-      "title_zh": "braindecode 数据层审计：TUHEvents 事件挂错导联、TUH「仅年份」目录被静默跳过、双极通道镜像修复",
-      "title_en": "braindecode Data-Layer Audit: TUHEvents Events Attached to Wrong Electrodes, Year-Only TUH Folders Silently Skipped, Bipolar Mirroring Fixed",
-      "url": "https://github.com/braindecode/braindecode/pull/1886",
-      "brief": "braindecode v2.0 审计从文档层推进到**数据装载层**，三条都砸在大语料的正确性上：**TUHEvents 的通道事件此前按默认名匹配电极、而非其 TCP 导联**——用 TUH 事件做标注/监督学习的模型，标签与电极可能整体错位；**#1886 TUH v2.0.1 存在「仅年份」命名的会话目录，解析失败即被静默跳过**——训练集无声缺块、复现数字对不上；#1887 对称性增广不镜像双极通道电极（增广悄悄失真）。另有传感器旋转未知通道显式报错＋大小写不敏感匹配。**凡用 TUH/TUHEvents 出过结果：核对样本数与官方清单、检查事件-电极映射**——本 lane「静默失效」主题在数据层的又一例。"
+      "title_zh": "EEGDash 语料库改走 Zarr：download_zarr/open_zarr＋服务端语料注册表——大规模 EEG 数据的云原生分发落地",
+      "title_en": "EEGDash Corpora Move to Zarr: download_zarr/open_zarr Plus a Server-Side Corpus Registry — Cloud-Native Distribution for Large-Scale EEG Lands",
+      "url": "https://github.com/eegdash/EEGDash/pull/546",
+      "brief": "开放 EEG 数据基建本周最实质的一步：**EEGDash #546 给语料库加上 Zarr 分发**——`download_zarr` 从公开桶拉预转换 store（文件清单由 data.eegdash.org 的 bundle 指定），`open_zarr` 懒加载；配套服务端注册表 `list_corpora()/get_corpus()/from_server()`，受限条目自动隐身。**为什么重要**：EEG 基础模型（LaBraM/BrainGPT 谱系）训练卡在「先拖几百 GB EDF 再本地重采样」的旧范式，Zarr 分块＋对象存储让 dataloader 直接云端切片、多机分片不再手工切文件。与本周中文政策线（国家级数据中心筹建）**同周落地**——建议评估自有语料转 Zarr，并盯注册表会否纳入中文数据集。"
     },
     {
-      "title_zh": "MNE 匿名化修复：机器码十六进制解码出错、HPI/处理配置里的标识符此前漏脱敏、daysback 溢出",
-      "title_en": "MNE Anonymization Fixes: Machine-ID Hex Decoding, HPI/Processing Config IDs Previously Left Un-anonymized, and daysback Overflow",
-      "url": "https://github.com/mne-tools/mne-python/pull/14640",
-      "brief": "MNE 匿名化工具链（`anonymize_info`，BIDS de-identify 流程的地基）合并两条**合规级修复**：**#14640 `get_machid` 十六进制解码出错，且 HPI/处理配置里的标识符此前不在脱敏范围**——意味着按官方流程「已匿名化」的文件仍可能残留设备侧 ID；**#14656 daysback（日期回拨）溢出**使去标识文件的日期静默错乱。这与本周中文政策线（国家级数据中心筹建、数据底座标准）正面对撞：**共享前的脱敏本身若有洞，伦理批件与审查都拦不住**。建议：①用旧版 MNE 匿名化后对外共享过的数据集，按版本边界重跑脱敏并 diff；②发布前抽查 `hpi_meas`/`proc_history` 字段残留。"
+      "title_zh": "开源脑电硬件 VolksEEG 宣布停更：网站与邮件列表退役，「所有设计仍在仓库里」——连退役声明都由 AI agent 代笔",
+      "title_en": "Open-Source EEG Hardware VolksEEG Declares Inactive: Website and Mailing List Retired, 'Everything We Built Is Still Here' — Even the Farewell Was Drafted by an AI Agent",
+      "url": "https://github.com/VolksEEG/VolksEEG/commit/8ba2551733",
+      "brief": "开源医疗级 EEG 放大器项目 **VolksEEG 正式挂「inactive」**：网站与邮件列表退役，硬件设计留在仓库自述「everything we built is still here」。生态信号有二：**①开源脑电硬件的存活周期普遍短**——继 SigViewer 让位 Kymo（12-05）后一周内第二起工具链换代/停更，做设备自研的团队应把「依赖项目的维护状态」纳入选型清单；**②提交记录里 `Co-Authored-By: Claude Opus 5.5`＋Claude-Session 尾注**——项目收尾这种最琐碎的维护劳动正被 AI agent 接管，与昨日 eeg-mcp、前日 braindecode AGENTS.md 连成一线：**agent 已进入开源项目的生命周期管理**。对国内做开源硬件的团队：学它把设计文档留在版本库而非自建网站，退役成本才低。"
     }
   ],
-  "github_path": "docs/bci-cn-daily/2026-12-08.md",
+  "github_path": "docs/bci-cn-daily/2026-12-09.md",
   "items": [
     {
       "type": "Project",
       "level": "Advanced",
-      "title_zh": "braindecode 数据层审计：TUHEvents 事件挂错导联、TUH「仅年份」目录被静默跳过、双极通道镜像修复",
-      "title_en": "braindecode Data-Layer Audit: TUHEvents Events Attached to Wrong Electrodes, Year-Only TUH Folders Silently Skipped, Bipolar Mirroring Fixed",
+      "title_zh": "EEGDash 语料库改走 Zarr：download_zarr/open_zarr＋服务端语料注册表——大规模 EEG 数据的云原生分发落地",
+      "title_en": "EEGDash Corpora Move to Zarr: download_zarr/open_zarr Plus a Server-Side Corpus Registry — Cloud-Native Distribution for Large-Scale EEG Lands",
       "bullets_zh": [
-        "**#188x TUHEvents：通道事件要挂到其 TCP 导联对应的电极**——此前按默认名匹配，事件与电极错位。",
-        "**#1886 TUH v2.0.1「仅年份」会话目录解析失败被静默跳过**——语料无声缺一块；ChannelsSymmetry 双极通道镜像同步修复（#1887）。",
-        "传感器旋转对未知通道改为显式报错＋大小写不敏感匹配；窗口超试次长度直接 raise。"
+        "**#546：`EEGDashCorpus` 可直接下载预转换的 Zarr store**（公开桶＋bundle 内文件清单），`open_zarr` 懒加载打开。",
+        "服务端语料注册表：`list_corpora()`/`get_corpus()`/`from_server(name)`，私有与受限条目自动排除。",
+        "Zarr 分块格式＝云端切片读取——训练 EEG 基础模型不再先拖整库 EDF。"
       ],
       "bullets_en": [
-        "#188x: TUHEvents now attaches channel events to the electrodes of their TCP derivation — previously name-matched against defaults, misaligning events and electrodes.",
-        "#1886 year-only v2.0.1 session folders in TUH failed to parse and were silently skipped; ChannelsSymmetry now mirrors bipolar channels' electrodes (#1887).",
-        "Sensor rotation raises on unknown channels with case-insensitive name matching; oversized windows raise instead of misbehaving."
+        "#546: EEGDashCorpus downloads pre-converted Zarr stores from the public bucket via the bundle's file list; open_zarr opens them lazily.",
+        "A server-side registry arrives: list_corpora()/get_corpus()/from_server(name), with private and restricted entries excluded automatically.",
+        "Chunked Zarr means reading slices in the cloud — training EEG foundation models no longer requires pulling whole EDF libraries first."
       ],
-      "url": "https://github.com/braindecode/braindecode/pull/1886",
-      "published": "2026-12-07T08:38:00Z",
+      "url": "https://github.com/eegdash/EEGDash/pull/546",
+      "published": "2026-12-08T08:04:00Z",
       "source": "github",
       "language": "en",
-      "brief": "braindecode v2.0 审计从文档层推进到**数据装载层**，三条都砸在大语料的正确性上：**TUHEvents 的通道事件此前按默认名匹配电极、而非其 TCP 导联**——用 TUH 事件做标注/监督学习的模型，标签与电极可能整体错位；**#1886 TUH v2.0.1 存在「仅年份」命名的会话目录，解析失败即被静默跳过**——训练集无声缺块、复现数字对不上；#1887 对称性增广不镜像双极通道电极（增广悄悄失真）。另有传感器旋转未知通道显式报错＋大小写不敏感匹配。**凡用 TUH/TUHEvents 出过结果：核对样本数与官方清单、检查事件-电极映射**——本 lane「静默失效」主题在数据层的又一例。",
-      "brief_en": "braindecode data-layer audit: TUHEvents channel events now attach to their TCP derivation's electrodes (previously misaligned); year-only v2.0.1 TUH folders were silently skipped (#1886); bipolar channels now mirrored in symmetry augmentation (#1887).",
+      "brief": "开放 EEG 数据基建本周最实质的一步：**EEGDash #546 给语料库加上 Zarr 分发**——`download_zarr` 从公开桶拉预转换 store（文件清单由 data.eegdash.org 的 bundle 指定），`open_zarr` 懒加载；配套服务端注册表 `list_corpora()/get_corpus()/from_server()`，受限条目自动隐身。**为什么重要**：EEG 基础模型（LaBraM/BrainGPT 谱系）训练卡在「先拖几百 GB EDF 再本地重采样」的旧范式，Zarr 分块＋对象存储让 dataloader 直接云端切片、多机分片不再手工切文件。与本周中文政策线（国家级数据中心筹建）**同周落地**——建议评估自有语料转 Zarr，并盯注册表会否纳入中文数据集。",
+      "brief_en": "EEGDash #546: corpora now distribute as pre-converted Zarr stores (download_zarr/open_zarr, lazy chunked reads) with a server-side registry list_corpora()/from_server() — cloud-native distribution lands for EEG foundation-model training the same week China announces its national BCI data center.",
       "tags": [
-        "tuh",
-        "data-loading",
-        "silent-failure",
-        "braindecode",
-        "label-alignment"
+        "eegdash",
+        "zarr",
+        "data-infrastructure",
+        "cloud",
+        "foundation-models"
       ],
-      "raw_excerpt": "Commits 2026-12-07: \"FIX TUHEvents: attach channel events to the electrodes of their TCP derivation (#188…)\"; \"FIX TUH: parse year-only v2.0.1 session folders (#1886)\"; \"FIX ChannelsSymmetry: mirror the electrodes of bipolar channels (#1887)\"; \"FIX: sensors rotation rejects unknown channels and matches names case-insensitively\".",
-      "fetched_at": "2026-12-08T00:55:00Z",
+      "raw_excerpt": "Commit 2026-12-08: \"Corpus record to Zarr store: download_zarr, open_zarr, and the eegdash-corpus-reve-v0 table (#546) — EEGDashCorpus can now download a corpus's pre-converted Zarr store from EEGDash's public bucket… EEGDash.list_corpora(), get_corpus() and get_corpus_bundle(); EEGDashCorpus.from_server(name) (private and restricted entries are left out)\".",
+      "fetched_at": "2026-12-09T00:55:00Z",
       "platform": "github",
       "content_type": "repo",
-      "upstream_id": "braindecode/braindecode#1886",
-      "author_handle": "braindecode",
+      "upstream_id": "eegdash/EEGDash#546",
+      "author_handle": "eegdash",
       "metrics": {
         "play": null,
-        "like": 1350,
+        "like": 94,
         "collect": null,
         "comment": null
       },
-      "quality_score": 7,
-      "why_valuable": "TUH 事件-电极错位＋目录静默跳过；大语料标签完整性需回查。"
+      "quality_score": 8,
+      "why_valuable": "基础模型训练摆脱整库 EDF 搬运；与国家级数据中心同周落地。"
     },
     {
-      "type": "Project",
-      "level": "Intermediate",
-      "title_zh": "MNE 匿名化修复：机器码十六进制解码出错、HPI/处理配置里的标识符此前漏脱敏、daysback 溢出",
-      "title_en": "MNE Anonymization Fixes: Machine-ID Hex Decoding, HPI/Processing Config IDs Previously Left Un-anonymized, and daysback Overflow",
+      "type": "News",
+      "level": "Beginner",
+      "title_zh": "开源脑电硬件 VolksEEG 宣布停更：网站与邮件列表退役，「所有设计仍在仓库里」——连退役声明都由 AI agent 代笔",
+      "title_en": "Open-Source EEG Hardware VolksEEG Declares Inactive: Website and Mailing List Retired, 'Everything We Built Is Still Here' — Even the Farewell Was Drafted by an AI Agent",
       "bullets_zh": [
-        "**#14640：`get_machid` 十六进制解码修复＋把 HPI/处理配置中的标识符纳入匿名化**——此前「已脱敏」文件仍残留设备侧 ID。",
-        "**#14656 daysback 溢出**：大幅回拨日期时溢出，去标识文件的日期字段可静默错乱。",
-        "对临床/多中心共享场景是合规级修复：脱敏完整性直接影响 BIDS 数据集发布审查。"
+        "12-08 README 挂出 **「Project status: inactive」**：开发停止，volkseeg.org 网站与邮件列表退役。",
+        "硬件设计/镜像/规格仍留在仓库（77★，2021 立项的开源医疗级 EEG 放大器）。",
+        "**提交署名 `Co-Authored-By: Claude Opus 5.5`**——维护性收尾由 AI agent 完成。"
       ],
       "bullets_en": [
-        "#14640 fixes get_machid hex decoding and brings HPI/processing config identifiers into anonymization — device-side IDs previously survived in 'anonymized' files.",
-        "#14656 daysback overflow: large date shifts silently corrupted the date fields of de-identified files.",
-        "For clinical/multi-site sharing this is a compliance-grade fix: de-identification integrity directly gates BIDS dataset publication."
+        "Dec 8 README banner: 'Project status: inactive' — development stopped; volkseeg.org and its mailing list are retired.",
+        "Hardware designs, images and specs remain in the repo (77 stars; a medical-grade open EEG amplifier started in 2021).",
+        "The commit is co-authored by Claude Opus 5.5 — maintenance wrap-up performed by an AI agent."
       ],
-      "url": "https://github.com/mne-tools/mne-python/pull/14640",
-      "published": "2026-12-07T16:07:00Z",
+      "url": "https://github.com/VolksEEG/VolksEEG/commit/8ba2551733",
+      "published": "2026-12-08T02:59:00Z",
       "source": "github",
       "language": "en",
-      "brief": "MNE 匿名化工具链（`anonymize_info`，BIDS de-identify 流程的地基）合并两条**合规级修复**：**#14640 `get_machid` 十六进制解码出错，且 HPI/处理配置里的标识符此前不在脱敏范围**——意味着按官方流程「已匿名化」的文件仍可能残留设备侧 ID；**#14656 daysback（日期回拨）溢出**使去标识文件的日期静默错乱。这与本周中文政策线（国家级数据中心筹建、数据底座标准）正面对撞：**共享前的脱敏本身若有洞，伦理批件与审查都拦不住**。建议：①用旧版 MNE 匿名化后对外共享过的数据集，按版本边界重跑脱敏并 diff；②发布前抽查 `hpi_meas`/`proc_history` 字段残留。",
-      "brief_en": "MNE anonymization fixes: get_machid hex decoding corrected and HPI/processing-config identifiers now covered (device IDs previously survived de-identification); daysback overflow silently corrupted dates — compliance-grade for BIDS sharing.",
+      "brief": "开源医疗级 EEG 放大器项目 **VolksEEG 正式挂「inactive」**：网站与邮件列表退役，硬件设计留在仓库自述「everything we built is still here」。生态信号有二：**①开源脑电硬件的存活周期普遍短**——继 SigViewer 让位 Kymo（12-05）后一周内第二起工具链换代/停更，做设备自研的团队应把「依赖项目的维护状态」纳入选型清单；**②提交记录里 `Co-Authored-By: Claude Opus 5.5`＋Claude-Session 尾注**——项目收尾这种最琐碎的维护劳动正被 AI agent 接管，与昨日 eeg-mcp、前日 braindecode AGENTS.md 连成一线：**agent 已进入开源项目的生命周期管理**。对国内做开源硬件的团队：学它把设计文档留在版本库而非自建网站，退役成本才低。",
+      "brief_en": "VolksEEG marks itself inactive (site/mailing list retired, designs remain) — second EEG tooling retirement in a week; notably the farewell commit is co-authored by an AI agent, extending this lane's 'agents enter project lifecycle' thread.",
       "tags": [
-        "anonymization",
-        "bids",
-        "privacy",
-        "mne",
-        "compliance"
+        "open-hardware",
+        "volkseeg",
+        "project-retirement",
+        "ai-agent",
+        "ecosystem"
       ],
-      "raw_excerpt": "Commits 2026-12-07: \"FIX: Fix get_machid hex decoding and anonymize HPI/processing IDs (#14640)\"; \"Fix daysback overflow bug (#14656)\".",
-      "fetched_at": "2026-12-08T00:55:00Z",
+      "raw_excerpt": "Commit 2026-12-08: \"README: mark project inactive and remove volkseeg.org signup link — The volkseeg.org website and mailing list are being retired. Co-Authored-By: Claude Opus 5.5\"; README banner: \"Project status: inactive… Everything we built is still here: the hardware designs, images and specs in this repository…\".",
+      "fetched_at": "2026-12-09T00:55:00Z",
       "platform": "github",
       "content_type": "repo",
-      "upstream_id": "mne-tools/mne-python#14640",
-      "author_handle": "mne-tools",
+      "upstream_id": "VolksEEG/VolksEEG@8ba2551733",
+      "author_handle": "VolksEEG",
       "metrics": {
         "play": null,
-        "like": 3627,
+        "like": 77,
         "collect": null,
         "comment": null
       },
       "quality_score": 7,
-      "why_valuable": "脱敏漏项＝已共享数据仍带设备 ID；多中心发布前需按版本回查。"
+      "why_valuable": "一周内第二起工具退役；AI agent 接管开源项目收尾已成事实。"
     }
   ],
   "stats": {
     "fetched": 132,
-    "prefiltered": 97,
+    "prefiltered": 98,
     "llm_rows": 12,
     "kept": 2,
     "llm_failed": false,
