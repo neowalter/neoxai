@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-10",
+  "generated_at": "2026-12-10T04:37:00.477Z",
+  "item_count": 2,
+  "types": {
+    "Project": 1,
+    "News": 1
+  },
+  "highlights": [
+    {
+      "title_zh": "Meta 开源通用大脑模型 UBM：五类脑成像数据喂出 NeuralBench 五榜第一（附四条红线）",
+      "title_en": "Meta open-sources Universal Brain Model (UBM): one model over five brain-imaging modalities, five NeuralBench leads — with four caveats",
+      "url": "https://www.bilibili.com/video/BV1hsCLzWEwZ/",
+      "brief": "Meta FAIR 放出的 UBM 用 11.31 万小时、3.81 万人、EEG/MEG/iEEG/fMRI/fNIRS 五类数据训练统一脑模型，在 NeuralBench 74 项任务中从 60 个基线里拿下五个榜单第一。B站解读同时列出四条限制：最强 Large 版未放权重、线性探针性能腰斩、HF 模型卡禁商用、双设备同框可能掉分。视频简介给出论文、官方博客、GitHub 与 HF 模型卡，可自行复核与复现评测。"
+    },
+    {
+      "title_zh": "浦江创新论坛·2026 脑机接口大会现场：脑海科技谈脑影像分析—BCI 解码—神经调控闭环",
+      "title_en": "On the floor at the 2026 BCI Congress: Naohai (脑海科技) on imaging analysis, BCI decoding and closed-loop neuromodulation",
+      "url": "https://www.bilibili.com/video/BV1LXCizRE7L/",
+      "brief": "Brainnews 在浦江创新论坛·2026 脑机接口大会展位现场，对谈脑海科技创始人贾熙泽教授：从一键式脑影像分析，到脑机接口解码与精准神经调控闭环，讨论非侵入式路线如何从科研走向临床。视频为现场一手拍摄，属行业资讯与学术交流，不是产品发布，也不构成医疗建议。"
+    }
+  ],
+  "github_path": "docs/bci-cn-daily/2026-12-10.md",
+  "items": [
+    {
+      "type": "Project",
+      "level": "Advanced",
+      "title_zh": "Meta 开源通用大脑模型 UBM：五类脑成像数据喂出 NeuralBench 五榜第一（附四条红线）",
+      "title_en": "Meta open-sources Universal Brain Model (UBM): one model over five brain-imaging modalities, five NeuralBench leads — with four caveats",
+      "bullets_zh": [
+        "训练规模：11.31 万小时、3.81 万人，统一覆盖 EEG / MEG / iEEG / fMRI / fNIRS 五种脑成像数据",
+        "评测成绩：NeuralBench 74 项任务对 60 个基线，拿下五个榜单第一，但最强的 Large 版未公开权重",
+        "落地红线：线性探针性能明显下降、Hugging Face 模型卡禁止商用、跨设备同框输入可能掉分"
+      ],
+      "bullets_en": [
+        "Scale: 113.1k hours from 38.1k people, one model over EEG, MEG, iEEG, fMRI and fNIRS",
+        "Results: five NeuralBench leaderboard leads across 74 tasks against 60 baselines — but the strongest Large variant ships no weights",
+        "Caveats: linear-probe scores drop, the Hugging Face model card forbids commercial use, and mixing two devices in one session can lose accuracy"
+      ],
+      "url": "https://www.bilibili.com/video/BV1hsCLzWEwZ/",
+      "published": "2026-12-10T03:47:22Z",
+      "source": "bilibili",
+      "brief": "Meta FAIR 放出的 UBM 用 11.31 万小时、3.81 万人、EEG/MEG/iEEG/fMRI/fNIRS 五类数据训练统一脑模型，在 NeuralBench 74 项任务中从 60 个基线里拿下五个榜单第一。B站解读同时列出四条限制：最强 Large 版未放权重、线性探针性能腰斩、HF 模型卡禁商用、双设备同框可能掉分。视频简介给出论文、官方博客、GitHub 与 HF 模型卡，可自行复核与复现评测。",
+      "brief_en": "Meta FAIR's UBM trains one model on 113.1k hours from 38.1k people across EEG, MEG, iEEG, fMRI and fNIRS, taking five top spots among 60 baselines on NeuralBench. The Bilibili explainer adds four caveats: the strongest Large variant ships no weights, linear probes lose ground, the model card bans commercial use, and cross-device sessions can regress. Paper and GitHub links are in the description.",
+      "language": "zh",
+      "tags": [
+        "eeg",
+        "foundation-model",
+        "meta",
+        "fmri",
+        "benchmark"
+      ],
+      "raw_excerpt": "Meta FAIR 放出通用大脑模型 UBM 与 59 页论文：拿 11.31 万小时、3.81 万人的五种脑部仪器数据喂出一个统一模型，在 NeuralBench 74 项任务里横扫 60 个对手拿下五榜全第一。也泼透四盆冷水：榜一 Large 版压根没放、离读心和看病差得远、线性探针腰斩且禁商用、双设备同框还可能掉分。",
+      "fetched_at": "2026-12-10T04:36:52Z",
+      "platform": "bilibili",
+      "content_type": "video",
+      "upstream_id": "BV1hsCLzWEwZ",
+      "author_handle": "橘猫猫猫橘_想聊ai版",
+      "metrics": {
+        "play": null,
+        "like": null,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 8,
+      "why_valuable": "EEG/脑成像基础模型是本期最高优先级方向，且论文、GitHub、HF 模型卡一手链接齐全，可第三方复核。"
+    },
+    {
+      "type": "News",
+      "level": "Beginner",
+      "title_zh": "浦江创新论坛·2026 脑机接口大会现场：脑海科技谈脑影像分析—BCI 解码—神经调控闭环",
+      "title_en": "On the floor at the 2026 BCI Congress: Naohai (脑海科技) on imaging analysis, BCI decoding and closed-loop neuromodulation",
+      "bullets_zh": [
+        "现场对谈嘉宾为脑海科技创始人贾熙泽教授，由 Brainnews 杏仁核学堂拍摄",
+        "技术脉络：一键式脑影像分析 → 脑机接口解码 → 精准神经调控闭环，强调从科研走向临床",
+        "定位为学术交流与行业资讯，不是产品发布，也不构成医疗建议"
+      ],
+      "bullets_en": [
+        "First-hand interview with founder Prof. Jia Xize, filmed by Brainnews on the congress floor",
+        "Their stack runs from one-click brain-image analysis to BCI decoding and closed-loop neuromodulation, aimed at translation from research to clinic",
+        "Framed as academic exchange and industry information rather than a product launch or medical advice"
+      ],
+      "url": "https://www.bilibili.com/video/BV1LXCizRE7L/",
+      "published": "2026-12-09T07:35:22Z",
+      "source": "bilibili",
+      "brief": "Brainnews 在浦江创新论坛·2026 脑机接口大会展位现场，对谈脑海科技创始人贾熙泽教授：从一键式脑影像分析，到脑机接口解码与精准神经调控闭环，讨论非侵入式路线如何从科研走向临床。视频为现场一手拍摄，属行业资讯与学术交流，不是产品发布，也不构成医疗建议。",
+      "brief_en": "Brainnews talks with Naohai founder Prof. Jia Xize on the congress floor about a non-invasive roadmap: one-click brain-image analysis, BCI decoding, and closed-loop neuromodulation moving from research to the clinic. Shot first-hand at the venue; it is industry information and academic exchange rather than a product launch or medical advice.",
+      "language": "zh",
+      "tags": [
+        "bci",
+        "eeg",
+        "neuroimaging",
+        "conference"
+      ],
+      "raw_excerpt": "脑海科技展位直击！浦江创新论坛 · 2026 脑机接口大会现场，Brainnews与脑海科技创始人贾熙泽教授进行对谈。从科研到临床，从一键式脑影像分析，到脑机接口解码与精准神经调控闭环……（本视频内容仅供学术交流、行业资讯分享之用，不构成任何医疗建议。）",
+      "fetched_at": "2026-12-10T04:36:52Z",
+      "platform": "bilibili",
+      "content_type": "video",
+      "upstream_id": "BV1LXCizRE7L",
+      "author_handle": "brainnews--杏仁核学堂",
+      "metrics": {
+        "play": null,
+        "like": null,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 7,
+      "why_valuable": "大会现场一手对谈而非通稿，可用于追踪国内非侵入式 BCI 厂商的技术路线与临床口径。"
+    }
+  ],
+  "stats": {
+    "fetched": 72,
+    "prefiltered": 46,
+    "llm_rows": 26,
+    "kept": 2,
+    "llm_failed": false,
+    "llm_skipped_batches": 0,
+    "conflicts_dropped": 0
+  }
+}
