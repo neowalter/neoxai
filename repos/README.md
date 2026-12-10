@@ -2,7 +2,7 @@
 
 Open-source **BCI / EEG / agent** GitHub projects whose authors were contacted through neoxai outreach. This folder is a **link + metadata** catalog for [neox-ai.com](https://neox-ai.com). We do **not** vendor their source trees.
 
-Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **666** entries after batch59.
+Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **674** entries after batch60.
 
 | Repo | Author | Description | Last push | Stars |
 | --- | --- | --- | --- | --- |
@@ -672,3 +672,11 @@ Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.co
 | [neuronics-eeg](https://github.com/kamenzh/neuronics-eeg) | @kamenzh | A budget-focused EEG brain–computer interface project exploring a c... | 2026-12-09 | 3 |
 | [BCI_MazeGame](https://github.com/mcjiansheng/BCI_MazeGame) | @mcjiansheng | BCI Maze: motor-imagery decoding on BCI Competition IV 2a/2b (FBCNe... | 2026-12-09 | 2 |
 | [eeg_emotion_decoding](https://github.com/sapphire-cision/eeg_emotion_decoding) | @sapphire-cision | Leakage-controlled EEG emotion decoding: nested leave-one-session-o... | 2026-12-07 | 1 |
+| [belap-neurolab](https://github.com/Alfart18/belap-neurolab) | @Alfart18 | Open-source multimodal neurophysiology platform for real-time LSL/X... | 2026-12-10 | 1 |
+| [qml-motor-imagery-eeg](https://github.com/DilayGulhan/qml-motor-imagery-eeg) | @DilayGulhan | Hybrid quantum-classical classification of motor imagery EEG (BCI C... | 2026-12-09 | 1 |
+| [NeuroLink-BCI](https://github.com/Gioele-Rolando/NeuroLink-BCI) | @Gioele-Rolando | Ultra-lightweight (~20.8g) 4-channel active dry-electrode EEG and m... | 2026-12-10 | 1 |
+| [neuro-swarm-command](https://github.com/Sametoymak99/neuro-swarm-command) | @Sametoymak99 | Neuro-Swarm Command: BrainFlow + OpenBCI Cyton + PhysioNet SNN-BCI ... | 2026-12-02 | 1 |
+| [ssvep_test](https://github.com/Tsaimingchun14/ssvep_test) | @Tsaimingchun14 | Three-class SSVEP test for a BCI car competition: LSL receiver, fli... | 2026-12-07 | 1 |
+| [EEG-BCI](https://github.com/mmunonz/EEG-BCI) | @mmunonz | Cross-day motor-imagery decoding on BCI Competition IV 2a/2b: forwa... | 2026-12-09 | 1 |
+| [neuroreplicate](https://github.com/nilanbeigibeigi/neuroreplicate) | @nilanbeigibeigi | Reproducible EEG + ML research pipeline on 105 real people (PhysioN... | 2026-12-06 | 1 |
+| [-Motor-Imagery-Based-Brain-Computer-Interface-with-Reduced-EEG-Channels](https://github.com/roshelle-en/-Motor-Imagery-Based-Brain-Computer-Interface-with-Reduced-EEG-Channels) | @roshelle-en | Motor imagery BCI with reduced EEG channels (University of Moratuwa... | 2026-12-08 | 1 |
