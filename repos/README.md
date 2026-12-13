@@ -2,7 +2,7 @@
 
 Open-source **BCI / EEG / agent** GitHub projects whose authors were contacted through neoxai outreach. This folder is a **link + metadata** catalog for [neox-ai.com](https://neox-ai.com). We do **not** vendor their source trees.
 
-Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **674** entries after batch60.
+Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **684** entries after batch61.
 
 | Repo | Author | Description | Last push | Stars |
 | --- | --- | --- | --- | --- |
@@ -680,3 +680,13 @@ Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.co
 | [EEG-BCI](https://github.com/mmunonz/EEG-BCI) | @mmunonz | Cross-day motor-imagery decoding on BCI Competition IV 2a/2b: forwa... | 2026-12-09 | 1 |
 | [neuroreplicate](https://github.com/nilanbeigibeigi/neuroreplicate) | @nilanbeigibeigi | Reproducible EEG + ML research pipeline on 105 real people (PhysioN... | 2026-12-06 | 1 |
 | [-Motor-Imagery-Based-Brain-Computer-Interface-with-Reduced-EEG-Channels](https://github.com/roshelle-en/-Motor-Imagery-Based-Brain-Computer-Interface-with-Reduced-EEG-Channels) | @roshelle-en | Motor imagery BCI with reduced EEG channels (University of Moratuwa... | 2026-12-08 | 1 |
+| [eeg-lab](https://github.com/Antros1995/eeg-lab) | @Antros1995 | Personal open-source EEG lab for the Upside Down Labs NPG Lite: Cho... | 2026-12-11 | 1 |
+| [bci-bridge](https://github.com/bahin1st/bci-bridge) | @bahin1st | Stream live EEG from any Lab Streaming Layer (LSL) amplifier to web... | 2026-12-13 | 1 |
+| [NeuroBridge](https://github.com/evangel2022/NeuroBridge) | @evangel2022 | A desktop workstation for exploring real EEG alongside an interacti... | 2026-12-11 | 1 |
+| [realtime-mi-bci](https://github.com/josecarita/realtime-mi-bci) | @josecarita | Real-time motor-imagery BCI: LSL EEG stream → causal decoder → simu... | 2026-12-12 | 1 |
+| [muse-eeg-osc](https://github.com/kaethanv/muse-eeg-osc) | @kaethanv | Stream raw Muse 2 EEG into Max/MSP over OSC, with full-rate CSV log... | 2026-12-11 | 1 |
+| [eegboard](https://github.com/luxysanti/eegboard) | @luxysanti | Single-channel discrete-component EEG acquisition board (KiCad + LT... | 2026-12-12 | 1 |
+| [cortex-studio](https://github.com/orhanucok/cortex-studio) | @orhanucok | NeuroAI workbench for the Meta Universal Brain EEG model: embed you... | 2026-12-12 | 1 |
+| [eeg-research-assistant](https://github.com/weihai-xia/eeg-research-assistant) | @weihai-xia | Evidence-grounded research assistant for EEG papers | 2026-12-02 | 1 |
+| [EpilepsyAgent](https://github.com/whitee22m-code/EpilepsyAgent) | @whitee22m-code | Offline EEG replay and seizure prediction research with heterogeneo... | 2026-12-11 | 1 |
+| [bci-knowlege-assistant](https://github.com/zaiguihuashuxia/bci-knowlege-assistant) | @zaiguihuashuxia | 脑机接口实验室知识与设备使用助手：多格式文档 RAG（改写 + 向量/BM25 混合检索 + RRF + 重排），回答带 [n] 引用... | 2026-11-15 | 1 |
