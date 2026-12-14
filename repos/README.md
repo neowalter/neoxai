@@ -2,7 +2,7 @@
 
 Open-source **BCI / EEG / agent** GitHub projects whose authors were contacted through neoxai outreach. This folder is a **link + metadata** catalog for [neox-ai.com](https://neox-ai.com). We do **not** vendor their source trees.
 
-Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **684** entries after batch61.
+Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **693** entries after batch62.
 
 | Repo | Author | Description | Last push | Stars |
 | --- | --- | --- | --- | --- |
@@ -690,3 +690,12 @@ Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.co
 | [eeg-research-assistant](https://github.com/weihai-xia/eeg-research-assistant) | @weihai-xia | Evidence-grounded research assistant for EEG papers | 2026-12-02 | 1 |
 | [EpilepsyAgent](https://github.com/whitee22m-code/EpilepsyAgent) | @whitee22m-code | Offline EEG replay and seizure prediction research with heterogeneo... | 2026-12-11 | 1 |
 | [bci-knowlege-assistant](https://github.com/zaiguihuashuxia/bci-knowlege-assistant) | @zaiguihuashuxia | 脑机接口实验室知识与设备使用助手：多格式文档 RAG（改写 + 向量/BM25 混合检索 + RRF + 重排），回答带 [n] 引用... | 2026-11-15 | 1 |
+| [EEG-Scroller](https://github.com/Mikey-Ku/EEG-Scroller) | @Mikey-Ku | A EEG controlled tiktok/instagram controller | 2026-12-14 | 1 |
+| [Agentic-AI-for-EEG-Analysis](https://github.com/YoussefMagdy111/Agentic-AI-for-EEG-Analysis) | @YoussefMagdy111 | NeuroLab — AI-powered clinical EEG analysis platform. Automated sig... | 2026-12-14 | 1 |
+| [MuseSilk](https://github.com/ZQC8848/MuseSilk) | @ZQC8848 | Muse 2 EEG driving a TouchDesigner particle silk animation | 2026-12-14 | 1 |
+| [EF_Agent](https://github.com/khalil-wu/EF_Agent) | @khalil-wu | An Agent for EEG and Facial Analysis | 2026-12-11 | 1 |
+| [NeuroBot](https://github.com/krishaahuja29/NeuroBot) | @krishaahuja29 | EEG-Based Brain-Computer Interface (BCI) using Deep Learning to dec... | 2026-12-07 | 2 |
+| [neurotech-br](https://github.com/montalvo-projects/neurotech-br) | @montalvo-projects | Interface cerebro-computador (BCI) com EEG: software aberto, result... | 2026-12-14 | 1 |
+| [lite-bci-mcp](https://github.com/nazaninean/lite-bci-mcp) | @nazaninean | Simple MCP server for Muse 2 connection to Claude Desktop | 2026-11-27 | 2 |
+| [NeuroMirror](https://github.com/taragirisaballa/NeuroMirror) | @taragirisaballa | Raspberry Pi-powered EEG observatory for replaying, analyzing, and ... | 2026-12-14 | 1 |
+| [class_ssvep_control_car](https://github.com/xtf0214/class_ssvep_control_car) | @xtf0214 | SSVEP 脑控小车控制、脑电采集与识别测试 | 2026-12-14 | 1 |
