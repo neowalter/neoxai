@@ -1,0 +1,169 @@
+{
+  "date": "2026-12-15",
+  "generated_at": "2026-12-15T02:38:57.749Z",
+  "item_count": 3,
+  "types": {
+    "Tutorial": 1,
+    "News": 2
+  },
+  "highlights": [
+    {
+      "title_zh": "EEG 数据处理原理（中）：一小时带字幕系统课，体系化讲脑电处理原理",
+      "title_en": "EEG data processing principles, part 2: a subtitled one-hour systematic lecture",
+      "url": "https://www.bilibili.com/video/BV17uCszxEL4/",
+      "brief": "BrainScience（茗创科技）的《EEG 数据处理原理》系列中篇，全长 1 小时 02 分，带中文逐句字幕；简介注明配套系统课程资料与数据分析服务（公众号 茗创科技）。属于原理型系统课，适合希望按体系补齐脑电处理基础的读者。"
+    },
+    {
+      "title_zh": "意念先抬手，机器再助力：脑电帽+运动想象如何帮卒中患者重获行动能力",
+      "title_en": "Think first, then the machine assists: how an EEG cap and motor imagery drive stroke rehabilitation",
+      "url": "https://www.bilibili.com/read/cv54367390",
+      "brief": "广东崇爱医院（广东药科大学附属第一医院崇爱康复医院）介绍其神经调控与脑机接口康复中心的卒中康复流程：患者戴脑电帽想象抬手，设备实时解码运动意图并驱动电刺激仪或外骨骼完成动作，以「念头—动作—反馈」闭环做主动训练。中心于 2026-03-28 启用，另配手功能/下肢步态机器人与经颅磁刺激；文中引用我国 1494 万卒中患者等公开数据。"
+    },
+    {
+      "title_zh": "《流浪地球3》的「感官投影」离现实多远？Meta 脑解码器拆解",
+      "title_en": "How far is 'sensory projection' from reality? A breakdown of Meta FAIR's brain perception decoder",
+      "url": "https://www.bilibili.com/video/BV1QgCXztECc/",
+      "brief": "借《流浪地球3》新片段的「感官投影」设定切入，拆解 Meta FAIR 公开的脑感知解码器手稿：用 fMRI 脑信号重建受试者正在看的画面、声音与台词，数据来自 Courtois NeuroMod 的 4 位志愿者（每人约 65.6 小时）。关键结果包括 17 项指标中 16 项显著领先、台词判定 113 题过 80 题；限制是代码未公开、跨被试迁移还差得远。fMRI 属非侵入式路线。"
+    }
+  ],
+  "github_path": "docs/bci-cn-daily/2026-12-15.md",
+  "items": [
+    {
+      "type": "Tutorial",
+      "level": "Intermediate",
+      "title_zh": "EEG 数据处理原理（中）：一小时带字幕系统课，体系化讲脑电处理原理",
+      "title_en": "EEG data processing principles, part 2: a subtitled one-hour systematic lecture",
+      "bullets_zh": [
+        "时长 1:02:51，带中文逐句字幕，是《EEG 数据处理原理》系列的中篇",
+        "发布方 BrainScience（茗创科技）提供系统课程资料与数据分析服务（公众号 茗创科技）",
+        "原理型长课，适合按系列连续学习，而非零散技巧单点"
+      ],
+      "bullets_en": [
+        "1:02:51 long, with sentence-by-sentence Chinese subtitles; the middle instalment of a lecture series on EEG data-processing principles",
+        "Published by BrainScience (Mingchuang Technology), which offers systematic course material and data-analysis services via its WeChat account",
+        "A principles-first lecture meant to be followed as a series rather than as one-off tips"
+      ],
+      "url": "https://www.bilibili.com/video/BV17uCszxEL4/",
+      "published": "2026-12-14T11:37:04Z",
+      "source": "bilibili",
+      "brief": "BrainScience（茗创科技）的《EEG 数据处理原理》系列中篇，全长 1 小时 02 分，带中文逐句字幕；简介注明配套系统课程资料与数据分析服务（公众号 茗创科技）。属于原理型系统课，适合希望按体系补齐脑电处理基础的读者。",
+      "brief_en": "The middle instalment of BrainScience's EEG data-processing principles series: 1:02:51 long, with sentence-by-sentence Chinese subtitles, and a note pointing to systematic course material and data-analysis services via its WeChat account. A principles-first lecture for readers who want a structured foundation in EEG processing.",
+      "language": "zh",
+      "tags": [
+        "eeg",
+        "tutorial",
+        "signal-processing",
+        "course"
+      ],
+      "raw_excerpt": "EEG数据处理原理（中）｜本课已带中文逐句字幕｜系统课程资料与数据分析服务：公众号 茗创科技",
+      "fetched_at": "2026-12-15T02:38:43Z",
+      "platform": "bilibili",
+      "content_type": "video",
+      "upstream_id": "BV17uCszxEL4",
+      "author_handle": "BrainScience",
+      "metrics": {
+        "play": null,
+        "like": null,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 8,
+      "why_valuable": "脑电处理原理的系统长课带中文字幕，可整段跟学；发布方为脑电培训机构，来源可核。"
+    },
+    {
+      "type": "News",
+      "level": "Beginner",
+      "title_zh": "意念先抬手，机器再助力：脑电帽+运动想象如何帮卒中患者重获行动能力",
+      "title_en": "Think first, then the machine assists: how an EEG cap and motor imagery drive stroke rehabilitation",
+      "bullets_zh": [
+        "流程：戴脑电帽想象抬手 → 实时解码运动意图 → 驱动电刺激仪/外骨骼完成动作 → 形成「念头—动作—反馈」闭环",
+        "思路：把偏瘫训练从治疗师被动活动，改为患者主动发起意念，再让机器跟随",
+        "配套：手功能与下肢步态训练机器人、经颅磁刺激等；该院神经调控与脑机接口康复中心 2026-03-28 启用"
+      ],
+      "bullets_en": [
+        "Workflow: imagine lifting the hand under an EEG cap, decode the motor intent in real time, then drive stimulation or an exoskeleton so the movement completes — a think-act-feedback loop",
+        "Idea: replace passive, therapist-moved training with rehabilitation the patient initiates by intention, with the machine following",
+        "Setup: hand-function and gait robots, transcranial magnetic stimulation and more; the hospital's neuromodulation and BCI rehabilitation centre opened on 2026-03-28"
+      ],
+      "url": "https://www.bilibili.com/read/cv54367390",
+      "published": "2026-12-14T01:12:00Z",
+      "source": "bilibili",
+      "brief": "广东崇爱医院（广东药科大学附属第一医院崇爱康复医院）介绍其神经调控与脑机接口康复中心的卒中康复流程：患者戴脑电帽想象抬手，设备实时解码运动意图并驱动电刺激仪或外骨骼完成动作，以「念头—动作—反馈」闭环做主动训练。中心于 2026-03-28 启用，另配手功能/下肢步态机器人与经颅磁刺激；文中引用我国 1494 万卒中患者等公开数据。",
+      "brief_en": "Guangdong Chong'ai Hospital describes its stroke-rehab workflow: the patient imagines lifting a hand under an EEG cap, the device decodes the intent in real time and drives stimulation or an exoskeleton — a think-act-feedback loop for active training. The centre opened on 2026-03-28 with hand/gait robots and transcranial magnetic stimulation.",
+      "language": "zh",
+      "tags": [
+        "eeg",
+        "bci",
+        "rehabilitation",
+        "clinical",
+        "stroke"
+      ],
+      "raw_excerpt": "训练开始，患者戴上一顶脑电帽。治疗师让他想象抬手这个动作，不用真的动。设备实时捕捉脑电信号，从信号里读出运动意图，再驱动电刺激仪或者外骨骼机器人，把肢体带着完成动作。念头、动作、反馈连成一个来回，反复练，激活受损神经的可塑性。",
+      "fetched_at": "2026-12-15T02:38:43Z",
+      "platform": "bilibili",
+      "content_type": "article",
+      "upstream_id": "cv54367390",
+      "author_handle": "广东崇爱医院",
+      "metrics": {
+        "play": null,
+        "like": null,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 7,
+      "why_valuable": "非侵入式卒中康复的具体临床流程（脑电帽+运动想象+机器人），机构与中心启用日期可核。"
+    },
+    {
+      "type": "News",
+      "level": "Advanced",
+      "title_zh": "《流浪地球3》的「感官投影」离现实多远？Meta 脑解码器拆解",
+      "title_en": "How far is 'sensory projection' from reality? A breakdown of Meta FAIR's brain perception decoder",
+      "bullets_zh": [
+        "输入/输出：用 fMRI 脑信号重建受试者正在看的画面、声音与台词；数据来自 Courtois NeuroMod 的 4 位志愿者（每人约 65.6 小时）",
+        "成绩：单人、首次观看、不做平均时 17 项指标中 16 项显著优于以往方法；换没见过的电影仍 17 项领先但并非全部显著",
+        "限制：目前是手稿、代码待论文接收后公开；跨被试迁移只剩本人模型的 41%–55%，用新人 5% 数据微调后回到 77%–90%"
+      ],
+      "bullets_en": [
+        "Input/output: reconstruct what a subject is seeing, hearing and hearing-said from fMRI signals; data from four Courtois NeuroMod volunteers, about 65.6 hours each",
+        "Results: single subject, first viewing, no averaging — 16 of 17 metrics significantly beat prior methods; on unseen films it still leads on 17 but not all significantly",
+        "Limits: a manuscript so far, code promised after acceptance; cross-subject transfer retains only 41-55% of the within-subject gain, recovering to 77-90% after fine-tuning on 5% of a new subject's data"
+      ],
+      "url": "https://www.bilibili.com/video/BV1QgCXztECc/",
+      "published": "2026-12-14T10:36:59Z",
+      "source": "bilibili",
+      "brief": "借《流浪地球3》新片段的「感官投影」设定切入，拆解 Meta FAIR 公开的脑感知解码器手稿：用 fMRI 脑信号重建受试者正在看的画面、声音与台词，数据来自 Courtois NeuroMod 的 4 位志愿者（每人约 65.6 小时）。关键结果包括 17 项指标中 16 项显著领先、台词判定 113 题过 80 题；限制是代码未公开、跨被试迁移还差得远。fMRI 属非侵入式路线。",
+      "brief_en": "Framed by a new The Wandering Earth 3 clip, this breakdown covers Meta FAIR's brain perception decoder manuscript: reconstructing what a subject sees, hears and hears-said from fMRI. Four Courtois NeuroMod volunteers, ~65.6 hours each; 16 of 17 metrics beat prior work, 80 of 113 subtitle questions pass. Code is not out; cross-subject transfer is weak.",
+      "language": "zh",
+      "tags": [
+        "fmri",
+        "brain-decoding",
+        "meta",
+        "paper",
+        "non-invasive"
+      ],
+      "raw_excerpt": "Meta FAIR 公开了脑感知解码器（Brain Perception Decoder），方向正好相反：从 fMRI 脑扫描里往外读，重建一个人正在看的画面、声音和台词……目前公开的是手稿，还没正式发表；代码要等论文被接收后公开。",
+      "fetched_at": "2026-12-15T02:38:43Z",
+      "platform": "bilibili",
+      "content_type": "video",
+      "upstream_id": "BV1QgCXztECc",
+      "author_handle": "FireUG技术社区",
+      "metrics": {
+        "play": null,
+        "like": null,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 7,
+      "why_valuable": "把 Meta 脑解码器手稿的数据规模、指标与限制逐条拆清，非侵入式 fMRI 解码，可对照论文复核。"
+    }
+  ],
+  "stats": {
+    "fetched": 72,
+    "prefiltered": 53,
+    "llm_rows": 19,
+    "kept": 3,
+    "llm_failed": false,
+    "llm_skipped_batches": 0,
+    "conflicts_dropped": 0
+  }
+}
