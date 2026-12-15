@@ -2,7 +2,7 @@
 
 Open-source **BCI / EEG / agent** GitHub projects whose authors were contacted through neoxai outreach. This folder is a **link + metadata** catalog for [neox-ai.com](https://neox-ai.com). We do **not** vendor their source trees.
 
-Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **693** entries after batch62.
+Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **704** entries after batch63.
 
 | Repo | Author | Description | Last push | Stars |
 | --- | --- | --- | --- | --- |
@@ -699,3 +699,14 @@ Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.co
 | [lite-bci-mcp](https://github.com/nazaninean/lite-bci-mcp) | @nazaninean | Simple MCP server for Muse 2 connection to Claude Desktop | 2026-11-27 | 2 |
 | [NeuroMirror](https://github.com/taragirisaballa/NeuroMirror) | @taragirisaballa | Raspberry Pi-powered EEG observatory for replaying, analyzing, and ... | 2026-12-14 | 1 |
 | [class_ssvep_control_car](https://github.com/xtf0214/class_ssvep_control_car) | @xtf0214 | SSVEP 脑控小车控制、脑电采集与识别测试 | 2026-12-14 | 1 |
+| [eegstudio](https://github.com/1oipolk/eegstudio) | @1oipolk | EEG workbench 2.0: ingest, step-wise preprocessing, waveform review... | 2026-12-14 | 1 |
+| [EEG-ECG-Sync-code](https://github.com/DreiBock/EEG-ECG-Sync-code) | @DreiBock | Simultaneous EEG and ECG with ADS1299 + nRF5340, Bluetooth LE strea... | 2026-12-15 | 1 |
+| [NeuralSensor](https://github.com/Mavecit0/NeuralSensor) | @Mavecit0 | Regulacion sensorial en VR con EEG AURA y GSR | 2026-12-15 | 1 |
+| [latent-listening](https://github.com/Pixedar/latent-listening) | @Pixedar | Fly through a sound generator's latent space with your EEG | 2026-12-11 | 2 |
+| [eeg-multi-agent-public](https://github.com/QM-newer/eeg-multi-agent-public) | @QM-newer | EEG-MAS: quality-aware multi-agent system for pediatric EEG screeni... | 2026-11-14 | 1 |
+| [agentic-feature-exploration](https://github.com/cURL-faraz/agentic-feature-exploration) | @cURL-faraz | An agentic AI research pipeline for EEG feature discovery and sleep... | 2026-11-10 | 1 |
+| [JAYWave-EEG-Decoding](https://github.com/jaa5405/JAYWave-EEG-Decoding) | @jaa5405 | Cross-subject EEG decoding for brain–computer interfaces. Neural In... | 2026-12-15 | 1 |
+| [dp-lslviz](https://github.com/matthiasdold/dp-lslviz) | @matthiasdold | A high performance LSL visualization and playback tool | 2026-12-15 | 1 |
+| [neurocursor-eeg](https://github.com/serinacode/neurocursor-eeg) | @serinacode | Motor imagery EEG decoding, subject adaptation, and confidence-awar... | 2026-12-14 | 1 |
+| [eeg-lab](https://github.com/sunjinghang2008/eeg-lab) | @sunjinghang2008 | EEG 运动想象解码工作台：BCI IV 2a 数据集、CSP 基线、EEGNet | 2026-12-15 | 1 |
+| [SSVEP_Dev_Toolkit](https://github.com/yut-mk/SSVEP_Dev_Toolkit) | @yut-mk | A GUI-based SSVEP training tool with a variety of compatible headse... | 2026-12-14 | 1 |
