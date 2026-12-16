@@ -2,7 +2,7 @@
 
 Open-source **BCI / EEG / agent** GitHub projects whose authors were contacted through neoxai outreach. This folder is a **link + metadata** catalog for [neox-ai.com](https://neox-ai.com). We do **not** vendor their source trees.
 
-Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **704** entries after batch63.
+Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **715** entries after batch64.
 
 | Repo | Author | Description | Last push | Stars |
 | --- | --- | --- | --- | --- |
@@ -710,3 +710,14 @@ Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.co
 | [neurocursor-eeg](https://github.com/serinacode/neurocursor-eeg) | @serinacode | Motor imagery EEG decoding, subject adaptation, and confidence-awar... | 2026-12-14 | 1 |
 | [eeg-lab](https://github.com/sunjinghang2008/eeg-lab) | @sunjinghang2008 | EEG 运动想象解码工作台：BCI IV 2a 数据集、CSP 基线、EEGNet | 2026-12-15 | 1 |
 | [SSVEP_Dev_Toolkit](https://github.com/yut-mk/SSVEP_Dev_Toolkit) | @yut-mk | A GUI-based SSVEP training tool with a variety of compatible headse... | 2026-12-14 | 1 |
+| [d21-bci-repro](https://github.com/Dormir31411/d21-bci-repro) | @Dormir31411 | BCI Competition IV 2a reproduction baselines | 2026-12-16 | 1 |
+| [A-Predictive-Text-Interface-for-BCIs](https://github.com/FranciszekMierzejewski/A-Predictive-Text-Interface-for-BCIs) | @FranciszekMierzejewski | Dissertation prototype of a predictive-text interface for a non-invasive EEG-based P300 BCI speller | 2026-12-15 | 1 |
+| [openbci](https://github.com/GXHW22/openbci) | @GXHW22 | OpenBCI V3-32 Windows toolkit, alpha training and SSVEP experiments | 2026-12-16 | 1 |
+| [NeuroCircuit](https://github.com/HsiaoCheng929/NeuroCircuit) | @HsiaoCheng929 | An EEG- and EMG-controlled circuit puzzle game developed for the Bi... | 2026-12-16 | 1 |
+| [neuroscope-studio](https://github.com/Joshua-K-Johnson/neuroscope-studio) | @Joshua-K-Johnson | A research workbench for EEG, neuroimaging and physiological signal... | 2026-12-16 | 1 |
+| [bci-knowledge-assistant](https://github.com/Mark-Su001/bci-knowledge-assistant) | @Mark-Su001 | BCI Knowledge Assistant: Streamlit retrieval-augmented question ans... | 2026-12-14 | 1 |
+| [califreeEEG](https://github.com/jm020827/califreeEEG) | @jm020827 | calibration-free EEG decoding model | 2026-12-16 | 1 |
+| [OmniBCI](https://github.com/lincker/OmniBCI) | @lincker | Cross-platform BCI framework for EEG acquisition, real-time signal ... | 2026-12-16 | 1 |
+| [zhentec-eeg2set](https://github.com/mate8585888/zhentec-eeg2set) | @mate8585888 | Convert ZhenTecBCI CSV recordings to EEGLAB SET, with optional BDF ... | 2026-12-16 | 1 |
+| [erp-lab](https://github.com/tarun-227/erp-lab) | @tarun-227 | ERP Lab: interactive web module for learning EEG epoching and event... | 2026-12-10 | 1 |
+| [p300-speller](https://github.com/tsmyda/p300-speller) | @tsmyda | P300 speller reconstruction from EEG (BNCI 2014-008): annotation ch... | 2026-12-16 | 1 |
