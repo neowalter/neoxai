@@ -2,7 +2,7 @@
 
 Open-source **BCI / EEG / agent** GitHub projects whose authors were contacted through neoxai outreach. This folder is a **link + metadata** catalog for [neox-ai.com](https://neox-ai.com). We do **not** vendor their source trees.
 
-Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **715** entries after batch64.
+Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **726** entries after batch65.
 
 | Repo | Author | Description | Last push | Stars |
 | --- | --- | --- | --- | --- |
@@ -721,3 +721,14 @@ Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.co
 | [zhentec-eeg2set](https://github.com/mate8585888/zhentec-eeg2set) | @mate8585888 | Convert ZhenTecBCI CSV recordings to EEGLAB SET, with optional BDF ... | 2026-12-16 | 1 |
 | [erp-lab](https://github.com/tarun-227/erp-lab) | @tarun-227 | ERP Lab: interactive web module for learning EEG epoching and event... | 2026-12-10 | 1 |
 | [p300-speller](https://github.com/tsmyda/p300-speller) | @tsmyda | P300 speller reconstruction from EEG (BNCI 2014-008): annotation ch... | 2026-12-16 | 1 |
+| [SSVEP-EEG-Classification](https://github.com/2574542185-cloud/SSVEP-EEG-Classification) | @2574542185-cloud | SSVEP target recognition on the Tsinghua Benchmark dataset: compari... | 2026-12-15 | 1 |
+| [EEG_MUSE](https://github.com/Abhi-K-P/EEG_MUSE) | @Abhi-K-P | EEG and brain state recording with MUSE-02 headband | 2026-12-17 | 1 |
+| [Exocortex](https://github.com/armgord/Exocortex) | @armgord | 8-channel EEG acquisition hardware for a brain–computer interface: ... | 2026-12-17 | 1 |
+| [MindType](https://github.com/catherinez1212/MindType) | @catherinez1212 | An EEG-Based Brain-Computer Input System Using Deep Learning | 2026-12-17 | 1 |
+| [bci](https://github.com/ggxxgxxgg/bci) | @ggxxgxxgg | BCI acquisition firmware for nRF52833 reading 16-channel RHS2116 da... | 2026-12-17 | 1 |
+| [bci-eeg-portfolio](https://github.com/jinheliu542-lab/bci-eeg-portfolio) | @jinheliu542-lab | P300 BCI EEG pipeline with MOABB, MNE-Python and scikit-learn: repr... | 2026-12-15 | 2 |
+| [eeg-motor-imagery](https://github.com/jueyuew-coder/eeg-motor-imagery) | @jueyuew-coder | Left/right-hand motor-imagery EEG decoding with few-shot personal c... | 2026-12-15 | 1 |
+| [bci](https://github.com/liney789/bci) | @liney789 | BCI speech prototype: multichannel brain-signal acquisition, filter... | 2026-12-15 | 1 |
+| [neurovoice-bci](https://github.com/parasgoutam663-ctrl/neurovoice-bci) | @parasgoutam663-ctrl | NeuroVoice real-EEG BCI web app trained on PhysioNet motor-imagery ... | 2026-12-16 | 1 |
+| [basil-health-ai-assessment](https://github.com/tarubee19/basil-health-ai-assessment) | @tarubee19 | Auditing an EEG motor-imagery pipeline (PhysioNet EEGBCI): six defe... | 2026-12-16 | 1 |
+| [eeg-session-qc](https://github.com/weonjin/eeg-session-qc) | @weonjin | Dependency-free quality-control reports for multi-channel EEG CSV r... | 2026-12-17 | 1 |
