@@ -1,119 +1,211 @@
 {
-  "date": "2026-12-17",
-  "generated_at": "2026-12-16T22:49:24.676Z",
-  "item_count": 2,
+  "date": "2026-12-19",
+  "generated_at": "2026-12-18T21:46:02.890Z",
+  "item_count": 4,
   "types": {
-    "Project": 1,
-    "News": 1
+    "Benchmark": 1,
+    "Project": 3
   },
   "highlights": [
     {
-      "title_zh": "braindecode 静默失效修复潮：zip 悄悄截断试次、padding_mode 被吞、全部试次丢光只报维度错",
-      "title_en": "braindecode Silent-Failure Fix Wave: zip Silently Truncates Trials, padding_mode Swallowed, All-Trials-Dropped Surfaced Only as a Dimension Error",
-      "url": "https://github.com/braindecode/braindecode/pull/1925",
-      "brief": "braindecode v2.0 审计进入**数据构造与卷积层**，单日合并十余个静默失效修复：**#1925 `create_from_X_y` 此前用 `zip(X,y)` 配对试次与标签——长度不等时无声截断**（PR 原话：5 trials with 3 targets gave a dataset of 3 trials），训练集悄悄变小、类别平衡悄然失真；**#1921 `CausalConv1d` 收下 `padding_mode` 却永远零填充**——边界行为文档承诺、实现不兑现，现直接拒绝该参数；**#1927 全部试次短于窗口时静默丢光**，报错只剩空数组维度异常。同波还有 ch_names 传 NumPy 数组（#1924）（#1919）等。**用 braindecode 批量造数据集的流水线值得自查：标签对齐与窗口丢弃是否也曾「安静地错」**。"
+      "title_zh": "EEG 基础模型基准 EEG-FM-Compass 扩容：系统评测 Meta UBM 与 REVE，并修正少样本窗口方法学",
+      "title_en": "EEG Foundation Model Benchmark EEG-FM-Compass Expands: Systematic Evaluation of Meta's UBM and REVE, with Few-Shot Window Methodology Fixed",
+      "url": "https://github.com/Dingkun0817/EEG-FM-Benchmark",
+      "brief": "EEG 基础模型「评测基准荒」里少见的活跃者：**EEG-FM-Compass 12-18 宣布把 Meta 的 UBM（universal-brain-model）与 NeurIPS-2025 REVE 纳入系统评测**（配套论文 arXiv:2612.20103，HF 模型链齐），同日 #7 **修正 BNCI2015001 会话选择并把运动想象少样本窗口统一为 4 秒**——关键方法学信号：**此前不少 FM 论文的 few-shot 协议窗口不一，跨模型「领先」可能部分是评测配置差**。LaBraM/EEGFoundation/CBRA 谱系选型建议以修正后协议重读榜单。本 lane 连续追踪的 EEG 基础模型生态（12-09 EEGDash Zarr、12-06 braindecode 审计）再添公共评测层——「数据底座＋公共基准」两块拼图都在变实。"
     },
     {
-      "title_zh": "慧创发布穿戴式 fNIRS＋EEG＋眼动三模态采集系统：支持 30+ 人超扫描同步",
-      "title_en": "Huichuang Launches a Wearable fNIRS + EEG + Eye-Tracker Trimodal Acquisition System Supporting 30+ Person Hyperscanning",
-      "url": "https://www.bilibili.com/video/BV1C3U3z5Ehq",
-      "brief": "国产 fNIRS 头部厂商**慧创医疗（慧创近红外）官方账号发布穿戴式「fNIRS＋EEG＋眼动仪」三模态采集系统**，宣称支持 **30+ 人超扫描同步**。对国内低容量神经科学社区这是硬件侧的实质信号：①**社会脑/交互式 BCI 范式**（师生、医患、多人协作）此前受限于 fNIRS 同步规模（常见 16–22 台），30+ 若属实即把可设计的群体规模抬高一档；②fNIRS＋EEG＋眼动三模态穿戴化直指**生态效度**——实验室外采集运动伪迹管理是真正门槛，建议关注其同步精度指标（硬件 trigger 还是软件对齐）与 NirSpark 对三模态联合分析的支持。厂商官方发布、无第三方评测前请保留预期；已发北师大认知神经科学课程与一站式分析软件，生态成熟度可查。"
+      "title_zh": "MNE：SNIRF 测量时间「替换」而非「转换」时区致整体偏移；ICA BWS 评分改用局部 RNG",
+      "title_en": "MNE: SNIRF Measurement Time Was Replaced (Not Converted) to UTC, Shifting Timestamps; ICA BWS Score Now Uses a Local RNG",
+      "url": "https://github.com/mne-tools/mne-python/pull/14733",
+      "brief": "MNE 本日两击「静默失效」：**#14733 SNIRF（fNIRS）测量时间此前把带时区时间戳的 tzinfo 直接替换成 UTC 而非做换算**——PR 原话：`14:19:51.0+01:00` 被读成 `14:19:51 UTC`（应为 13:19:51），跨时区采集的 fNIRS 与行为日志/眼动等多模态对齐将**整体偏移数小时且毫无警告**；SNIRF 用户请按版本回查 `raw.info['meas_date']`。**#14382 ICA BWS 评分消耗全局 RNG**——同一脚本中 ICA 之后的 dropout/划分不再可复现，改局部 RNG 修复。加上昨日的 multitaper 空频率显式报错与 anonymize 不查 annotations 注记，MNE 正把**时间轴、随机流、脱敏**三个静默角落逐个点亮。"
+    },
+    {
+      "title_zh": "braindecode：非裁剪模式 predict_trials 返回 target_transform 之前的标签——评估结果与模型所用标签悄悄不一致",
+      "title_en": "braindecode: Non-Cropped predict_trials Returned Targets from Before target_transform — Evaluation Labels Silently Disagreed with the Model's",
+      "url": "https://github.com/braindecode/braindecode/pull/1929",
+      "brief": "braindecode 审计进入**评估返回值层**：**#1929 非裁剪模式 `predict_trials` 从 `X.get_metadata()` 读目标——而元数据标签早于 `target_transform`**，PR 原话「returned targets disagreed with labels used by the model」：凡做标签重映射（左右手互换等）的用户，**返回的 ground truth 与模型预测不在同一编码空间**，逐试次正确率/混淆矩阵系统性错而总分可能看似正常；`Subset` 用户直接崩。修复后统一走 dataset items。**用非裁剪模式＋target_transform 出过逐试次分析的团队建议按版本重算**。本 lane「静默失效」第 28 天：继 zip 截断（12-17）、时区替换（今日 MNE）后，评估层错位补上最后一环。"
     }
   ],
-  "github_path": "docs/bci-cn-daily/2026-12-17.md",
+  "github_path": "docs/bci-cn-daily/2026-12-19.md",
   "items": [
     {
-      "type": "Project",
+      "type": "Benchmark",
       "level": "Advanced",
-      "title_zh": "braindecode 静默失效修复潮：zip 悄悄截断试次、padding_mode 被吞、全部试次丢光只报维度错",
-      "title_en": "braindecode Silent-Failure Fix Wave: zip Silently Truncates Trials, padding_mode Swallowed, All-Trials-Dropped Surfaced Only as a Dimension Error",
+      "title_zh": "EEG 基础模型基准 EEG-FM-Compass 扩容：系统评测 Meta UBM 与 REVE，并修正少样本窗口方法学",
+      "title_en": "EEG Foundation Model Benchmark EEG-FM-Compass Expands: Systematic Evaluation of Meta's UBM and REVE, with Few-Shot Window Methodology Fixed",
       "bullets_zh": [
-        "**#1925：`create_from_X_y` 用 `zip(X,y)` 配对——X 与 y 长度不等时静默截断**（5 试次×3 标签→无声产出 3 试次数据集），现改为直接 raise。",
-        "**#1921：`CausalConv1d` 接受但完全忽略 `padding_mode`**——所有配置一律零填充且无警告，现已显式拒绝该参数。",
-        "**#1927：全部事件试次短于窗口时被静默丢光**（accepted_bads_ratio=1.0），用户只见到空数组维度错；现报告丢弃详情。"
+        "12-18 公告：基准**新增对 Meta UBM（universal-brain-model）与 NeurIPS-2025 REVE 的系统评测**，配套论文 arXiv:2612.20103。",
+        "同日 #7 **修正 BNCI2015001 会话选择逻辑、运动想象少样本窗口对齐 4 秒**——此前跨模型对比存在方法学不对齐。",
+        "仓库附 HuggingFace 模型链与可复现评测代码，164★。"
       ],
       "bullets_en": [
-        "#1925: create_from_X_y paired trials and targets with zip(X,y) — mismatched lengths silently truncated (5 trials × 3 targets yielded a 3-trial dataset, no error); now raises.",
-        "#1921: CausalConv1d accepted padding_mode but ignored it entirely — every setting produced zero-padded output without warning; the parameter is now explicitly refused.",
-        "#1927: when every event trial was shorter than window_size_samples (accepted_bads_ratio=1.0), all trials vanished silently and users only saw a dimension error on an empty array; drops are now reported."
+        "Dec-18 announcement: the benchmark adds a systematic evaluation of Meta's UBM (universal-brain-model) and NeurIPS-2025 REVE, with companion paper arXiv:2612.20103.",
+        "Same day, PR #7 fixes BNCI2015001 session selection and aligns motor-imagery few-shot windows to 4 seconds — prior cross-model comparisons were methodologically misaligned.",
+        "Repo ships HuggingFace model links and reproducible evaluation code; 164 stars."
       ],
-      "url": "https://github.com/braindecode/braindecode/pull/1925",
-      "published": "2026-12-16T02:34:00Z",
+      "url": "https://github.com/Dingkun0817/EEG-FM-Benchmark",
+      "published": "2026-12-18T02:09:00Z",
       "source": "github",
       "language": "en",
-      "brief": "braindecode v2.0 审计进入**数据构造与卷积层**，单日合并十余个静默失效修复：**#1925 `create_from_X_y` 此前用 `zip(X,y)` 配对试次与标签——长度不等时无声截断**（PR 原话：5 trials with 3 targets gave a dataset of 3 trials），训练集悄悄变小、类别平衡悄然失真；**#1921 `CausalConv1d` 收下 `padding_mode` 却永远零填充**——边界行为文档承诺、实现不兑现，现直接拒绝该参数；**#1927 全部试次短于窗口时静默丢光**，报错只剩空数组维度异常。同波还有 ch_names 传 NumPy 数组（#1924）（#1919）等。**用 braindecode 批量造数据集的流水线值得自查：标签对齐与窗口丢弃是否也曾「安静地错」**。",
-      "brief_en": "braindecode fix wave: create_from_X_y silently truncated trials when X and y lengths differed (zip semantics); CausalConv1d accepted but ignored padding_mode; all-trials-dropped surfaced only as a dimension error. Plus NumPy ch_names, float32 sensors, DropPath default.",
+      "brief": "EEG 基础模型「评测基准荒」里少见的活跃者：**EEG-FM-Compass 12-18 宣布把 Meta 的 UBM（universal-brain-model）与 NeurIPS-2025 REVE 纳入系统评测**（配套论文 arXiv:2612.20103，HF 模型链齐），同日 #7 **修正 BNCI2015001 会话选择并把运动想象少样本窗口统一为 4 秒**——关键方法学信号：**此前不少 FM 论文的 few-shot 协议窗口不一，跨模型「领先」可能部分是评测配置差**。LaBraM/EEGFoundation/CBRA 谱系选型建议以修正后协议重读榜单。本 lane 连续追踪的 EEG 基础模型生态（12-09 EEGDash Zarr、12-06 braindecode 审计）再添公共评测层——「数据底座＋公共基准」两块拼图都在变实。",
+      "brief_en": "EEG-FM-Compass benchmark adds systematic evaluation of Meta's UBM and NeurIPS-2025 REVE (arXiv:2612.20103) on Dec 18, and fixes BNCI2015001 session selection plus 4-second MI few-shot windows — prior cross-model gaps may partly be protocol artifacts.",
       "tags": [
-        "braindecode",
-        "silent-failure",
-        "data-loading",
-        "conv-layer",
-        "api-design"
+        "eeg-foundation-models",
+        "benchmark",
+        "few-shot",
+        "ubm",
+        "reve"
       ],
-      "raw_excerpt": "PR #1925: \"create_from_X_y pairs trials and targets with zip(X, y). When X and y have different lengths, zip stops at the shorter one, so trials (or targets) were dropped without an error. For example, 5 trials with 3 targets gave a dataset of 3 trials.\"; PR #1921: \"Every padding_mode gave the zero-padded output, with no warning\"; PR #1927: \"When every event trial is shorter than window_size_samples, _compute_window_inds can drop all trials if accepted_bads_ratio=1.0\".",
-      "fetched_at": "2026-12-17T06:35:00+08:00",
+      "raw_excerpt": "README announcement: \"[2026.12.18] News: We have extended EEG-FM-Compass with a systematic evaluation of UBM and REVE, adding their results to our benchmark. See 'An Evaluation of the Universal Brain Model on the EEG-FM-Compass Benchmark' (arXiv:2612.20103)\"; commit 512a896fb1 \"Fix BNCI2015001 session selection and align MI few-shot windows to 4 seconds (#7)\".",
+      "fetched_at": "2026-12-19T05:45:00+08:00",
       "platform": "github",
       "content_type": "repo",
-      "upstream_id": "braindecode/braindecode#1925",
-      "author_handle": "braindecode",
+      "upstream_id": "Dingkun0817/EEG-FM-Benchmark@512a896fb1",
+      "author_handle": "Dingkun0817",
       "metrics": {
         "play": null,
-        "like": 1356,
+        "like": 164,
         "collect": null,
         "comment": null
       },
       "quality_score": 8,
-      "why_valuable": "标签错位静默截断直接扭曲训练分布；因果卷积边界行为与文档相悖。"
+      "why_valuable": "统一少样本窗口揭示旧榜单配置差；Meta UBM 首次进公共 EEG 基准。"
     },
     {
-      "type": "News",
-      "level": "Intermediate",
-      "title_zh": "慧创发布穿戴式 fNIRS＋EEG＋眼动三模态采集系统：支持 30+ 人超扫描同步",
-      "title_en": "Huichuang Launches a Wearable fNIRS + EEG + Eye-Tracker Trimodal Acquisition System Supporting 30+ Person Hyperscanning",
+      "type": "Project",
+      "level": "Advanced",
+      "title_zh": "MNE：SNIRF 测量时间「替换」而非「转换」时区致整体偏移；ICA BWS 评分改用局部 RNG",
+      "title_en": "MNE: SNIRF Measurement Time Was Replaced (Not Converted) to UTC, Shifting Timestamps; ICA BWS Score Now Uses a Local RNG",
       "bullets_zh": [
-        "国产近红外头部厂商慧创医疗官方发布：**穿戴式 fNIRS＋EEG＋眼动仪三模态同步采集系统**，主打生态化超扫描。",
-        "官方称支持 **30+ 人同步**——主流 fNIRS 超扫描普遍停留在 16–22 台，规模翻倍量级。",
-        "页面精确时间 2026-12-16 10:17；同账号有 NirSpark 分析软件与北师大卢春明课程等成熟生态。"
+        "**#14733：`read_raw_snirf` 把带时区的 `MeasurementTime` 直接换成 UTC**——`14:19:51+01:00` 读成 14:19:51Z（应为 13:19:51Z），fNIRS 数据整体静默偏移数小时。",
+        "**#14382：ICA BWS 评分此前消耗全局 RNG**——同一脚本里 ICA 之后的其他随机过程不再可复现，改用局部生成器。",
+        "两修复均属「数值对、坐标错」型静默失效：时间轴与随机流污染难以事后察觉。"
       ],
       "bullets_en": [
-        "Domestic fNIRS leader Huichuang Medical officially launched a wearable trimodal acquisition system synchronizing fNIRS, EEG and eye tracking for ecological hyperscanning.",
-        "Claimed to support 30+ simultaneous participants — mainstream fNIRS hyperscanning typically caps at 16–22 units, roughly doubling the field size.",
-        "Page timestamp 2026-12-16 10:17; the same vendor ships NirSpark analysis software and runs courses with Beijing Normal University's Lu Chunming group."
+        "#14733: read_raw_snirf replaced the timezone of MeasurementTime with UTC instead of converting — 14:19:51+01:00 became 14:19:51Z instead of 13:19:51Z, silently shifting fNIRS data by hours.",
+        "#14382: the ICA BWS score consumed the global RNG, so other stochastic steps after ICA in the same script lost reproducibility; a local generator is now used.",
+        "Both are 'values right, coordinates wrong' silent failures: time axes and random-stream contamination are nearly invisible after the fact."
       ],
-      "url": "https://www.bilibili.com/video/BV1C3U3z5Ehq",
-      "published": "2026-12-16T02:17:00Z",
-      "source": "bilibili",
-      "language": "zh",
-      "brief": "国产 fNIRS 头部厂商**慧创医疗（慧创近红外）官方账号发布穿戴式「fNIRS＋EEG＋眼动仪」三模态采集系统**，宣称支持 **30+ 人超扫描同步**。对国内低容量神经科学社区这是硬件侧的实质信号：①**社会脑/交互式 BCI 范式**（师生、医患、多人协作）此前受限于 fNIRS 同步规模（常见 16–22 台），30+ 若属实即把可设计的群体规模抬高一档；②fNIRS＋EEG＋眼动三模态穿戴化直指**生态效度**——实验室外采集运动伪迹管理是真正门槛，建议关注其同步精度指标（硬件 trigger 还是软件对齐）与 NirSpark 对三模态联合分析的支持。厂商官方发布、无第三方评测前请保留预期；已发北师大认知神经科学课程与一站式分析软件，生态成熟度可查。",
-      "brief_en": "Huichuang Medical (leading domestic fNIRS vendor) launched a wearable trimodal system synchronizing fNIRS, EEG and eye tracking, claiming 30+ person hyperscanning — roughly doubling typical group sizes; watch sync-accuracy specs before adoption.",
+      "url": "https://github.com/mne-tools/mne-python/pull/14733",
+      "published": "2026-12-18T16:56:00Z",
+      "source": "github",
+      "language": "en",
+      "brief": "MNE 本日两击「静默失效」：**#14733 SNIRF（fNIRS）测量时间此前把带时区时间戳的 tzinfo 直接替换成 UTC 而非做换算**——PR 原话：`14:19:51.0+01:00` 被读成 `14:19:51 UTC`（应为 13:19:51），跨时区采集的 fNIRS 与行为日志/眼动等多模态对齐将**整体偏移数小时且毫无警告**；SNIRF 用户请按版本回查 `raw.info['meas_date']`。**#14382 ICA BWS 评分消耗全局 RNG**——同一脚本中 ICA 之后的 dropout/划分不再可复现，改局部 RNG 修复。加上昨日的 multitaper 空频率显式报错与 anonymize 不查 annotations 注记，MNE 正把**时间轴、随机流、脱敏**三个静默角落逐个点亮。",
+      "brief_en": "MNE fixes two silent failures: read_raw_snirf replaced timezone with UTC instead of converting (hours-long shifts for cross-timezone fNIRS), and ICA's BWS score consumed the global RNG, breaking downstream reproducibility; now a local generator.",
       "tags": [
-        "fnirs",
-        "hyperscanning",
-        "wearable",
-        "huichuang",
-        "trimodal"
+        "mne",
+        "snirf",
+        "timezone",
+        "rng",
+        "reproducibility"
       ],
-      "raw_excerpt": "B站页面（2026-12-16 10:17:00，账号「慧创近红外」）：「30+人超扫描！慧创穿戴式 fNIRS + EEG + 眼动仪 三模态采集系统 重磅发布 #慧创医疗 #fNIRS+EEG+眼动仪」；简介：「专注于光学脑机接口技术——近红外脑功能成像(fNIRS）的研发与应用」。",
-      "fetched_at": "2026-12-17T06:35:00+08:00",
-      "platform": "bilibili",
-      "content_type": "video",
-      "upstream_id": "BV1C3U3z5Ehq",
-      "author_handle": "慧创近红外",
+      "raw_excerpt": "PR #14733: \"read_raw_snirf replaced the time zone of MeasurementTime with UTC instead of converting to UTC. E.g. 14:19:51.0+01:00 gave meas_date 14:19:51 UTC instead of 13:19:51 UTC\"; commit 5c92a89a1e \"fix(ica): use a local RNG for BWS scores (#14382)\".",
+      "fetched_at": "2026-12-19T05:45:00+08:00",
+      "platform": "github",
+      "content_type": "repo",
+      "upstream_id": "mne-tools/mne-python#14733",
+      "author_handle": "mne-tools",
       "metrics": {
-        "play": 445,
-        "like": null,
+        "play": null,
+        "like": 3639,
         "collect": null,
-        "comment": 2
+        "comment": null
       },
       "quality_score": 7,
-      "why_valuable": "群体 fNIRS 同步规模翻倍；三模态穿戴化利好生态效度研究。"
+      "why_valuable": "跨时区 fNIRS 多模态对齐整体偏移数小时；全局 RNG 污染毁复现。"
+    },
+    {
+      "type": "Project",
+      "level": "Advanced",
+      "title_zh": "braindecode：非裁剪模式 predict_trials 返回 target_transform 之前的标签——评估结果与模型所用标签悄悄不一致",
+      "title_en": "braindecode: Non-Cropped predict_trials Returned Targets from Before target_transform — Evaluation Labels Silently Disagreed with the Model's",
+      "bullets_zh": [
+        "**#1929：非裁剪模式下 `predict_trials` 从 `X.get_metadata()` 读目标——那是 `target_transform` 之前的标签**，与模型实际使用的标签不一致。",
+        "`torch.utils.data.Subset` 更直接崩（无 `get_metadata()`）；现统一经 dataset items 读取，与 `EEGRegressor.predict_trials` 行为对齐。",
+        "同波 #1930：`BaseConcatDataset` 缺失 description 不再炸——审计继续扫边界输入。"
+      ],
+      "bullets_en": [
+        "#1929: in non-cropped mode predict_trials read targets from X.get_metadata(), which precedes target_transform — returned labels disagreed with the ones the model was trained on.",
+        "A torch Subset failed outright (no get_metadata); labels are now read through dataset items, matching EEGRegressor.predict_trials behavior.",
+        "Companion #1930: BaseConcatDataset tolerates missing descriptions as the audit keeps sweeping edge-case inputs."
+      ],
+      "url": "https://github.com/braindecode/braindecode/pull/1929",
+      "published": "2026-12-18T10:15:00Z",
+      "source": "github",
+      "language": "en",
+      "brief": "braindecode 审计进入**评估返回值层**：**#1929 非裁剪模式 `predict_trials` 从 `X.get_metadata()` 读目标——而元数据标签早于 `target_transform`**，PR 原话「returned targets disagreed with labels used by the model」：凡做标签重映射（左右手互换等）的用户，**返回的 ground truth 与模型预测不在同一编码空间**，逐试次正确率/混淆矩阵系统性错而总分可能看似正常；`Subset` 用户直接崩。修复后统一走 dataset items。**用非裁剪模式＋target_transform 出过逐试次分析的团队建议按版本重算**。本 lane「静默失效」第 28 天：继 zip 截断（12-17）、时区替换（今日 MNE）后，评估层错位补上最后一环。",
+      "brief_en": "braindecode #1929: non-cropped predict_trials read targets from metadata that precedes target_transform, so returned labels disagreed with the model's — per-trial metrics silently wrong under label remapping; now read via dataset items.",
+      "tags": [
+        "braindecode",
+        "target-transform",
+        "evaluation",
+        "silent-failure",
+        "labels"
+      ],
+      "raw_excerpt": "PR #1929: \"In non-cropped mode, EEGClassifier.predict_trials(X) read targets from X.get_metadata(). Those labels precede target_transform, so returned targets disagreed with labels used by the model. A torch.utils.data.Subset failed because it lacks get_metadata()\".",
+      "fetched_at": "2026-12-19T05:45:00+08:00",
+      "platform": "github",
+      "content_type": "repo",
+      "upstream_id": "braindecode/braindecode#1929",
+      "author_handle": "braindecode",
+      "metrics": {
+        "play": null,
+        "like": 1357,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 7,
+      "why_valuable": "标签重映射用户的逐试次评估静默错位；审计推进到返回值层。"
+    },
+    {
+      "type": "Project",
+      "level": "Advanced",
+      "title_zh": "新开源：纵向 BCI 临床数据 schema v0.1＋轻量湖仓引擎（Zarr v3/Parquet/DuckDB），对标 WANR 康复试验",
+      "title_en": "New Open Source: Longitudinal BCI Clinical Schema v0.1 Plus a Lightweight Lakehouse Engine (Zarr v3/Parquet/DuckDB), Modeled on the WANR Recovery Trial",
+      "bullets_zh": [
+        "12-18 新建仓：**开放纵向 BCI schema（v0.1.0）＋湖仓引擎**——信号用 Zarr v3（Sharding+Blosc2），表格走 Parquet，查询 DuckDB/Polars，训练直连 PyTorch。",
+        "面向**长期植入/康复队列**：显式对标 WANR（Nicolelis et al. 2026）与卒中临床方案（Bastos-Filho; Castellano）。",
+        "葡语社区作品、day-0 无采用者——记录在案供跟踪，暂按早期项目对待。"
+      ],
+      "bullets_en": [
+        "Repo created Dec 18: an open longitudinal BCI schema (v0.1.0) plus a lakehouse engine — Zarr v3 (Sharding+Blosc2) for signals, Parquet tables, DuckDB/Polars queries, PyTorch-ready.",
+        "Aimed at long-horizon implant/recovery cohorts, explicitly modeled on WANR (Nicolelis et al. 2026) and stroke clinical protocols (Bastos-Filho; Castellano).",
+        "Day-0 project from the Portuguese-speaking community with no adopters yet — recorded for tracking as an early-stage effort."
+      ],
+      "url": "https://github.com/ailake-io/bci-longitudinal",
+      "published": "2026-12-18T20:05:00Z",
+      "source": "github",
+      "language": "en",
+      "brief": "纵向 BCI 数据基础设施再添民间拼图：**bci-longitudinal 发布开放 schema v0.1.0＋轻量湖仓引擎**——信号层 **Zarr v3（Sharding+Blosc2）**、表格 Parquet、查询 DuckDB/Polars、训练侧 PyTorch 直读，显式对标 **WANR 无线全功能康复试验（Nicolelis et al., 2026）**与卒中临床方案。与本 lane 追踪的两条线对照：12-05 国家级脑机数据中心筹建、12-09 EEGDash 的 Zarr 语料分发——**「纵向队列＋版本化信号湖」正成为 BCI 数据层的共同形状**，Zarr v3 连续第三周出现在关键位置。注意其 day-0 状态（无采用者、葡语文档），价值在 schema 设计可参考而非立即可用；建议对照 EEGDash/BIDS 扩展约定跟踪互操作走向。",
+      "brief_en": "New day-0 repo: open longitudinal BCI clinical schema v0.1 with a Zarr v3/Parquet/DuckDB lakehouse engine, modeled on the WANR recovery trial and stroke protocols — third straight week Zarr v3 anchors BCI data infrastructure.",
+      "tags": [
+        "data-infrastructure",
+        "zarr",
+        "longitudinal",
+        "schema",
+        "lakehouse"
+      ],
+      "raw_excerpt": "README: \"BCI Longitudinal Schema & Lakehouse Engine ... Especificação aberta de schema longitudinal e motor Lakehouse leve (Zarr v3 + Parquet + DuckDB/Polars + PyTorch) para estudos clínicos longitudinais de neurorreabilitação baseada em Interface Cérebro-Máquina (BCI), inspirados em protocolos como o WANR (Nicolelis et al., 2026) e ensaios clínicos de AVC\".",
+      "fetched_at": "2026-12-19T05:45:00+08:00",
+      "platform": "github",
+      "content_type": "repo",
+      "upstream_id": "ailake-io/bci-longitudinal",
+      "author_handle": "ailake-io",
+      "metrics": {
+        "play": null,
+        "like": 0,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 7,
+      "why_valuable": "纵向队列 schema 与 Zarr v3 湖仓形状；WANR 类试验的开放数据层尝试。"
     }
   ],
   "stats": {
     "fetched": 132,
-    "prefiltered": 98,
-    "llm_rows": 12,
-    "kept": 2,
+    "prefiltered": 97,
+    "llm_rows": 13,
+    "kept": 4,
     "llm_failed": false,
     "llm_skipped_batches": 0,
     "conflicts_dropped": 0
