@@ -1,196 +1,104 @@
 {
-  "date": "2026-12-19",
-  "generated_at": "2026-12-18T21:46:02.890Z",
-  "item_count": 4,
+  "date": "2026-12-20",
+  "generated_at": "2026-12-19T21:45:29.348Z",
+  "item_count": 2,
   "types": {
-    "Benchmark": 1,
-    "Project": 3
+    "Project": 1,
+    "Benchmark": 1
   },
   "highlights": [
     {
-      "title_zh": "EEG 基础模型基准 EEG-FM-Compass 扩容：系统评测 Meta UBM 与 REVE，并修正少样本窗口方法学",
-      "title_en": "EEG Foundation Model Benchmark EEG-FM-Compass Expands: Systematic Evaluation of Meta's UBM and REVE, with Few-Shot Window Methodology Fixed",
-      "url": "https://github.com/Dingkun0817/EEG-FM-Benchmark",
-      "brief": "EEG 基础模型「评测基准荒」里少见的活跃者：**EEG-FM-Compass 12-18 宣布把 Meta 的 UBM（universal-brain-model）与 NeurIPS-2025 REVE 纳入系统评测**（配套论文 arXiv:2612.20103，HF 模型链齐），同日 #7 **修正 BNCI2015001 会话选择并把运动想象少样本窗口统一为 4 秒**——关键方法学信号：**此前不少 FM 论文的 few-shot 协议窗口不一，跨模型「领先」可能部分是评测配置差**。LaBraM/EEGFoundation/CBRA 谱系选型建议以修正后协议重读榜单。本 lane 连续追踪的 EEG 基础模型生态（12-09 EEGDash Zarr、12-06 braindecode 审计）再添公共评测层——「数据底座＋公共基准」两块拼图都在变实。"
+      "title_zh": "MOABB 对 209 个数据集做 BIDS 往返审计：导出默认改无损 BrainVision，16-bit EDF 量化与读取乱序同批修复",
+      "title_en": "MOABB Audits 209 Datasets for BIDS Round-Trip: Export Defaults to Lossless BrainVision as Reader Reordering and 16-bit EDF Quantization Are Fixed Together",
+      "url": "https://github.com/NeuroTechX/moabb/pull/1450",
+      "brief": "BCI 基准母仓 MOABB 发起**数据导出层系统审计**：#1442 用 **209 个数据集**逐一比对自身 loader 与 NEMAR raw BIDS，揪出 reader 排序错与 exporter **往返不一致**（导出再读回≠原值）；#1450 把 `convert_to_bids` 默认从 EDF 改为**无损 IEEE-754 float32 BrainVision**——此前每次导出都经历 **16-bit 量化＋1 秒 record padding**，微伏级细节被静默抹掉；birthdays/ages 明文进 sidecar 的隐私问题同批脱敏。**用 MOABB 导出过 BIDS 共享数据的团队应立即重验数值一致性**（尤其做单样本统计/噪声地板分析者）。本 lane「静默失效」系列在**导出层**的最大一次点名，也与国家脑机数据中心的质控语境直接呼应。"
     },
     {
-      "title_zh": "MNE：SNIRF 测量时间「替换」而非「转换」时区致整体偏移；ICA BWS 评分改用局部 RNG",
-      "title_en": "MNE: SNIRF Measurement Time Was Replaced (Not Converted) to UTC, Shifting Timestamps; ICA BWS Score Now Uses a Local RNG",
-      "url": "https://github.com/mne-tools/mne-python/pull/14733",
-      "brief": "MNE 本日两击「静默失效」：**#14733 SNIRF（fNIRS）测量时间此前把带时区时间戳的 tzinfo 直接替换成 UTC 而非做换算**——PR 原话：`14:19:51.0+01:00` 被读成 `14:19:51 UTC`（应为 13:19:51），跨时区采集的 fNIRS 与行为日志/眼动等多模态对齐将**整体偏移数小时且毫无警告**；SNIRF 用户请按版本回查 `raw.info['meas_date']`。**#14382 ICA BWS 评分消耗全局 RNG**——同一脚本中 ICA 之后的 dropout/划分不再可复现，改局部 RNG 修复。加上昨日的 multitaper 空频率显式报错与 anonymize 不查 annotations 注记，MNE 正把**时间轴、随机流、脱敏**三个静默角落逐个点亮。"
-    },
-    {
-      "title_zh": "braindecode：非裁剪模式 predict_trials 返回 target_transform 之前的标签——评估结果与模型所用标签悄悄不一致",
-      "title_en": "braindecode: Non-Cropped predict_trials Returned Targets from Before target_transform — Evaluation Labels Silently Disagreed with the Model's",
-      "url": "https://github.com/braindecode/braindecode/pull/1929",
-      "brief": "braindecode 审计进入**评估返回值层**：**#1929 非裁剪模式 `predict_trials` 从 `X.get_metadata()` 读目标——而元数据标签早于 `target_transform`**，PR 原话「returned targets disagreed with labels used by the model」：凡做标签重映射（左右手互换等）的用户，**返回的 ground truth 与模型预测不在同一编码空间**，逐试次正确率/混淆矩阵系统性错而总分可能看似正常；`Subset` 用户直接崩。修复后统一走 dataset items。**用非裁剪模式＋target_transform 出过逐试次分析的团队建议按版本重算**。本 lane「静默失效」第 28 天：继 zip 截断（12-17）、时区替换（今日 MNE）后，评估层错位补上最后一环。"
+      "title_zh": "新开源：运动想象跨会话漂移的可复现基准＋皮层内 BCI 省标签再校准分析（day-0）",
+      "title_en": "New Open Source: A Reproducible Benchmark for Cross-Session Drift in Motor-Imagery BCIs Plus Label-Efficient Recalibration Analyses for Intracortical BCIs (Day-0)",
+      "url": "https://github.com/x9-y/bci-cross-session-recalibration",
+      "brief": "MI-BCI 落地的头号拦路虎是**跨会话漂移**——今天出现一个新的可复现基准尝试：**bci-cross-session-recalibration** 提供安装化评估管线（MOABB 加载/预处理四个数据集、统一划分与再校准协议），并附皮层内 BCI **省标签再校准**的对照分析（仅作背景，主体为非侵入 EEG）。作者显式声明「研究原型、非医疗器械、非官方 FALCON 提交」，态度克制。与本 lane 已跟踪的 EEG-FM-Compass（12-19）互补：前者评基础模型、这个评**会话间可用性衰减**。day-0 无采用者、作者匿名度高，按早期项目对待——建议观察点：是否给出与 MOABB paradigm 对齐的标准协议、被引后能否维持可复现。跨组训练/域适应论文投稿前值得对照其划分定义。"
     }
   ],
-  "github_path": "docs/bci-cn-daily/2026-12-19.md",
+  "github_path": "docs/bci-cn-daily/2026-12-20.md",
   "items": [
     {
-      "type": "Benchmark",
+      "type": "Project",
       "level": "Advanced",
-      "title_zh": "EEG 基础模型基准 EEG-FM-Compass 扩容：系统评测 Meta UBM 与 REVE，并修正少样本窗口方法学",
-      "title_en": "EEG Foundation Model Benchmark EEG-FM-Compass Expands: Systematic Evaluation of Meta's UBM and REVE, with Few-Shot Window Methodology Fixed",
+      "title_zh": "MOABB 对 209 个数据集做 BIDS 往返审计：导出默认改无损 BrainVision，16-bit EDF 量化与读取乱序同批修复",
+      "title_en": "MOABB Audits 209 Datasets for BIDS Round-Trip: Export Defaults to Lossless BrainVision as Reader Reordering and 16-bit EDF Quantization Are Fixed Together",
       "bullets_zh": [
-        "12-18 公告：基准**新增对 Meta UBM（universal-brain-model）与 NeurIPS-2025 REVE 的系统评测**，配套论文 arXiv:2612.20103。",
-        "同日 #7 **修正 BNCI2015001 会话选择逻辑、运动想象少样本窗口对齐 4 秒**——此前跨模型对比存在方法学不对齐。",
-        "仓库附 HuggingFace 模型链与可复现评测代码，164★。"
+        "**#1442：按 209 数据集系统审计**（MOABB loader vs NEMAR raw BIDS），修复 BIDS reader 排序与 exporter **往返不一致**，并在 13 个首末被试全验证等价的数据集上启用 `nemar_use_bids`。",
+        "**#1450：`convert_to_bids` 默认改 IEEE-754 float32 BrainVision**——此前 EDF 导出走 **16-bit 量化＋1 秒 record padding**，数值静默失真；另对 birthdays/ages 做脱敏。",
+        "NEMAR v2 新增 29 个已验证 deposit（data.nemar.org 清单在线可核）。"
       ],
       "bullets_en": [
-        "Dec-18 announcement: the benchmark adds a systematic evaluation of Meta's UBM (universal-brain-model) and NeurIPS-2025 REVE, with companion paper arXiv:2612.20103.",
-        "Same day, PR #7 fixes BNCI2015001 session selection and aligns motor-imagery few-shot windows to 4 seconds — prior cross-model comparisons were methodologically misaligned.",
-        "Repo ships HuggingFace model links and reproducible evaluation code; 164 stars."
+        "#1442: a systematic 209-dataset audit (MOABB loaders vs NEMAR raw BIDS) fixed BIDS reader ordering and exporter round-trip bugs, enabling nemar_use_bids on 13 datasets verified equivalent on first and last subjects with complete manifests.",
+        "#1450: convert_to_bids now defaults to lossless IEEE-754 float32 BrainVision — EDF export previously applied 16-bit quantization plus one-second record padding, silently corrupting values; birthdays/ages are now sanitized.",
+        "29 newly verified NEMAR v2 deposits with live manifests on data.nemar.org."
       ],
-      "url": "https://github.com/Dingkun0817/EEG-FM-Benchmark",
-      "published": "2026-12-18T02:09:00Z",
+      "url": "https://github.com/NeuroTechX/moabb/pull/1450",
+      "published": "2026-12-19T14:02:00Z",
       "source": "github",
       "language": "en",
-      "brief": "EEG 基础模型「评测基准荒」里少见的活跃者：**EEG-FM-Compass 12-18 宣布把 Meta 的 UBM（universal-brain-model）与 NeurIPS-2025 REVE 纳入系统评测**（配套论文 arXiv:2612.20103，HF 模型链齐），同日 #7 **修正 BNCI2015001 会话选择并把运动想象少样本窗口统一为 4 秒**——关键方法学信号：**此前不少 FM 论文的 few-shot 协议窗口不一，跨模型「领先」可能部分是评测配置差**。LaBraM/EEGFoundation/CBRA 谱系选型建议以修正后协议重读榜单。本 lane 连续追踪的 EEG 基础模型生态（12-09 EEGDash Zarr、12-06 braindecode 审计）再添公共评测层——「数据底座＋公共基准」两块拼图都在变实。",
-      "brief_en": "EEG-FM-Compass benchmark adds systematic evaluation of Meta's UBM and NeurIPS-2025 REVE (arXiv:2612.20103) on Dec 18, and fixes BNCI2015001 session selection plus 4-second MI few-shot windows — prior cross-model gaps may partly be protocol artifacts.",
+      "brief": "BCI 基准母仓 MOABB 发起**数据导出层系统审计**：#1442 用 **209 个数据集**逐一比对自身 loader 与 NEMAR raw BIDS，揪出 reader 排序错与 exporter **往返不一致**（导出再读回≠原值）；#1450 把 `convert_to_bids` 默认从 EDF 改为**无损 IEEE-754 float32 BrainVision**——此前每次导出都经历 **16-bit 量化＋1 秒 record padding**，微伏级细节被静默抹掉；birthdays/ages 明文进 sidecar 的隐私问题同批脱敏。**用 MOABB 导出过 BIDS 共享数据的团队应立即重验数值一致性**（尤其做单样本统计/噪声地板分析者）。本 lane「静默失效」系列在**导出层**的最大一次点名，也与国家脑机数据中心的质控语境直接呼应。",
+      "brief_en": "MOABB's 209-dataset BIDS audit fixed reader-ordering and exporter round-trip bugs; convert_to_bids now defaults to lossless float32 BrainVision instead of 16-bit-quantized EDF with second-level padding, plus birthday/age sanitization — re-validate any BIDS exports.",
       "tags": [
-        "eeg-foundation-models",
-        "benchmark",
-        "few-shot",
-        "ubm",
-        "reve"
+        "moabb",
+        "bids",
+        "data-export",
+        "quantization",
+        "privacy"
       ],
-      "raw_excerpt": "README announcement: \"[2026.12.18] News: We have extended EEG-FM-Compass with a systematic evaluation of UBM and REVE, adding their results to our benchmark. See 'An Evaluation of the Universal Brain Model on the EEG-FM-Compass Benchmark' (arXiv:2612.20103)\"; commit 512a896fb1 \"Fix BNCI2015001 session selection and align MI few-shot windows to 4 seconds (#7)\".",
-      "fetched_at": "2026-12-19T05:45:00+08:00",
+      "raw_excerpt": "PR #1442: \"Following a systematic 209-dataset audit comparing MOABB's current sourcedata/upstream loader output against NEMAR raw BIDS, this PR fixes the MOABB-side BIDS reader and exporter bugs... enables it on 13 datasets verified equivalent on both first and last subjects\"; PR #1450: \"Default BaseDataset.convert_to_bids to lossless IEEE-754 float32 format=BrainVision (avoids 16-bit EDF quantization and 1-second EDF/BDF record padding)... sanitize birthdays/ages; enable nemar_use_bids on 29 verified v2 deposits\".",
+      "fetched_at": "2026-12-20T05:45:00+08:00",
       "platform": "github",
       "content_type": "repo",
-      "upstream_id": "Dingkun0817/EEG-FM-Benchmark@512a896fb1",
-      "author_handle": "Dingkun0817",
+      "upstream_id": "NeuroTechX/moabb#1450",
+      "author_handle": "NeuroTechX",
       "metrics": {
         "play": null,
-        "like": 164,
+        "like": 1103,
         "collect": null,
         "comment": null
       },
       "quality_score": 8,
-      "why_valuable": "统一少样本窗口揭示旧榜单配置差；Meta UBM 首次进公共 EEG 基准。"
+      "why_valuable": "导出 16-bit 量化静默毁数值；209 数据集审计给出可复核清单。"
     },
     {
-      "type": "Project",
-      "level": "Advanced",
-      "title_zh": "MNE：SNIRF 测量时间「替换」而非「转换」时区致整体偏移；ICA BWS 评分改用局部 RNG",
-      "title_en": "MNE: SNIRF Measurement Time Was Replaced (Not Converted) to UTC, Shifting Timestamps; ICA BWS Score Now Uses a Local RNG",
+      "type": "Benchmark",
+      "level": "Intermediate",
+      "title_zh": "新开源：运动想象跨会话漂移的可复现基准＋皮层内 BCI 省标签再校准分析（day-0）",
+      "title_en": "New Open Source: A Reproducible Benchmark for Cross-Session Drift in Motor-Imagery BCIs Plus Label-Efficient Recalibration Analyses for Intracortical BCIs (Day-0)",
       "bullets_zh": [
-        "**#14733：`read_raw_snirf` 把带时区的 `MeasurementTime` 直接换成 UTC**——`14:19:51+01:00` 读成 14:19:51Z（应为 13:19:51Z），fNIRS 数据整体静默偏移数小时。",
-        "**#14382：ICA BWS 评分此前消耗全局 RNG**——同一脚本里 ICA 之后的其他随机过程不再可复现，改用局部生成器。",
-        "两修复均属「数值对、坐标错」型静默失效：时间轴与随机流污染难以事后察觉。"
+        "12-19 建仓：**跨会话漂移可复现基准**——MOABB 加载/预处理四数据集的评估管线，`pip` 可装。",
+        "附**皮层内 BCI 省标签再校准**材料（对照背景，非主体）；自标「研究原型、非临床声明」。",
+        "day-0 无采用者——按早期项目跟踪，价值在评估协议是否被后续工作采纳。"
       ],
       "bullets_en": [
-        "#14733: read_raw_snirf replaced the timezone of MeasurementTime with UTC instead of converting — 14:19:51+01:00 became 14:19:51Z instead of 13:19:51Z, silently shifting fNIRS data by hours.",
-        "#14382: the ICA BWS score consumed the global RNG, so other stochastic steps after ICA in the same script lost reproducibility; a local generator is now used.",
-        "Both are 'values right, coordinates wrong' silent failures: time axes and random-stream contamination are nearly invisible after the fact."
+        "Repo created Dec 19: a reproducible cross-session drift benchmark — an installable package with MOABB-based loading and preprocessing across four datasets.",
+        "Includes label-efficient recalibration material for intracortical BCIs as comparative background, not the subject; self-labeled research prototype, no clinical claims.",
+        "Day-0 with no adopters — tracked as early-stage; value hinges on whether the evaluation protocol gets picked up."
       ],
-      "url": "https://github.com/mne-tools/mne-python/pull/14733",
-      "published": "2026-12-18T16:56:00Z",
+      "url": "https://github.com/x9-y/bci-cross-session-recalibration",
+      "published": "2026-12-19T07:15:00Z",
       "source": "github",
       "language": "en",
-      "brief": "MNE 本日两击「静默失效」：**#14733 SNIRF（fNIRS）测量时间此前把带时区时间戳的 tzinfo 直接替换成 UTC 而非做换算**——PR 原话：`14:19:51.0+01:00` 被读成 `14:19:51 UTC`（应为 13:19:51），跨时区采集的 fNIRS 与行为日志/眼动等多模态对齐将**整体偏移数小时且毫无警告**；SNIRF 用户请按版本回查 `raw.info['meas_date']`。**#14382 ICA BWS 评分消耗全局 RNG**——同一脚本中 ICA 之后的 dropout/划分不再可复现，改局部 RNG 修复。加上昨日的 multitaper 空频率显式报错与 anonymize 不查 annotations 注记，MNE 正把**时间轴、随机流、脱敏**三个静默角落逐个点亮。",
-      "brief_en": "MNE fixes two silent failures: read_raw_snirf replaced timezone with UTC instead of converting (hours-long shifts for cross-timezone fNIRS), and ICA's BWS score consumed the global RNG, breaking downstream reproducibility; now a local generator.",
+      "brief": "MI-BCI 落地的头号拦路虎是**跨会话漂移**——今天出现一个新的可复现基准尝试：**bci-cross-session-recalibration** 提供安装化评估管线（MOABB 加载/预处理四个数据集、统一划分与再校准协议），并附皮层内 BCI **省标签再校准**的对照分析（仅作背景，主体为非侵入 EEG）。作者显式声明「研究原型、非医疗器械、非官方 FALCON 提交」，态度克制。与本 lane 已跟踪的 EEG-FM-Compass（12-19）互补：前者评基础模型、这个评**会话间可用性衰减**。day-0 无采用者、作者匿名度高，按早期项目对待——建议观察点：是否给出与 MOABB paradigm 对齐的标准协议、被引后能否维持可复现。跨组训练/域适应论文投稿前值得对照其划分定义。",
+      "brief_en": "Day-0 reproducible benchmark for cross-session drift in MI-BCIs: installable MOABB-based pipeline over four datasets plus label-efficient recalibration analyses (intracortical as background); self-labeled research prototype.",
       "tags": [
-        "mne",
-        "snirf",
-        "timezone",
-        "rng",
-        "reproducibility"
+        "cross-session",
+        "drift",
+        "motor-imagery",
+        "benchmark",
+        "recalibration"
       ],
-      "raw_excerpt": "PR #14733: \"read_raw_snirf replaced the time zone of MeasurementTime with UTC instead of converting to UTC. E.g. 14:19:51.0+01:00 gave meas_date 14:19:51 UTC instead of 13:19:51 UTC\"; commit 5c92a89a1e \"fix(ica): use a local RNG for BWS scores (#14382)\".",
-      "fetched_at": "2026-12-19T05:45:00+08:00",
+      "raw_excerpt": "README: \"A compact, reproducible benchmark for cross-session drift in EEG motor-imagery BCIs, together with material and analyses on label-efficient recalibration for intracortical BCIs. Research prototype only. Not a medical device, not a clinical claim, and not an official FALCON submission.\"; bci_drift_pipeline: installable package with MOABB data loading/preprocessing.",
+      "fetched_at": "2026-12-20T05:45:00+08:00",
       "platform": "github",
       "content_type": "repo",
-      "upstream_id": "mne-tools/mne-python#14733",
-      "author_handle": "mne-tools",
-      "metrics": {
-        "play": null,
-        "like": 3639,
-        "collect": null,
-        "comment": null
-      },
-      "quality_score": 7,
-      "why_valuable": "跨时区 fNIRS 多模态对齐整体偏移数小时；全局 RNG 污染毁复现。"
-    },
-    {
-      "type": "Project",
-      "level": "Advanced",
-      "title_zh": "braindecode：非裁剪模式 predict_trials 返回 target_transform 之前的标签——评估结果与模型所用标签悄悄不一致",
-      "title_en": "braindecode: Non-Cropped predict_trials Returned Targets from Before target_transform — Evaluation Labels Silently Disagreed with the Model's",
-      "bullets_zh": [
-        "**#1929：非裁剪模式下 `predict_trials` 从 `X.get_metadata()` 读目标——那是 `target_transform` 之前的标签**，与模型实际使用的标签不一致。",
-        "`torch.utils.data.Subset` 更直接崩（无 `get_metadata()`）；现统一经 dataset items 读取，与 `EEGRegressor.predict_trials` 行为对齐。",
-        "同波 #1930：`BaseConcatDataset` 缺失 description 不再炸——审计继续扫边界输入。"
-      ],
-      "bullets_en": [
-        "#1929: in non-cropped mode predict_trials read targets from X.get_metadata(), which precedes target_transform — returned labels disagreed with the ones the model was trained on.",
-        "A torch Subset failed outright (no get_metadata); labels are now read through dataset items, matching EEGRegressor.predict_trials behavior.",
-        "Companion #1930: BaseConcatDataset tolerates missing descriptions as the audit keeps sweeping edge-case inputs."
-      ],
-      "url": "https://github.com/braindecode/braindecode/pull/1929",
-      "published": "2026-12-18T10:15:00Z",
-      "source": "github",
-      "language": "en",
-      "brief": "braindecode 审计进入**评估返回值层**：**#1929 非裁剪模式 `predict_trials` 从 `X.get_metadata()` 读目标——而元数据标签早于 `target_transform`**，PR 原话「returned targets disagreed with labels used by the model」：凡做标签重映射（左右手互换等）的用户，**返回的 ground truth 与模型预测不在同一编码空间**，逐试次正确率/混淆矩阵系统性错而总分可能看似正常；`Subset` 用户直接崩。修复后统一走 dataset items。**用非裁剪模式＋target_transform 出过逐试次分析的团队建议按版本重算**。本 lane「静默失效」第 28 天：继 zip 截断（12-17）、时区替换（今日 MNE）后，评估层错位补上最后一环。",
-      "brief_en": "braindecode #1929: non-cropped predict_trials read targets from metadata that precedes target_transform, so returned labels disagreed with the model's — per-trial metrics silently wrong under label remapping; now read via dataset items.",
-      "tags": [
-        "braindecode",
-        "target-transform",
-        "evaluation",
-        "silent-failure",
-        "labels"
-      ],
-      "raw_excerpt": "PR #1929: \"In non-cropped mode, EEGClassifier.predict_trials(X) read targets from X.get_metadata(). Those labels precede target_transform, so returned targets disagreed with labels used by the model. A torch.utils.data.Subset failed because it lacks get_metadata()\".",
-      "fetched_at": "2026-12-19T05:45:00+08:00",
-      "platform": "github",
-      "content_type": "repo",
-      "upstream_id": "braindecode/braindecode#1929",
-      "author_handle": "braindecode",
-      "metrics": {
-        "play": null,
-        "like": 1357,
-        "collect": null,
-        "comment": null
-      },
-      "quality_score": 7,
-      "why_valuable": "标签重映射用户的逐试次评估静默错位；审计推进到返回值层。"
-    },
-    {
-      "type": "Project",
-      "level": "Advanced",
-      "title_zh": "新开源：纵向 BCI 临床数据 schema v0.1＋轻量湖仓引擎（Zarr v3/Parquet/DuckDB），对标 WANR 康复试验",
-      "title_en": "New Open Source: Longitudinal BCI Clinical Schema v0.1 Plus a Lightweight Lakehouse Engine (Zarr v3/Parquet/DuckDB), Modeled on the WANR Recovery Trial",
-      "bullets_zh": [
-        "12-18 新建仓：**开放纵向 BCI schema（v0.1.0）＋湖仓引擎**——信号用 Zarr v3（Sharding+Blosc2），表格走 Parquet，查询 DuckDB/Polars，训练直连 PyTorch。",
-        "面向**长期植入/康复队列**：显式对标 WANR（Nicolelis et al. 2026）与卒中临床方案（Bastos-Filho; Castellano）。",
-        "葡语社区作品、day-0 无采用者——记录在案供跟踪，暂按早期项目对待。"
-      ],
-      "bullets_en": [
-        "Repo created Dec 18: an open longitudinal BCI schema (v0.1.0) plus a lakehouse engine — Zarr v3 (Sharding+Blosc2) for signals, Parquet tables, DuckDB/Polars queries, PyTorch-ready.",
-        "Aimed at long-horizon implant/recovery cohorts, explicitly modeled on WANR (Nicolelis et al. 2026) and stroke clinical protocols (Bastos-Filho; Castellano).",
-        "Day-0 project from the Portuguese-speaking community with no adopters yet — recorded for tracking as an early-stage effort."
-      ],
-      "url": "https://github.com/ailake-io/bci-longitudinal",
-      "published": "2026-12-18T20:05:00Z",
-      "source": "github",
-      "language": "en",
-      "brief": "纵向 BCI 数据基础设施再添民间拼图：**bci-longitudinal 发布开放 schema v0.1.0＋轻量湖仓引擎**——信号层 **Zarr v3（Sharding+Blosc2）**、表格 Parquet、查询 DuckDB/Polars、训练侧 PyTorch 直读，显式对标 **WANR 无线全功能康复试验（Nicolelis et al., 2026）**与卒中临床方案。与本 lane 追踪的两条线对照：12-05 国家级脑机数据中心筹建、12-09 EEGDash 的 Zarr 语料分发——**「纵向队列＋版本化信号湖」正成为 BCI 数据层的共同形状**，Zarr v3 连续第三周出现在关键位置。注意其 day-0 状态（无采用者、葡语文档），价值在 schema 设计可参考而非立即可用；建议对照 EEGDash/BIDS 扩展约定跟踪互操作走向。",
-      "brief_en": "New day-0 repo: open longitudinal BCI clinical schema v0.1 with a Zarr v3/Parquet/DuckDB lakehouse engine, modeled on the WANR recovery trial and stroke protocols — third straight week Zarr v3 anchors BCI data infrastructure.",
-      "tags": [
-        "data-infrastructure",
-        "zarr",
-        "longitudinal",
-        "schema",
-        "lakehouse"
-      ],
-      "raw_excerpt": "README: \"BCI Longitudinal Schema & Lakehouse Engine ... Especificação aberta de schema longitudinal e motor Lakehouse leve (Zarr v3 + Parquet + DuckDB/Polars + PyTorch) para estudos clínicos longitudinais de neurorreabilitação baseada em Interface Cérebro-Máquina (BCI), inspirados em protocolos como o WANR (Nicolelis et al., 2026) e ensaios clínicos de AVC\".",
-      "fetched_at": "2026-12-19T05:45:00+08:00",
-      "platform": "github",
-      "content_type": "repo",
-      "upstream_id": "ailake-io/bci-longitudinal",
-      "author_handle": "ailake-io",
+      "upstream_id": "x9-y/bci-cross-session-recalibration",
+      "author_handle": "x9-y",
       "metrics": {
         "play": null,
         "like": 0,
@@ -198,14 +106,14 @@
         "comment": null
       },
       "quality_score": 7,
-      "why_valuable": "纵向队列 schema 与 Zarr v3 湖仓形状；WANR 类试验的开放数据层尝试。"
+      "why_valuable": "跨会话漂移缺公共基准；协议若被采纳可统一论文可比性。"
     }
   ],
   "stats": {
     "fetched": 132,
-    "prefiltered": 97,
+    "prefiltered": 98,
     "llm_rows": 13,
-    "kept": 4,
+    "kept": 2,
     "llm_failed": false,
     "llm_skipped_batches": 0,
     "conflicts_dropped": 0
