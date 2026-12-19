@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-20",
+  "generated_at": "2026-12-19T21:45:29.348Z",
+  "item_count": 2,
+  "types": {
+    "Project": 1,
+    "Benchmark": 1
+  },
+  "highlights": [
+    {
+      "title_zh": "MOABB 对 209 个数据集做 BIDS 往返审计：导出默认改无损 BrainVision，16-bit EDF 量化与读取乱序同批修复",
+      "title_en": "MOABB Audits 209 Datasets for BIDS Round-Trip: Export Defaults to Lossless BrainVision as Reader Reordering and 16-bit EDF Quantization Are Fixed Together",
+      "url": "https://github.com/NeuroTechX/moabb/pull/1450",
+      "brief": "BCI 基准母仓 MOABB 发起**数据导出层系统审计**：#1442 用 **209 个数据集**逐一比对自身 loader 与 NEMAR raw BIDS，揪出 reader 排序错与 exporter **往返不一致**（导出再读回≠原值）；#1450 把 `convert_to_bids` 默认从 EDF 改为**无损 IEEE-754 float32 BrainVision**——此前每次导出都经历 **16-bit 量化＋1 秒 record padding**，微伏级细节被静默抹掉；birthdays/ages 明文进 sidecar 的隐私问题同批脱敏。**用 MOABB 导出过 BIDS 共享数据的团队应立即重验数值一致性**（尤其做单样本统计/噪声地板分析者）。本 lane「静默失效」系列在**导出层**的最大一次点名，也与国家脑机数据中心的质控语境直接呼应。"
+    },
+    {
+      "title_zh": "新开源：运动想象跨会话漂移的可复现基准＋皮层内 BCI 省标签再校准分析（day-0）",
+      "title_en": "New Open Source: A Reproducible Benchmark for Cross-Session Drift in Motor-Imagery BCIs Plus Label-Efficient Recalibration Analyses for Intracortical BCIs (Day-0)",
+      "url": "https://github.com/x9-y/bci-cross-session-recalibration",
+      "brief": "MI-BCI 落地的头号拦路虎是**跨会话漂移**——今天出现一个新的可复现基准尝试：**bci-cross-session-recalibration** 提供安装化评估管线（MOABB 加载/预处理四个数据集、统一划分与再校准协议），并附皮层内 BCI **省标签再校准**的对照分析（仅作背景，主体为非侵入 EEG）。作者显式声明「研究原型、非医疗器械、非官方 FALCON 提交」，态度克制。与本 lane 已跟踪的 EEG-FM-Compass（12-19）互补：前者评基础模型、这个评**会话间可用性衰减**。day-0 无采用者、作者匿名度高，按早期项目对待——建议观察点：是否给出与 MOABB paradigm 对齐的标准协议、被引后能否维持可复现。跨组训练/域适应论文投稿前值得对照其划分定义。"
+    }
+  ],
+  "github_path": "docs/bci-cn-daily/2026-12-20.md",
+  "items": [
+    {
+      "type": "Project",
+      "level": "Advanced",
+      "title_zh": "MOABB 对 209 个数据集做 BIDS 往返审计：导出默认改无损 BrainVision，16-bit EDF 量化与读取乱序同批修复",
+      "title_en": "MOABB Audits 209 Datasets for BIDS Round-Trip: Export Defaults to Lossless BrainVision as Reader Reordering and 16-bit EDF Quantization Are Fixed Together",
+      "bullets_zh": [
+        "**#1442：按 209 数据集系统审计**（MOABB loader vs NEMAR raw BIDS），修复 BIDS reader 排序与 exporter **往返不一致**，并在 13 个首末被试全验证等价的数据集上启用 `nemar_use_bids`。",
+        "**#1450：`convert_to_bids` 默认改 IEEE-754 float32 BrainVision**——此前 EDF 导出走 **16-bit 量化＋1 秒 record padding**，数值静默失真；另对 birthdays/ages 做脱敏。",
+        "NEMAR v2 新增 29 个已验证 deposit（data.nemar.org 清单在线可核）。"
+      ],
+      "bullets_en": [
+        "#1442: a systematic 209-dataset audit (MOABB loaders vs NEMAR raw BIDS) fixed BIDS reader ordering and exporter round-trip bugs, enabling nemar_use_bids on 13 datasets verified equivalent on first and last subjects with complete manifests.",
+        "#1450: convert_to_bids now defaults to lossless IEEE-754 float32 BrainVision — EDF export previously applied 16-bit quantization plus one-second record padding, silently corrupting values; birthdays/ages are now sanitized.",
+        "29 newly verified NEMAR v2 deposits with live manifests on data.nemar.org."
+      ],
+      "url": "https://github.com/NeuroTechX/moabb/pull/1450",
+      "published": "2026-12-19T14:02:00Z",
+      "source": "github",
+      "language": "en",
+      "brief": "BCI 基准母仓 MOABB 发起**数据导出层系统审计**：#1442 用 **209 个数据集**逐一比对自身 loader 与 NEMAR raw BIDS，揪出 reader 排序错与 exporter **往返不一致**（导出再读回≠原值）；#1450 把 `convert_to_bids` 默认从 EDF 改为**无损 IEEE-754 float32 BrainVision**——此前每次导出都经历 **16-bit 量化＋1 秒 record padding**，微伏级细节被静默抹掉；birthdays/ages 明文进 sidecar 的隐私问题同批脱敏。**用 MOABB 导出过 BIDS 共享数据的团队应立即重验数值一致性**（尤其做单样本统计/噪声地板分析者）。本 lane「静默失效」系列在**导出层**的最大一次点名，也与国家脑机数据中心的质控语境直接呼应。",
+      "brief_en": "MOABB's 209-dataset BIDS audit fixed reader-ordering and exporter round-trip bugs; convert_to_bids now defaults to lossless float32 BrainVision instead of 16-bit-quantized EDF with second-level padding, plus birthday/age sanitization — re-validate any BIDS exports.",
+      "tags": [
+        "moabb",
+        "bids",
+        "data-export",
+        "quantization",
+        "privacy"
+      ],
+      "raw_excerpt": "PR #1442: \"Following a systematic 209-dataset audit comparing MOABB's current sourcedata/upstream loader output against NEMAR raw BIDS, this PR fixes the MOABB-side BIDS reader and exporter bugs... enables it on 13 datasets verified equivalent on both first and last subjects\"; PR #1450: \"Default BaseDataset.convert_to_bids to lossless IEEE-754 float32 format=BrainVision (avoids 16-bit EDF quantization and 1-second EDF/BDF record padding)... sanitize birthdays/ages; enable nemar_use_bids on 29 verified v2 deposits\".",
+      "fetched_at": "2026-12-20T05:45:00+08:00",
+      "platform": "github",
+      "content_type": "repo",
+      "upstream_id": "NeuroTechX/moabb#1450",
+      "author_handle": "NeuroTechX",
+      "metrics": {
+        "play": null,
+        "like": 1103,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 8,
+      "why_valuable": "导出 16-bit 量化静默毁数值；209 数据集审计给出可复核清单。"
+    },
+    {
+      "type": "Benchmark",
+      "level": "Intermediate",
+      "title_zh": "新开源：运动想象跨会话漂移的可复现基准＋皮层内 BCI 省标签再校准分析（day-0）",
+      "title_en": "New Open Source: A Reproducible Benchmark for Cross-Session Drift in Motor-Imagery BCIs Plus Label-Efficient Recalibration Analyses for Intracortical BCIs (Day-0)",
+      "bullets_zh": [
+        "12-19 建仓：**跨会话漂移可复现基准**——MOABB 加载/预处理四数据集的评估管线，`pip` 可装。",
+        "附**皮层内 BCI 省标签再校准**材料（对照背景，非主体）；自标「研究原型、非临床声明」。",
+        "day-0 无采用者——按早期项目跟踪，价值在评估协议是否被后续工作采纳。"
+      ],
+      "bullets_en": [
+        "Repo created Dec 19: a reproducible cross-session drift benchmark — an installable package with MOABB-based loading and preprocessing across four datasets.",
+        "Includes label-efficient recalibration material for intracortical BCIs as comparative background, not the subject; self-labeled research prototype, no clinical claims.",
+        "Day-0 with no adopters — tracked as early-stage; value hinges on whether the evaluation protocol gets picked up."
+      ],
+      "url": "https://github.com/x9-y/bci-cross-session-recalibration",
+      "published": "2026-12-19T07:15:00Z",
+      "source": "github",
+      "language": "en",
+      "brief": "MI-BCI 落地的头号拦路虎是**跨会话漂移**——今天出现一个新的可复现基准尝试：**bci-cross-session-recalibration** 提供安装化评估管线（MOABB 加载/预处理四个数据集、统一划分与再校准协议），并附皮层内 BCI **省标签再校准**的对照分析（仅作背景，主体为非侵入 EEG）。作者显式声明「研究原型、非医疗器械、非官方 FALCON 提交」，态度克制。与本 lane 已跟踪的 EEG-FM-Compass（12-19）互补：前者评基础模型、这个评**会话间可用性衰减**。day-0 无采用者、作者匿名度高，按早期项目对待——建议观察点：是否给出与 MOABB paradigm 对齐的标准协议、被引后能否维持可复现。跨组训练/域适应论文投稿前值得对照其划分定义。",
+      "brief_en": "Day-0 reproducible benchmark for cross-session drift in MI-BCIs: installable MOABB-based pipeline over four datasets plus label-efficient recalibration analyses (intracortical as background); self-labeled research prototype.",
+      "tags": [
+        "cross-session",
+        "drift",
+        "motor-imagery",
+        "benchmark",
+        "recalibration"
+      ],
+      "raw_excerpt": "README: \"A compact, reproducible benchmark for cross-session drift in EEG motor-imagery BCIs, together with material and analyses on label-efficient recalibration for intracortical BCIs. Research prototype only. Not a medical device, not a clinical claim, and not an official FALCON submission.\"; bci_drift_pipeline: installable package with MOABB data loading/preprocessing.",
+      "fetched_at": "2026-12-20T05:45:00+08:00",
+      "platform": "github",
+      "content_type": "repo",
+      "upstream_id": "x9-y/bci-cross-session-recalibration",
+      "author_handle": "x9-y",
+      "metrics": {
+        "play": null,
+        "like": 0,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 7,
+      "why_valuable": "跨会话漂移缺公共基准；协议若被采纳可统一论文可比性。"
+    }
+  ],
+  "stats": {
+    "fetched": 132,
+    "prefiltered": 98,
+    "llm_rows": 13,
+    "kept": 2,
+    "llm_failed": false,
+    "llm_skipped_batches": 0,
+    "conflicts_dropped": 0
+  }
+}
