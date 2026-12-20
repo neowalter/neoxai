@@ -2,7 +2,7 @@
 
 Open-source **BCI / EEG / agent** GitHub projects whose authors were contacted through neoxai outreach. This folder is a **link + metadata** catalog for [neox-ai.com](https://neox-ai.com). We do **not** vendor their source trees.
 
-Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **726** entries after batch65.
+Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **737** entries after batch66.
 
 | Repo | Author | Description | Last push | Stars |
 | --- | --- | --- | --- | --- |
@@ -732,3 +732,14 @@ Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.co
 | [neurovoice-bci](https://github.com/parasgoutam663-ctrl/neurovoice-bci) | @parasgoutam663-ctrl | NeuroVoice real-EEG BCI web app trained on PhysioNet motor-imagery ... | 2026-12-16 | 1 |
 | [basil-health-ai-assessment](https://github.com/tarubee19/basil-health-ai-assessment) | @tarubee19 | Auditing an EEG motor-imagery pipeline (PhysioNet EEGBCI): six defe... | 2026-12-16 | 1 |
 | [eeg-session-qc](https://github.com/weonjin/eeg-session-qc) | @weonjin | Dependency-free quality-control reports for multi-channel EEG CSV r... | 2026-12-17 | 1 |
+| [neuroguard](https://github.com/Abs449/neuroguard) | @Abs449 | Real-time EEG seizure detection: CHB-MIT, XGBoost/EEGNet/CNN-LSTM, ... | 2026-12-20 | 1 |
+| [thesis-acceleration](https://github.com/AndreadisStel/thesis-acceleration) | @AndreadisStel | Profiling and accelerating an EEG transformer's training: torch.com... | 2026-12-20 | 1 |
+| [neurobridge](https://github.com/Astroura/neurobridge) | @Astroura | muse2 lsl based EEG reader for linguistic comprehension analysis | 2026-11-21 | 2 |
+| [P300_speller](https://github.com/Carlos-abudpalacios/P300_speller) | @Carlos-abudpalacios | P300 BCI speller with word prediction (SmolLM2) and performance-bas... | 2026-12-15 | 2 |
+| [emotiv-lsl-cpp](https://github.com/CommanderPho/emotiv-lsl-cpp) | @CommanderPho | A standalone cross-platform Emotiv Epoc X EEG headset interface lib... | 2026-11-26 | 3 |
+| [obrian](https://github.com/hieudoanm/obrian) | @hieudoanm | Run multiple brain foundation models — the Ollama experience for EE... | 2026-12-20 | 1 |
+| [eeg-framework](https://github.com/JulianVulpius/eeg-framework) | @JulianVulpius | Free program for EEG and biosignal studies in the lab: build studie... | 2026-12-13 | 2 |
+| [Ads1298-Wireless-EEG-Headset](https://github.com/justchillzxy/Ads1298-Wireless-EEG-Headset) | @justchillzxy | Custom 8-channel wireless dry-electrode EEG headset (ADS1298 + ESP3... | 2026-12-20 | 3 |
+| [brainpuppet](https://github.com/ut181749ut/brainpuppet) | @ut181749ut | 脳波と筋電で、ゲーム・3Dキャラ・VRChat・ロボットを動かすPythonライブラリ | 2026-12-20 | 1 |
+| [bci-cross-session-recalibration](https://github.com/x9-y/bci-cross-session-recalibration) | @x9-y | Reproducible cross-session recalibration benchmark for EEG motor-im... | 2026-12-20 | 1 |
+| [eeg-motor-imagery](https://github.com/yuxintian01/eeg-motor-imagery) | @yuxintian01 | A PyTorch loader for motor imagery EEG trials and an MNE example fo... | 2026-12-19 | 3 |
