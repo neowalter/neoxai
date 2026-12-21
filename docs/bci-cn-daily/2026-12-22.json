@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-22",
+  "generated_at": "2026-12-21T21:43:32.532Z",
+  "item_count": 2,
+  "types": {
+    "Project": 2
+  },
+  "highlights": [
+    {
+      "title_zh": "新开源 NullCheck：给 EEG 解码管线跑六个「捷径探针」，出单文件 HTML 报告判定分数是否被泄漏虚高",
+      "title_en": "New Open Source NullCheck: Six Shortcut Probes for EEG Decoding Pipelines, Emitting a Single-File HTML Report on Whether Leakage Inflates Your Score",
+      "url": "https://github.com/MACVXACE/eeg-nullcheck",
+      "brief": "EEG 解码可复现危机的**第一件公共审计工具**：**NullCheck（day-0，BSD-3）把「捷径学习/数据泄漏」做成六个标准探针**——P1 查折内是否共享被试/会话；P2 按你论文声明的粒度诚实重切分复评；P3 「认出被试就答它的训练标签」能到多少分（演示里恒等查找 **0.995 vs 头条 0.901**——即该分数可完全由身份泄漏解释）；P4 只看试次位置不看 EEG；P5 用提示前 ≥0.2s 的脑电预测标签；P6 EOG/EMG/>40Hz 单飞能否打平解码器。输入数据＋标签＋sklearn 管线，输出逐探针 HTML 报告。**投稿/审稿可直接引用其 P1-P6 定义**；本 lane「静默失效」系列（导出量化、时区替换、标签错位）至此从『修 bug』进入『防自欺』层。day-0 无采用者，观察点：是否被 MOABB/EEG-FM-Compass 生态接入。"
+    },
+    {
+      "title_zh": "EEGPrep v0.6.0：ASR 块尾样本修复＋CNT 校准取整、Brainstorm/FieldTrip 电极位置读取，MATLAB 跨格式测试铺开",
+      "title_en": "EEGPrep v0.6.0: ASR Chunk-End Sample Fix, CNT Calibration Rounding, Brainstorm/FieldTrip Location Reading, MATLAB Cross-Format Tests Rolling Out",
+      "url": "https://github.com/sccn/eegprep/releases/tag/v0.6.0",
+      "brief": "SCCN 系自动预处理链 **EEGPrep（Prep 流水线 Python 化）发布 v0.6.0**：核心是 **ASR 两处静默失效修复**——分块处理时**每块最后一个样本漏更新**、lookahead 未保留原始 NaN，二者都会让在线去伪迹在块边界悄悄劣化而指标不报错；读取侧修 CNT 校准后取整（此前先取整再换算）、Brainstorm/FieldTrip 电极位置错读。最值得注意的工程信号：**新增 MATLAB 端 CNT/ERPSS/BDF/GDF 交叉测试**，Python↔EEGLAB 数值一致性首次有 CI 级护栏——这正是本 lane 持续追踪的「导出层静默失真」（MOABB BIDS 16-bit 量化波）在同一生态的第二处系统性修补。用 EEGPrep/ASR 出过论文的团队建议 v0.6.0 重跑关键表；分块在线处理场景收益最大。"
+    }
+  ],
+  "github_path": "docs/bci-cn-daily/2026-12-22.md",
+  "items": [
+    {
+      "type": "Project",
+      "level": "Advanced",
+      "title_zh": "新开源 NullCheck：给 EEG 解码管线跑六个「捷径探针」，出单文件 HTML 报告判定分数是否被泄漏虚高",
+      "title_en": "New Open Source NullCheck: Six Shortcut Probes for EEG Decoding Pipelines, Emitting a Single-File HTML Report on Whether Leakage Inflates Your Score",
+      "bullets_zh": [
+        "**P1-P6 六探针**：折内共享被试/会话审计、按声明重切分复评、「认被试答标签」恒等查找、试次位置预刺激（截止于提示前 ≥0.2s）、非神经信号（EOG/EMG/>40Hz）单飞对照。",
+        "输入＝数据＋标签＋sklearn 管线，输出单文件 HTML 报告逐探针判定；附 openneuro ds004504 演示（headline 0.901 vs Identity-Lookup **0.995**）。",
+        "day-0（12-21 建仓）BSD-3-Clause，无采用者——按早期工具跟踪，探针定义本身已可引用。"
+      ],
+      "bullets_en": [
+        "Six probes P1-P6: fold-sharing audit, honest re-split at claim granularity, identity-lookup ('recognize the subject, answer its training label'), trial-position and pre-stimulus (cut ≥0.2 s before cue), non-neural signals (EOG/EMG/>40 Hz) flying solo.",
+        "Input = data + labels + scikit-learn pipeline; output = single-file HTML report judging each probe, with an openneuro ds004504 demo (headline 0.901 vs Identity-Lookup 0.995).",
+        "Day-0 (created Dec 21), BSD-3-Clause, no adopters yet — tracked as early-stage; the probe definitions are citable as-is."
+      ],
+      "url": "https://github.com/MACVXACE/eeg-nullcheck",
+      "published": "2026-12-21T11:08:00Z",
+      "source": "github",
+      "language": "en",
+      "brief": "EEG 解码可复现危机的**第一件公共审计工具**：**NullCheck（day-0，BSD-3）把「捷径学习/数据泄漏」做成六个标准探针**——P1 查折内是否共享被试/会话；P2 按你论文声明的粒度诚实重切分复评；P3 「认出被试就答它的训练标签」能到多少分（演示里恒等查找 **0.995 vs 头条 0.901**——即该分数可完全由身份泄漏解释）；P4 只看试次位置不看 EEG；P5 用提示前 ≥0.2s 的脑电预测标签；P6 EOG/EMG/>40Hz 单飞能否打平解码器。输入数据＋标签＋sklearn 管线，输出逐探针 HTML 报告。**投稿/审稿可直接引用其 P1-P6 定义**；本 lane「静默失效」系列（导出量化、时区替换、标签错位）至此从『修 bug』进入『防自欺』层。day-0 无采用者，观察点：是否被 MOABB/EEG-FM-Compass 生态接入。",
+      "brief_en": "Day-0 NullCheck runs six standard shortcut probes (fold-sharing, honest re-split, identity-lookup, trial-position, pre-stimulus, non-neural signals) on any EEG sklearn pipeline and emits a single-file HTML report — demo shows Identity-Lookup 0.995 vs headline 0.901.",
+      "tags": [
+        "leakage-audit",
+        "shortcut-learning",
+        "eeg-decoding",
+        "reproducibility",
+        "validation"
+      ],
+      "raw_excerpt": "README: \"Give NullCheck your EEG data, your labels and your scikit-learn pipeline. It runs six confound probes and returns a single-file HTML report saying, probe by probe, whether a shortcut could explain or inflate your decoding score\"; P3 demo caption: \"headline 0.901, Identity-Lookup 0.995, chance 0.500\"; P5: \"decode the label from EEG that ends ≥ 0.2 s before the cue\".",
+      "fetched_at": "2026-12-22T05:45:00+08:00",
+      "platform": "github",
+      "content_type": "repo",
+      "upstream_id": "MACVXACE/eeg-nullcheck",
+      "author_handle": "MACVXACE",
+      "metrics": {
+        "play": null,
+        "like": 0,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 8,
+      "why_valuable": "六探针可直接引用为审稿清单；演示证明高分可全由泄漏解释。"
+    },
+    {
+      "type": "Project",
+      "level": "Intermediate",
+      "title_zh": "EEGPrep v0.6.0：ASR 块尾样本修复＋CNT 校准取整、Brainstorm/FieldTrip 电极位置读取，MATLAB 跨格式测试铺开",
+      "title_en": "EEGPrep v0.6.0: ASR Chunk-End Sample Fix, CNT Calibration Rounding, Brainstorm/FieldTrip Location Reading, MATLAB Cross-Format Tests Rolling Out",
+      "bullets_zh": [
+        "**ASR（伪迹子空间重建）两处静默修复**：块最后一个样本漏更新、lookahead 未保持原始 NaN——影响在线/分块去伪迹质量。",
+        "读取侧：**CNT 校准后取整修正**、Brainstorm/FieldTrip 电极位置读取修复；空 MATLAB 数组形状保留。",
+        "新增 **MATLAB 端 CNT/ERPSS/BDF/GDF 交叉测试**——Python 工具与 EEGLAB 数值一致性开始有自动化护栏。"
+      ],
+      "bullets_en": [
+        "Two silent ASR (artifact subspace reconstruction) fixes: a missed update on each chunk's last sample and lookahead not preserving original NaNs — both affect online/chunked artifact removal.",
+        "Reader side: CNT samples rounded after calibration, Brainstorm/FieldTrip electrode locations read correctly, empty MATLAB array shapes preserved.",
+        "New MATLAB-side cross-tests for CNT, ERPSS, BDF and GDF — automated numerical-consistency guardrails between the Python tool and EEGLAB start to exist."
+      ],
+      "url": "https://github.com/sccn/eegprep/releases/tag/v0.6.0",
+      "published": "2026-12-20T20:11:33Z",
+      "source": "github",
+      "language": "en",
+      "brief": "SCCN 系自动预处理链 **EEGPrep（Prep 流水线 Python 化）发布 v0.6.0**：核心是 **ASR 两处静默失效修复**——分块处理时**每块最后一个样本漏更新**、lookahead 未保留原始 NaN，二者都会让在线去伪迹在块边界悄悄劣化而指标不报错；读取侧修 CNT 校准后取整（此前先取整再换算）、Brainstorm/FieldTrip 电极位置错读。最值得注意的工程信号：**新增 MATLAB 端 CNT/ERPSS/BDF/GDF 交叉测试**，Python↔EEGLAB 数值一致性首次有 CI 级护栏——这正是本 lane 持续追踪的「导出层静默失真」（MOABB BIDS 16-bit 量化波）在同一生态的第二处系统性修补。用 EEGPrep/ASR 出过论文的团队建议 v0.6.0 重跑关键表；分块在线处理场景收益最大。",
+      "brief_en": "EEGPrep v0.6.0 fixes two silent ASR bugs (missed chunk-end sample updates, lookahead clobbering NaNs), CNT calibration rounding and Brainstorm/FieldTrip location reads; new MATLAB cross-format tests guard Python↔EEGLAB numerical parity.",
+      "tags": [
+        "eegprep",
+        "asr",
+        "preprocessing",
+        "eeglab",
+        "numerical-parity"
+      ],
+      "raw_excerpt": "Release v0.6.0 (2026-12-20): \"Fix the missed ASR update on a chunk's last sample (#525); Keep ASR lookahead on the original NaN samples (#529)\"; commits: \"fix: round CNT samples after calibration\", \"fix: read Brainstorm and FieldTrip locations (#1316)\", \"test: check CNT, ERPSS, BDF and GDF in MATLAB\".",
+      "fetched_at": "2026-12-22T05:45:00+08:00",
+      "platform": "github",
+      "content_type": "repo",
+      "upstream_id": "sccn/eegprep v0.6.0",
+      "author_handle": "sccn",
+      "metrics": {
+        "play": null,
+        "like": 40,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 7,
+      "why_valuable": "ASR 块边界静默劣化修复；MATLAB 交叉测试给跨工具一致性上护栏。"
+    }
+  ],
+  "stats": {
+    "fetched": 132,
+    "prefiltered": 97,
+    "llm_rows": 13,
+    "kept": 2,
+    "llm_failed": false,
+    "llm_skipped_batches": 0,
+    "conflicts_dropped": 0
+  }
+}
