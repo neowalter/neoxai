@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-21",
+  "generated_at": "2026-12-21T08:31:24.882Z",
+  "item_count": 2,
+  "types": {
+    "News": 1,
+    "Project": 1
+  },
+  "highlights": [
+    {
+      "title_zh": "Uni-Neur2Img：EEG＋文本统一驱动 DiT 图像生成/编辑/风格化，官方代码开源（day-1）",
+      "title_en": "Uni-Neur2Img: Unified EEG + Text Conditioning of a Diffusion Transformer for Image Generation, Editing and Stylization — Official Code Open-Sourced (Day-1)",
+      "url": "https://arxiv.org/abs/2512.18635",
+      "brief": "EEG 视觉解码最近一个月的热点从「重建看到的画面」推进到**「意念创作」**：**Uni-Neur2Img（arXiv 2512.18635）官方代码 12-21 开源**——用 **LoRA 把 EEG 条件注入 Diffusion Transformer**，EEG/文本等信号各自作为可插拔组件处理、底座不动参数，统一支持图像**生成、编辑、风格化**三任务；配套提出 **EEG×艺术风格的 EEG-Style 数据集**（声明录用后公开，暂不可得）。与 B站热传的「复旦浙大联合」说法相关：作者单位未独立核实，此处不背书。对国内做脑电解码的团队：①LoRA 条件注入是绕开「EEG 数据太少训不动底座」的务实路线；②其 EEG 归一化/打包格式可作跨被试预处理参照；③**数据集未公开前所有复现都受限**，观望指标口径。day-1 仓无 issue 记录，按早期项目跟踪。"
+    },
+    {
+      "title_zh": "开源硬件：ADS1298＋ESP32-S3 八通道无线干电极 EEG 头戴（day-3，原型期）",
+      "title_en": "Open Hardware: An ADS1298 + ESP32-S3 Eight-Channel Wireless Dry-Electrode EEG Headset (Day-3, Prototype Stage)",
+      "url": "https://github.com/justchillzxy/Ads1298-Wireless-EEG-Headset",
+      "brief": "中文社区少见的**全开源干电极 EEG 头戴**：ADS1298（24-bit 八通道）＋ESP32-S3，**Wi-Fi UDP 实时流**、电池供电，作者在前代 5 通道「1-bit 开关」原型上迭代而来；仓库 Firmware/Hardware/Software 三树齐备＋LICENSE，Python 端已跑通 Flappy Bird 演示，下一步计划接 STM32G474 四旋翼。**按 day-3 原型对待**：干电极的核心痛点（皮肤-电极阻抗、运动伪迹、串扰）无第三方测量证据，「clean 24-bit」是作者自述。对国内 DIY/教学场景价值明确——ADS1298 开源参考设计本就稀缺；建议复现者重点核 ADC 供电隔离与右腿驱动布局再谈信号质量。与本 lane 已跟踪的 Cerelog ESP-EEG（ESP32 系）构成同赛道对照，可比较前端设计与固件成熟度。"
+    }
+  ],
+  "github_path": "docs/bci-cn-daily/2026-12-21.md",
+  "items": [
+    {
+      "type": "News",
+      "level": "Advanced",
+      "title_zh": "Uni-Neur2Img：EEG＋文本统一驱动 DiT 图像生成/编辑/风格化，官方代码开源（day-1）",
+      "title_en": "Uni-Neur2Img: Unified EEG + Text Conditioning of a Diffusion Transformer for Image Generation, Editing and Stylization — Official Code Open-Sourced (Day-1)",
+      "bullets_zh": [
+        "arXiv **2512.18635**：LoRA 化神经信号注入模块把 **EEG 与文本等条件信号作为可插拔组件**独立处理，底座 DiT 不动参数。",
+        "**官方代码仓 12-21 开源**（GitHub API 建档日），含 EEG 编码器/适配器权重组织与训练脚本。",
+        "新提出 **EEG-Style 数据集**（脑电×艺术风格）——但声明「文章录用后公开」，当前不可下载。"
+      ],
+      "bullets_en": [
+        "arXiv 2512.18635: a LoRA-based neural-signal injection module treats EEG and text as pluggable conditioning components, leaving the base diffusion transformer untouched.",
+        "Official code repo open-sourced Dec 21 (GitHub creation date), shipping EEG encoder/adapter weight layout and training scripts.",
+        "Introduces an EEG-Style dataset (EEG × artistic styles) — but stated to be released only after acceptance; not downloadable today."
+      ],
+      "url": "https://arxiv.org/abs/2512.18635",
+      "published": "2026-12-21T00:00:00Z",
+      "source": "github",
+      "language": "en",
+      "brief": "EEG 视觉解码最近一个月的热点从「重建看到的画面」推进到**「意念创作」**：**Uni-Neur2Img（arXiv 2512.18635）官方代码 12-21 开源**——用 **LoRA 把 EEG 条件注入 Diffusion Transformer**，EEG/文本等信号各自作为可插拔组件处理、底座不动参数，统一支持图像**生成、编辑、风格化**三任务；配套提出 **EEG×艺术风格的 EEG-Style 数据集**（声明录用后公开，暂不可得）。与 B站热传的「复旦浙大联合」说法相关：作者单位未独立核实，此处不背书。对国内做脑电解码的团队：①LoRA 条件注入是绕开「EEG 数据太少训不动底座」的务实路线；②其 EEG 归一化/打包格式可作跨被试预处理参照；③**数据集未公开前所有复现都受限**，观望指标口径。day-1 仓无 issue 记录，按早期项目跟踪。",
+      "brief_en": "Official code for Uni-Neur2Img (arXiv 2512.18635) open-sourced Dec 21: LoRA-based EEG/text conditioning of a diffusion transformer unifies image generation, editing and stylization; the promised EEG-Style dataset waits on acceptance.",
+      "tags": [
+        "eeg-decoding",
+        "diffusion-transformer",
+        "lora",
+        "generative-model",
+        "mind-to-image"
+      ],
+      "raw_excerpt": "GitHub repo (created 2026-12-21): \"Official code for the paper 'Uni-Neur2Img: Unified Neural Signal-Guided Image Generation, Editing, and Stylization via Diffusion Transformers'\"; README: \"bridges the gap between human neural activity (EEG) and visual content creation... LoRA module to process conditioning signals (EEG, Text, etc.) as pluggable components\"; \"EEG-Style dataset will be made publicly available after the article is accepted\". arXiv v1 具体提交时刻未取到，published 记代码仓建档日。",
+      "fetched_at": "2026-12-21T16:30:00+08:00",
+      "platform": "github",
+      "content_type": "repo",
+      "upstream_id": "BeverlyYue15/neur2img",
+      "author_handle": "BeverlyYue15",
+      "metrics": {
+        "play": null,
+        "like": 21,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 7,
+      "why_valuable": "LoRA 注入绕开小数据训底座；EEG×风格数据集承诺补空白但暂不可得。"
+    },
+    {
+      "type": "Project",
+      "level": "Intermediate",
+      "title_zh": "开源硬件：ADS1298＋ESP32-S3 八通道无线干电极 EEG 头戴（day-3，原型期）",
+      "title_en": "Open Hardware: An ADS1298 + ESP32-S3 Eight-Channel Wireless Dry-Electrode EEG Headset (Day-3, Prototype Stage)",
+      "bullets_zh": [
+        "自设计 **8 通道干电极头戴**：ADS1298 前端 24-bit、ESP32-S3 经 **Wi-Fi UDP** 实时流式传输，电池供电。",
+        "**Firmware/Hardware/Software 三目录齐备**＋LICENSE；配 Python 实时管线，已跑通 Flappy Bird BCI 演示。",
+        "day-3 个人项目：无信号质量第三方证据（干电极阻抗/运动伪迹表现待验证），按原型期收录。"
+      ],
+      "bullets_en": [
+        "Self-designed 8-channel dry-electrode headset: ADS1298 front end at 24-bit, ESP32-S3 streaming over Wi-Fi UDP, battery powered.",
+        "Firmware/Hardware/Software trees plus LICENSE shipped; a Python real-time pipeline drives a working Flappy Bird BCI demo.",
+        "Day-3 personal project with no third-party signal-quality evidence (dry-electrode impedance and motion-artifact behavior unverified) — recorded as prototype-stage."
+      ],
+      "url": "https://github.com/justchillzxy/Ads1298-Wireless-EEG-Headset",
+      "published": "2026-12-20T07:59:00Z",
+      "source": "github",
+      "language": "en",
+      "brief": "中文社区少见的**全开源干电极 EEG 头戴**：ADS1298（24-bit 八通道）＋ESP32-S3，**Wi-Fi UDP 实时流**、电池供电，作者在前代 5 通道「1-bit 开关」原型上迭代而来；仓库 Firmware/Hardware/Software 三树齐备＋LICENSE，Python 端已跑通 Flappy Bird 演示，下一步计划接 STM32G474 四旋翼。**按 day-3 原型对待**：干电极的核心痛点（皮肤-电极阻抗、运动伪迹、串扰）无第三方测量证据，「clean 24-bit」是作者自述。对国内 DIY/教学场景价值明确——ADS1298 开源参考设计本就稀缺；建议复现者重点核 ADC 供电隔离与右腿驱动布局再谈信号质量。与本 lane 已跟踪的 Cerelog ESP-EEG（ESP32 系）构成同赛道对照，可比较前端设计与固件成熟度。",
+      "brief_en": "Fully open 8-channel dry-electrode EEG headset (ADS1298 + ESP32-S3, Wi-Fi UDP streaming) with firmware/hardware/software trees and a working Flappy Bird demo; day-3 prototype, signal quality self-reported only.",
+      "tags": [
+        "open-hardware",
+        "ads1298",
+        "esp32",
+        "dry-electrode",
+        "diy-eeg"
+      ],
+      "raw_excerpt": "README: \"I designed this open-hardware, 8-channel wireless EEG headset and real-time Python BCI pipeline after building an earlier 5-channel prototype... capable of streaming clean 24-bit EEG over Wi-Fi UDP to drive interactive targets—starting with a Flappy Bird BCI demo and moving to a custom STM32G474 Betaflight quadcopter\"; repo tree: Firmware/ Hardware/ Software/ LICENSE README.md.",
+      "fetched_at": "2026-12-21T16:30:00+08:00",
+      "platform": "github",
+      "content_type": "repo",
+      "upstream_id": "justchillzxy/Ads1298-Wireless-EEG-Headset",
+      "author_handle": "justchillzxy",
+      "metrics": {
+        "play": null,
+        "like": 3,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 7,
+      "why_valuable": "ADS1298 开源参考设计稀缺；三树齐备可复现但信号质量待第三方验证。"
+    }
+  ],
+  "stats": {
+    "fetched": 132,
+    "prefiltered": 96,
+    "llm_rows": 13,
+    "kept": 2,
+    "llm_failed": false,
+    "llm_skipped_batches": 0,
+    "conflicts_dropped": 0
+  }
+}
