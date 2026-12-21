@@ -2,7 +2,7 @@
 
 Open-source **BCI / EEG / agent** GitHub projects whose authors were contacted through neoxai outreach. This folder is a **link + metadata** catalog for [neox-ai.com](https://neox-ai.com). We do **not** vendor their source trees.
 
-Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **737** entries after batch66.
+Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **748** entries after batch67.
 
 | Repo | Author | Description | Last push | Stars |
 | --- | --- | --- | --- | --- |
@@ -743,3 +743,14 @@ Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.co
 | [brainpuppet](https://github.com/ut181749ut/brainpuppet) | @ut181749ut | 脳波と筋電で、ゲーム・3Dキャラ・VRChat・ロボットを動かすPythonライブラリ | 2026-12-20 | 1 |
 | [bci-cross-session-recalibration](https://github.com/x9-y/bci-cross-session-recalibration) | @x9-y | Reproducible cross-session recalibration benchmark for EEG motor-im... | 2026-12-20 | 1 |
 | [eeg-motor-imagery](https://github.com/yuxintian01/eeg-motor-imagery) | @yuxintian01 | A PyTorch loader for motor imagery EEG trials and an MNE example fo... | 2026-12-19 | 3 |
+| [LSL-Experiment-Manager](https://github.com/Arsalan-Fard/LSL-Experiment-Manager) | @Arsalan-Fard |  | 2026-12-21 | 1 |
+| [causalEEG](https://github.com/ColeOliva/causalEEG) | @ColeOliva | Reads a person's brainwaves 'in real time' and guesses whether they... | 2026-12-21 | 1 |
+| [eegstate](https://github.com/cometsan-dev/eegstate) | @cometsan-dev | Muse 2016 real-time EEG/EOG/EMG state monitor and Phase 0 tooling (... | 2026-12-07 | 1 |
+| [brainbox](https://github.com/dddaaammmooo/brainbox) | @dddaaammmooo | Vendor-agnostic physiological acquisition, real-time DSP, and PSG a... | 2026-12-05 | 1 |
+| [muse-sleep-lab](https://github.com/GoWithitRoger/muse-sleep-lab) | @GoWithitRoger | Local Mac app for recording naps and nights with a consumer EEG hea... | 2026-12-19 | 1 |
+| [bci-replay-toolkit](https://github.com/httprity/bci-replay-toolkit) | @httprity | Unofficial replay and reproducibility tools for the Wang et al. (20... | 2026-12-21 | 1 |
+| [MindGym](https://github.com/jonasmago/MindGym) | @jonasmago | Live brain-signal games: EEG headsets stream into one hub that driv... | 2026-12-21 | 1 |
+| [EEG-Headset-Simulation-System](https://github.com/m1nou05/EEG-Headset-Simulation-System) | @m1nou05 | EHSS is a two-part application for streaming and visualizing EEG (e... | 2026-12-20 | 1 |
+| [EmotivNeuroGame](https://github.com/MariPant/EmotivNeuroGame) | @MariPant |  | 2026-12-15 | 1 |
+| [EEG-agent](https://github.com/mSweetTea/EEG-agent) | @mSweetTea | 脑电图智能分析 Agent | 2026-12-20 | 1 |
+| [neurosignal-ai](https://github.com/sahyadriaher/neurosignal-ai) | @sahyadriaher | Open-source translational biomedical intelligence platform for real... | 2026-12-07 | 1 |
