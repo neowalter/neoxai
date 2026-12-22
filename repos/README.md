@@ -2,7 +2,7 @@
 
 Open-source **BCI / EEG / agent** GitHub projects whose authors were contacted through neoxai outreach. This folder is a **link + metadata** catalog for [neox-ai.com](https://neox-ai.com). We do **not** vendor their source trees.
 
-Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **748** entries after batch67.
+Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **760** entries after batch68.
 
 | Repo | Author | Description | Last push | Stars |
 | --- | --- | --- | --- | --- |
@@ -754,3 +754,15 @@ Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.co
 | [EmotivNeuroGame](https://github.com/MariPant/EmotivNeuroGame) | @MariPant |  | 2026-12-15 | 1 |
 | [EEG-agent](https://github.com/mSweetTea/EEG-agent) | @mSweetTea | 脑电图智能分析 Agent | 2026-12-20 | 1 |
 | [neurosignal-ai](https://github.com/sahyadriaher/neurosignal-ai) | @sahyadriaher | Open-source translational biomedical intelligence platform for real... | 2026-12-07 | 1 |
+| [EEG_Brain_ESP32S3](https://github.com/alecrimi/EEG_Brain_ESP32S3) | @alecrimi | EEG Brain - 8-channel Wi-Fi CSV LED visualizer  of Fp1,Fp2,C3,C4,... | 2026-12-12 | 2 |
+| [NeuroProfile](https://github.com/Alimander73/NeuroProfile) | @Alimander73 | Experimental EEG + AI platform for cognitive workload monitoring... | 2026-12-22 | 1 |
+| [NeuroGuard](https://github.com/alpaca822/NeuroGuard) | @alpaca822 | Safety-aware EEG decoding for reliable brain-computer interfaces | 2026-12-22 | 1 |
+| [brAIn-music](https://github.com/AshritVerma/brAIn-music) | @AshritVerma | Live music + visuals driven by EEG. Muse 2 -> Lyria RealTime musi... | 2026-11-18 | 2 |
+| [eeg-nonlinear-pipeline](https://github.com/design-zeng/eeg-nonlinear-pipeline) | @design-zeng | EEG Nonlinear Feature Extraction Pipeline – Python re-implementat... | 2026-12-22 | 1 |
+| [eegwebpype](https://github.com/ferkrodriguez98/eegwebpype) | @ferkrodriguez98 | Web-based EEG preprocessing and analysis pipeline built on MNE-Py... | 2026-12-22 | 1 |
+| [eegtopo](https://github.com/idossha/eegtopo) | @idossha | EEG Topographic Analysis Package - Cluster-based permutation test... | 2026-11-22 | 2 |
+| [EEG_microstate](https://github.com/pouya-rabiei/EEG_microstate) | @pouya-rabiei | Analysis pipeline for investigating EEG microstate dynamics acros... | 2026-12-22 | 1 |
+| [Neurolink-v2](https://github.com/rmholston420/Neurolink-v2) | @rmholston420 | A Python application to discover, connect to, and visualize live... | 2026-12-11 | 2 |
+| [connectome-eeg-reservoir](https://github.com/SXW823/connectome-eeg-reservoir) | @SXW823 | Why a fly connectome loses to random graphs as an EEG reservoir:... | 2026-12-22 | 1 |
+| [neurodrive](https://github.com/XYZ-edm/neurodrive) | @XYZ-edm | A maze you escape with your mind: focus is the throttle, calm is... | 2026-12-22 | 2 |
+| [muse2-eeg-streamer](https://github.com/zgoldwyn/muse2-eeg-streamer) | @zgoldwyn | Streams live EEG data from a Muse 2 over Bluetooth, decodes packe... | 2026-12-02 | 2 |
