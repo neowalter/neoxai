@@ -766,15 +766,15 @@ Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.co
 | [connectome-eeg-reservoir](https://github.com/SXW823/connectome-eeg-reservoir) | @SXW823 | Why a fly connectome loses to random graphs as an EEG reservoir:... | 2026-12-22 | 1 |
 | [neurodrive](https://github.com/XYZ-edm/neurodrive) | @XYZ-edm | A maze you escape with your mind: focus is the throttle, calm is... | 2026-12-22 | 2 |
 | [muse2-eeg-streamer](https://github.com/zgoldwyn/muse2-eeg-streamer) | @zgoldwyn | Streams live EEG data from a Muse 2 over Bluetooth, decodes packe... | 2026-12-02 | 2 |
-| [ahmed-shaaban0/eeg-motor-imagery-bci](https://github.com/ahmed-shaaban0/eeg-motor-imagery-bci) | Python | 1 | MIT | Motor imagery BCI: CSP, Riemannian tangent space and EEGNet on new people, with offline and online Euclidean alignment |
-| [BoyTiger-1/montage-bci](https://github.com/BoyTiger-1/montage-bci) | JavaScript | 1 | — | Electrode-budget workbench for motor-imagery BCIs: drop EEG electrodes on 106 real people and watch a CSP decoder retrai |
-| [drubXD/CORTEX-X](https://github.com/drubXD/CORTEX-X) | TypeScript | 1 | — | A Muse 2 brain-computer interface for live EEG visualization, hands-free spelling and simulated rover control. |
-| [guangouyang/imagery_handwriting_BCI](https://github.com/guangouyang/imagery_handwriting_BCI) | Python | 1 | — | PyTorch & Colab code for 26-class (A-Z) English handwriting imagery decoding from 24-channel scalp EEG |
-| [jparadasb/neural-journal](https://github.com/jparadasb/neural-journal) | Python | 1 | MIT | Self-hosted journal for Muse 2 EEG, phone activity and Apple Health. ESP32-S3 BLE gateway, FastAPI, PostgreSQL and a liv |
-| [KidusB9/tribe-bci](https://github.com/KidusB9/tribe-bci) | Jupyter Notebook | 3 | — | Open research on low-cost communication tools for people who cannot speak. Two face electrodes decode spoken words at 86 |
-| [liangzixiaomiao/SSVEP-BCI](https://github.com/liangzixiaomiao/SSVEP-BCI) | JavaScript | 1 | — | 基于 SSVEP 的脑机接口（BCI）项目：实现 EEG 数据预处理、CCA/TRCA 基线、深度学习解码、离线评估，并预留实时采集与小车控制接口。 |
-| [MAHanafy/EEG_Data_Collector](https://github.com/MAHanafy/EEG_Data_Collector) | Python | 1 | — | Python tools for recording and organizing EEG motor imagery sessions with OpenBCI |
-| [sghwr/eeg-fnirs-mi-acquisition](https://github.com/sghwr/eeg-fnirs-mi-acquisition) | Python | 1 | — | Four-direction unilateral upper-limb motor imagery synchronized EEG (ANT Neuro eego LSL) + fNIRS (NirScan NDI V1.3.2) ac |
-| [sushunchang02/MI-FPGA](https://github.com/sushunchang02/MI-FPGA) | Python | 1 | MIT | Two-stage accumulation-based local learning on an FPGA for motor imagery EEG decoding. Training code, HLS kernels and VC |
-| [syed-rob/EEG-Motor-Imagery-Decoder-Interactive-BCI-Web-App](https://github.com/syed-rob/EEG-Motor-Imagery-Decoder-Interactive-BCI-Web-App) | Python | 1 | — | EEG Motor-Imagery Decoder & Interactive BCI Web App: CSP + LDA decoder in NumPy, Streamlit demo and FastAPI endpoint |
-| [zhaoxt918-cpu/lseeg-motor-imagery](https://github.com/zhaoxt918-cpu/lseeg-motor-imagery) | Python | 1 | — | Single-subject EEG motor imagery decoding \| EEGNet, cross-run validation and multiview ensembles |
+| [eeg-motor-imagery-bci](https://github.com/ahmed-shaaban0/eeg-motor-imagery-bci) | @ahmed-shaaban0 | Motor imagery BCI: CSP, Riemannian tangent space and EEGNet on ne... | 2026-12-23 | 1 |
+| [montage-bci](https://github.com/BoyTiger-1/montage-bci) | @BoyTiger-1 | Electrode-budget workbench for motor-imagery BCIs: drop EEG elect... | 2026-12-23 | 1 |
+| [CORTEX-X](https://github.com/drubXD/CORTEX-X) | @drubXD | A Muse 2 brain-computer interface for live EEG visualization, han... | 2026-12-23 | 1 |
+| [imagery_handwriting_BCI](https://github.com/guangouyang/imagery_handwriting_BCI) | @guangouyang | PyTorch & Colab code for 26-class (A-Z) English handwriting image... | 2026-12-23 | 1 |
+| [neural-journal](https://github.com/jparadasb/neural-journal) | @jparadasb | Self-hosted journal for Muse 2 EEG, phone activity and Apple Heal... | 2026-12-23 | 1 |
+| [tribe-bci](https://github.com/KidusB9/tribe-bci) | @KidusB9 | Open research on low-cost communication tools for people who cann... | 2026-12-23 | 3 |
+| [SSVEP-BCI](https://github.com/liangzixiaomiao/SSVEP-BCI) | @liangzixiaomiao | 基于 SSVEP 的脑机接口（BCI）项目：实现 EEG 数据预处理、CCA/TRCA 基线、深度学习解码、离线评估，并预留实时采... | 2026-12-23 | 1 |
+| [EEG_Data_Collector](https://github.com/MAHanafy/EEG_Data_Collector) | @MAHanafy | Python tools for recording and organizing EEG motor imagery sessi... | 2026-12-23 | 1 |
+| [eeg-fnirs-mi-acquisition](https://github.com/sghwr/eeg-fnirs-mi-acquisition) | @sghwr | Four-direction unilateral upper-limb motor imagery synchronized E... | 2026-12-23 | 1 |
+| [MI-FPGA](https://github.com/sushunchang02/MI-FPGA) | @sushunchang02 | Two-stage accumulation-based local learning on an FPGA for motor... | 2026-12-23 | 1 |
+| [EEG-Motor-Imagery-Decoder-Interactive-BCI-Web-App](https://github.com/syed-rob/EEG-Motor-Imagery-Decoder-Interactive-BCI-Web-App) | @syed-rob | EEG Motor-Imagery Decoder & Interactive BCI Web App: CSP + LDA de... | 2026-12-23 | 1 |
+| [lseeg-motor-imagery](https://github.com/zhaoxt918-cpu/lseeg-motor-imagery) | @zhaoxt918-cpu | Single-subject EEG motor imagery decoding \| EEGNet, cross-run va... | 2026-12-23 | 1 |
