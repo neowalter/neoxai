@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-24",
+  "generated_at": "2026-12-23T21:47:24.200Z",
+  "item_count": 1,
+  "types": {
+    "Project": 1
+  },
+  "highlights": [
+    {
+      "title_zh": "MOABB 修复「评估污染调用方状态」等六处静默副作用：同一数据集列表连跑两种评估会整体漏评",
+      "title_en": "MOABB Fixes Six Silent Side Effects Including Evaluation Mutating Caller State: Reusing One Dataset List Across Two Evaluations Silently Skips Everything",
+      "url": "https://github.com/NeuroTechX/moabb/pull/1457",
+      "brief": "BCI 基准母仓 MOABB 一次点名六处**静默副作用**：最重的是 **#1457——`BaseEvaluation` 就地删改调用方传入的 datasets 列表**，PR 原话即复现路径：同一列表先喂 `CrossSessionEvaluation` 再喂 `WithinSessionEvaluation`，**第二次会把所有单会话数据集全部跳过且不报错**——批量对比范式的脚本最易中招，结果表少一整列而无人察觉；`additional_columns` 同被就地追加。修复为复制入参并补必红回归测试。**连跑多评估的 MOABB 脚本建议核对每轮实际参与数据集数**。同批修掉 TDCA 量纲淹散点、签名图空白等绘图静默失效。本 lane「静默失效」第 33 天：继导出量化（12-20）、张量搬运（12-23）后，**API 就地修改入参**这一 Python 经典暗坑在基准仓落网。"
+    }
+  ],
+  "github_path": "docs/bci-cn-daily/2026-12-24.md",
+  "items": [
+    {
+      "type": "Project",
+      "level": "Advanced",
+      "title_zh": "MOABB 修复「评估污染调用方状态」等六处静默副作用：同一数据集列表连跑两种评估会整体漏评",
+      "title_en": "MOABB Fixes Six Silent Side Effects Including Evaluation Mutating Caller State: Reusing One Dataset List Across Two Evaluations Silently Skips Everything",
+      "bullets_zh": [
+        "**#1457：`BaseEvaluation` 会就地删改传入的 datasets 列表**——同一列表先跑 CrossSession 再跑 WithinSession，第二次把全部单会话数据集静默跳过；`additional_columns` 也被追加污染。现改为复制入参＋回归测试。",
+        "#1456 SSVEP_TDCA 正则化在伏特量纲下淹没试次散点；#1451/#1458 认知数据集被试级神经签名图空白、codecarbon 散点子图为空等绘图静默失效同批修复。",
+        "LearningCurveSplitter 新增 `on_few_trials=\"clip\"`——少试次折此前行为未定义。"
+      ],
+      "bullets_en": [
+        "#1457: BaseEvaluation removed incompatible datasets from the caller's own list — passing one list to CrossSession then WithinSession evaluation silently skipped every single-session dataset; additional_columns was also appended in place. Inputs are now copied, with tests that fail without the fix.",
+        "#1456 SSVEP_TDCA regularization swamped epoch scatter under volt units; #1451/#1458 empty per-subject neural-signature and codecarbon figures fixed in the same batch.",
+        "LearningCurveSplitter gains on_few_trials='clip' — few-trial folds were previously undefined behavior."
+      ],
+      "url": "https://github.com/NeuroTechX/moabb/pull/1457",
+      "published": "2026-12-23T20:54:00Z",
+      "source": "github",
+      "language": "en",
+      "brief": "BCI 基准母仓 MOABB 一次点名六处**静默副作用**：最重的是 **#1457——`BaseEvaluation` 就地删改调用方传入的 datasets 列表**，PR 原话即复现路径：同一列表先喂 `CrossSessionEvaluation` 再喂 `WithinSessionEvaluation`，**第二次会把所有单会话数据集全部跳过且不报错**——批量对比范式的脚本最易中招，结果表少一整列而无人察觉；`additional_columns` 同被就地追加。修复为复制入参并补必红回归测试。**连跑多评估的 MOABB 脚本建议核对每轮实际参与数据集数**。同批修掉 TDCA 量纲淹散点、签名图空白等绘图静默失效。本 lane「静默失效」第 33 天：继导出量化（12-20）、张量搬运（12-23）后，**API 就地修改入参**这一 Python 经典暗坑在基准仓落网。",
+      "brief_en": "MOABB batch-fixes six silent side effects: BaseEvaluation mutated the caller's dataset list so a second evaluation skipped all single-session datasets without error; inputs now copied with regression tests, plus TDCA unit-swamping and empty-figure fixes.",
+      "tags": [
+        "moabb",
+        "mutation-bug",
+        "silent-failure",
+        "benchmark",
+        "api-design"
+      ],
+      "raw_excerpt": "PR #1457: \"BaseEvaluation removes incompatible datasets from the list it is given. If the same list is passed to CrossSessionEvaluation and then WithinSessionEvaluation, the second one skips every single-session dataset... Both lists are now copied. The two new tests fail without the fix\"; batch incl. #1456 \"Fix SSVEP_TDCA regularization swamping the scatter of epochs in volts\", #1451 empty per-subject neural signature figures.",
+      "fetched_at": "2026-12-24T05:50:00+08:00",
+      "platform": "github",
+      "content_type": "repo",
+      "upstream_id": "NeuroTechX/moabb#1457",
+      "author_handle": "NeuroTechX",
+      "metrics": {
+        "play": null,
+        "like": 1104,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 7,
+      "why_valuable": "连跑多评估静默漏评整列数据集；入参就地修改在基准仓落网。"
+    }
+  ],
+  "stats": {
+    "fetched": 132,
+    "prefiltered": 97,
+    "llm_rows": 15,
+    "kept": 1,
+    "llm_failed": false,
+    "llm_skipped_batches": 0,
+    "conflicts_dropped": 0
+  }
+}
