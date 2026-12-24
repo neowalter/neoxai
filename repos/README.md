@@ -2,7 +2,7 @@
 
 Open-source **BCI / EEG / agent** GitHub projects whose authors were contacted through neoxai outreach. This folder is a **link + metadata** catalog for [neox-ai.com](https://neox-ai.com). We do **not** vendor their source trees.
 
-Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **772** entries after batch68.
+Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **784** entries after batch70.
 
 | Repo | Author | Description | Last push | Stars |
 | --- | --- | --- | --- | --- |
@@ -778,3 +778,15 @@ Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.co
 | [MI-FPGA](https://github.com/sushunchang02/MI-FPGA) | @sushunchang02 | Two-stage accumulation-based local learning on an FPGA for motor... | 2026-12-23 | 1 |
 | [EEG-Motor-Imagery-Decoder-Interactive-BCI-Web-App](https://github.com/syed-rob/EEG-Motor-Imagery-Decoder-Interactive-BCI-Web-App) | @syed-rob | EEG Motor-Imagery Decoder & Interactive BCI Web App: CSP + LDA de... | 2026-12-23 | 1 |
 | [lseeg-motor-imagery](https://github.com/zhaoxt918-cpu/lseeg-motor-imagery) | @zhaoxt918-cpu | Single-subject EEG motor imagery decoding \| EEGNet, cross-run va... | 2026-12-23 | 1 |
+| [eeg-machine](https://github.com/arukavina/eeg-machine) | @arukavina | EEG seizure-prediction pipeline: feature extraction (FFT, wavelet... | 2026-12-24 | 2 |
+| [rlzc-consciousness-monitor](https://github.com/AyomideAlimi/rlzc-consciousness-monitor) | @AyomideAlimi | EEG-based consciousness transition detection using relative Lempe... | 2026-12-24 | 1 |
+| [ios-hid-bci](https://github.com/chenshaorong0118/ios-hid-bci) | @chenshaorong0118 | iHIDCore: Apple Brain-Computer Interface (BCI) HID Usage Page 0x6... | 2026-12-24 | 1 |
+| [NEO-cursor8D](https://github.com/HongLabTHU/NEO-cursor8D) | @HongLabTHU | source code of paper "Fine grained two-dimensional cursor control... | 2026-12-24 | 3 |
+| [deep-multimodal-emotion-classification](https://github.com/JonnyScream/deep-multimodal-emotion-classification) | @JonnyScream | Synchronized multimodal recording and deep learning classificatio... | 2026-12-24 | 1 |
+| [eeg-to-text](https://github.com/Maram678/eeg-to-text) | @Maram678 | EEG-to-text decoding on ZuCo with a CNN + Transformer encoder fee... | 2026-12-24 | 1 |
+| [EEG-Agent-RAG](https://github.com/Peacefuldoge/EEG-Agent-RAG) | @Peacefuldoge |  | 2026-12-24 | 1 |
+| [EEG2Video](https://github.com/Prakhar6947/EEG2Video) | @Prakhar6947 | EEG-to-video reconstruction using Transformer encoders, CLIP sema... | 2026-12-24 | 1 |
+| [bcisym](https://github.com/SyedUmerHannan/bcisym) | @SyedUmerHannan | Code, notebooks, and reproduction results for symmetry-breaking i... | 2026-12-24 | 2 |
+| [OpenBioRecorder](https://github.com/Tipusultan199/OpenBioRecorder) | @Tipusultan199 | Free, open-source software to record EEG, EMG and eye tracking to... | 2026-12-24 | 1 |
+| [hearguard](https://github.com/wasimhezam/hearguard) | @wasimhezam | Adversarial robustness audit, red-team benchmark, and runtime gua... | 2026-12-24 | 1 |
+| [oxalis](https://github.com/yutong-ji356/oxalis) | @yutong-ji356 | A wearable AI companion that uses EEG-triggered context capture a... | 2026-12-24 | 2 |
