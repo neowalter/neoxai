@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-26",
+  "generated_at": "2026-12-25T21:43:56.535Z",
+  "item_count": 2,
+  "types": {
+    "Project": 1,
+    "Tutorial": 1
+  },
+  "highlights": [
+    {
+      "title_zh": "新开源 EEG 诊断套件：Jensen 偏差校正 ERD、折隔离 ICA 防泄漏、黎曼 SNR——把「低反应/BCI 盲」拆成可诊断亚型",
+      "title_en": "New Open Source EEG Diagnostics Kit: Jensen-Bias-Corrected ERD, Fold-Isolated Leakage-Free ICA and Riemannian SNR — Decomposing Low-Response / BCI Illiteracy into Diagnosable Subtypes",
+      "url": "https://github.com/Azhu666666/eeg-signal-diagnostics-kit",
+      "brief": "day-0 小仓但方法密度罕见：**把 MI-BCI「低反应/训练盲」从黑箱准确率拆成可诊断生理亚型**，且每条都打在静默失效痛点上——① **ERD 逐试次比值均值的 Jensen 正偏**是运动想象文献高频统计误用（README 直接给出三估计器对照法）；② **全记录拟合 ICA 把测试折统计漏进空间滤波器**，本仓给 Python＋EEGLAB 双实现的折隔离模板；③ SincConvEEG 可学习带通前端强制 logit 有界频率排序（f_min<low<high<f_max）；④ 黎曼 SNR（AIRM 测地距离类间/类内比）量化可分性。**测试全用合成信号、明确不含临床录音**——隐私纪律同样可抄。day-0 无采用者，但 Jensen 校正与折隔离 ICA 的定义今天就能进审稿清单；与 NullCheck、ClickBench 并成「防自欺三件套」的生理诊断件。"
+    },
+    {
+      "title_zh": "静息态脑电功能连接完整演示（上）：从预处理到连接指标的逐步实操课（带逐句中文字幕）",
+      "title_en": "Complete Demo of Resting-State EEG Functional Connectivity (Part 1): A Step-by-Step Hands-On Course from Preprocessing to Connectivity Metrics (with Sentence-Level Chinese Subtitles)",
+      "url": "https://www.bilibili.com/video/BV1efSazdEy7",
+      "brief": "中文平台少见的**逐步实操型 EEG 方法课**：静息态功能连接从预处理讲到连接指标计算，54 分钟完整演示＋逐句字幕（本 lane 判定教程的硬标准），12-25 新发。功能连接是静息态 EEG 研究（含 BCI 适应/神经反馈基线）的核心量，但中文系统演示此前多散落于付费课。**注意两点**：①系厂商（茗创科技）课程，配套资料走公众号非开放获取——视频本身完整可看；②「上」集只覆盖基础流程，PLV/pli/WPLI 等抗混叠指标待后续。做静息态连接或神经反馈基线的入门者可当操作手册跟练；进阶者按标题直接跳到自己不熟的环节。本 lane 12-24 曾记名淘汰其 fMRI 讲座（主题外围），本课因**核心 EEG 方法＋完整演示**达标入库。"
+    }
+  ],
+  "github_path": "docs/bci-cn-daily/2026-12-26.md",
+  "items": [
+    {
+      "type": "Project",
+      "level": "Advanced",
+      "title_zh": "新开源 EEG 诊断套件：Jensen 偏差校正 ERD、折隔离 ICA 防泄漏、黎曼 SNR——把「低反应/BCI 盲」拆成可诊断亚型",
+      "title_en": "New Open Source EEG Diagnostics Kit: Jensen-Bias-Corrected ERD, Fold-Isolated Leakage-Free ICA and Riemannian SNR — Decomposing Low-Response / BCI Illiteracy into Diagnosable Subtypes",
+      "bullets_zh": [
+        "**ERD 三估计器对照**：逐试次比值均值受 Jensen 不等式正偏（E[1/X]>1/E[X]），基线波动可把弱 ERD 伪装成 ERS；与合并功率比、对数几何比并算即可暴露。",
+        "**零泄漏 ICA**：FastICA＋EOG 相关排序只在训练折拟合，验证/测试折减冻结伪迹子空间；附 EEGLAB `runica` 折隔离模板（不偷看测试折）。",
+        "侧化指数 Bootstrap 95%CI＋置换检验、Hjorth 局部拉普拉斯 θ/α 唤起比、SPD 协方差 AIRM 黎曼 SNR——区分静息地板效应/低唤起/峰频偏移/执行阻滞亚型。"
+      ],
+      "bullets_en": [
+        "Three-estimator ERD: trial-wise ratio means carry Jensen positive bias (E[1/X] > 1/E[X]) that can disguise weak ERD as ERS when baselines fluctuate; pooling power ratios and log-geometric ratios side by side exposes it.",
+        "Zero-leakage ICA: FastICA plus EOG-correlation ranking fit strictly on training folds, subtracting frozen artifact subspaces on held-out folds; ships an EEGLAB runica fold-isolated template with no test-fold peeking.",
+        "Laterality index with bootstrap 95% CI and permutation p-values, Hjorth local-Laplacian theta/alpha arousal ratio, SPD covariance AIRM Riemannian SNR — separating resting floor-effect, low-arousal, peak-frequency-shift and execution-blockage subtypes."
+      ],
+      "url": "https://github.com/Azhu666666/eeg-signal-diagnostics-kit",
+      "published": "2026-12-25T06:31:00Z",
+      "source": "github",
+      "language": "en",
+      "brief": "day-0 小仓但方法密度罕见：**把 MI-BCI「低反应/训练盲」从黑箱准确率拆成可诊断生理亚型**，且每条都打在静默失效痛点上——① **ERD 逐试次比值均值的 Jensen 正偏**是运动想象文献高频统计误用（README 直接给出三估计器对照法）；② **全记录拟合 ICA 把测试折统计漏进空间滤波器**，本仓给 Python＋EEGLAB 双实现的折隔离模板；③ SincConvEEG 可学习带通前端强制 logit 有界频率排序（f_min<low<high<f_max）；④ 黎曼 SNR（AIRM 测地距离类间/类内比）量化可分性。**测试全用合成信号、明确不含临床录音**——隐私纪律同样可抄。day-0 无采用者，但 Jensen 校正与折隔离 ICA 的定义今天就能进审稿清单；与 NullCheck、ClickBench 并成「防自欺三件套」的生理诊断件。",
+      "brief_en": "Day-0 kit diagnosing MI-BCI low-response subtypes: Jensen-bias-corrected ERD (trial-ratio means inflate), fold-isolated leakage-free ICA with EEGLAB template, bounded SincConv bands and AIRM Riemannian SNR; synthetic-only tests.",
+      "tags": [
+        "erd",
+        "jensen-bias",
+        "fold-leakage",
+        "ica",
+        "motor-imagery",
+        "diagnostics"
+      ],
+      "raw_excerpt": "README: \"Computing trial-wise 1/N Σ(P_i/B_i − 1) suffers from Jensen's inequality (E[1/X] > 1/E[X]), which can turn weak ERD into apparent ERS when baselines fluctuate\"; \"Fits FastICA and EOG correlation ranking strictly on training-fold trials and subtracts frozen artifact subspaces on held-out validation/test folds\"; \"All unit tests and examples use synthetic signals\".",
+      "fetched_at": "2026-12-26T05:45:00+08:00",
+      "platform": "github",
+      "content_type": "repo",
+      "upstream_id": "Azhu666666/eeg-signal-diagnostics-kit",
+      "author_handle": "Azhu666666",
+      "metrics": {
+        "play": null,
+        "like": 0,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 7,
+      "why_valuable": "Jensen 偏差与 ICA 折泄漏是 MI 文献高频误用，定义可即刻引用。"
+    },
+    {
+      "type": "Tutorial",
+      "level": "Intermediate",
+      "title_zh": "静息态脑电功能连接完整演示（上）：从预处理到连接指标的逐步实操课（带逐句中文字幕）",
+      "title_en": "Complete Demo of Resting-State EEG Functional Connectivity (Part 1): A Step-by-Step Hands-On Course from Preprocessing to Connectivity Metrics (with Sentence-Level Chinese Subtitles)",
+      "bullets_zh": [
+        "54 分钟完整演示：静息态脑电从预处理到**功能连接计算**的逐步操作，全程带中文逐句字幕。",
+        "系列课「上」集——后续将覆盖更多连接指标；系统课程资料与数据分析服务经公众号发布（非开放获取）。",
+        "出品方茗创科技为国内 EEG 培训/服务商（NeuroScan/EEGLAB 生态），演示可看、资料需另询。"
+      ],
+      "bullets_en": [
+        "A 54-minute complete walkthrough of resting-state EEG functional connectivity, from preprocessing to computing connectivity metrics, with sentence-level burned-in Chinese subtitles.",
+        "Part 1 of a series; further connectivity metrics promised. Course materials and analysis services are distributed via the vendor's WeChat account (not openly accessible).",
+        "Produced by Mingchuang Tech, a domestic EEG training/service vendor in the NeuroScan/EEGLAB ecosystem — the demo itself is fully viewable."
+      ],
+      "url": "https://www.bilibili.com/video/BV1efSazdEy7",
+      "published": "2026-12-25T11:38:00Z",
+      "source": "bilibili",
+      "language": "zh",
+      "brief": "中文平台少见的**逐步实操型 EEG 方法课**：静息态功能连接从预处理讲到连接指标计算，54 分钟完整演示＋逐句字幕（本 lane 判定教程的硬标准），12-25 新发。功能连接是静息态 EEG 研究（含 BCI 适应/神经反馈基线）的核心量，但中文系统演示此前多散落于付费课。**注意两点**：①系厂商（茗创科技）课程，配套资料走公众号非开放获取——视频本身完整可看；②「上」集只覆盖基础流程，PLV/pli/WPLI 等抗混叠指标待后续。做静息态连接或神经反馈基线的入门者可当操作手册跟练；进阶者按标题直接跳到自己不熟的环节。本 lane 12-24 曾记名淘汰其 fMRI 讲座（主题外围），本课因**核心 EEG 方法＋完整演示**达标入库。",
+      "brief_en": "Fresh step-by-step Chinese video course computing resting-state EEG functional connectivity, preprocessing to metrics, 54-min full demo with burned-in subtitles; vendor-produced (materials via WeChat), part 1 of a series.",
+      "tags": [
+        "tutorial",
+        "resting-state",
+        "functional-connectivity",
+        "eeg",
+        "hands-on"
+      ],
+      "raw_excerpt": "页面标题「静息态脑电功能连接怎么算（完整演示）（上）」；简介原文：\"本课已带中文逐句字幕｜系统课程资料与数据分析服务：公众号 茗创科技\"。精确发布时刻以采集卡相对时间（12-26 05:40+08 视角「10小时前」）推定为 12-25 晚。",
+      "fetched_at": "2026-12-26T05:45:00+08:00",
+      "platform": "bilibili",
+      "content_type": "video",
+      "upstream_id": "BV1efSazdEy7",
+      "author_handle": "BrainScience",
+      "metrics": {
+        "play": 56,
+        "like": null,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 7,
+      "why_valuable": "中文完整演示稀缺；静息态连接实操可跟练。"
+    }
+  ],
+  "stats": {
+    "fetched": 132,
+    "prefiltered": 105,
+    "llm_rows": 27,
+    "kept": 2,
+    "llm_failed": false,
+    "llm_skipped_batches": 0,
+    "conflicts_dropped": 0
+  }
+}
