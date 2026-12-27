@@ -1,118 +1,117 @@
 {
-  "date": "2026-12-27",
-  "generated_at": "2026-12-26T21:44:34.757Z",
+  "date": "2026-12-28",
+  "generated_at": "2026-12-27T21:48:33.356Z",
   "item_count": 2,
   "types": {
-    "Project": 1,
-    "Tutorial": 1
+    "Project": 2
   },
   "highlights": [
     {
-      "title_zh": "MOABB 数据层审计第三日：Forenzo2023 左右手标签互换、Ma2022 同一记录被当多个独立会话——基准真值本身出错",
-      "title_en": "MOABB Data-Layer Audit Day Three: Forenzo2023 Returned Left and Right Hand Swapped, Ma2022 Exposed One Recording as Several Independent Sessions — Benchmark Ground Truth Itself Was Wrong",
-      "url": "https://github.com/NeuroTechX/moabb/pull/1477",
-      "brief": "MOABB 审计波第三日推进到**基准真值层**，两枚都是结果级重弹：**Forenzo2023 的左右手标签此前整体读反**（PR 原话：按数据集描述 1 应为 right_hand、2 为 left_hand）——凡用该数据集做左右手 MI 解码并报告逐类别结果的论文，**类别解释整体对调而数字看似正常**；**Ma2022 把同一记录复制成多个「会话」**，跨会话评估实为自己测自己、泛化分数虚高。另有窗口浮点截断丢样本、事件全缺仍被接受等四处。**用这两个数据集（或任何 MOABB MI 数据集）发表过逐类别结论的团队应立即按版本复核**——本 lane「静默失效」谱系至此完成最后一环：从导出量化→聚合错值→**真值标签本身**。MOABB 三日连发 22 处修复，密度已成 EEG 开源质控的标杆样本。"
+      "title_zh": "EEGPrep 转入「智能体流水线」维护：单日合并 7 个 agent/issue-* 修复 PR，PR 号五日从 #1323 飙到 #1808、积压 issue 503",
+      "title_en": "EEGPrep Switches to Agentic-Pipeline Maintenance: Seven Agent/Issue Fix PRs Merged in One Day, PR Numbers Soaring from #1323 to #1808 in Five Days with 503 Open Issues",
+      "url": "https://github.com/sccn/eegprep/pull/1757",
+      "brief": "本 lane 连续追踪的 EEGPrep（v0.6.0，12-20 发布）正被**智能体流水线批量维护**：12-27 一天合并 7 个 `agent/issue-*` 分支 PR，PR 号五天内从 #1323 冲到 #1808，open issues 堆到 **503**——而仓库只有 41★。抽样看修复本身是实的（BIDS 电极单位推断、空通道索引保存），但**生成-合并速度远超传统评审节奏**。对使用者：①升级前 diff 关键函数；②「修复多」不等于「质量高」，agent PR 的测试覆盖需逐仓核验——与本周 MOABB 人工审计波恰成对照：**同一周 EEG 生态同时上演人肉深挖真值 bug 与机器海产小修**。观察点：503 积压 issue 的关闭曲线、v0.6.1 是否附完整 changelog。"
     },
     {
-      "title_zh": "静息态脑电功能连接完整演示（中）：系列第二集上线，继续从预处理到连接指标的逐步实操",
-      "title_en": "Resting-State EEG Functional Connectivity Complete Demo (Part 2 of 3): Series Installment Two Goes Live, Continuing the Step-by-Step Walkthrough from Preprocessing to Connectivity Metrics",
-      "url": "https://www.bilibili.com/video/BV1ecSYzsEzW",
-      "brief": "昨日本 lane 入库该系列「上」集，今日**「中」集即上线**——静息态功能连接逐步实操演示第二集（54 分钟＋逐句字幕），中文平台稀缺的可持续跟练 EEG 方法课。三集结构对入门者是完整路径：预处理→连接指标计算→（下集待更）；对进阶者可只跳看自己生疏的环节。**注意**：厂商课程、配套资料走公众号非开放获取（视频完整免费）；本条按标题＋页面简介如实记录，未核实的指标细节不做断言。系列日更节奏本身是信号——中文 EEG 方法内容开始有「连载化」生产。"
+      "title_zh": "osl-dynamics 堵上「加载即执行代码」漏洞：保存的模型/预处理数据改用受限加载器，任意对象直接抛错",
+      "title_en": "osl-dynamics Closes the 'Loading Executes Code' Hole: Saved Models and Prepared Data Now Use Restricted Loaders That Raise on Any Arbitrary Object",
+      "url": "https://github.com/OHBA-analysis/osl-dynamics/commit/a07c174b84",
+      "brief": "脑动态建模工具箱 osl-dynamics（OHBA 出品，MEG/fMRI/EEG 通吃）修掉一类**分享场景下的任意代码执行面**：此前 `torch/pickle` 式加载「别人给的模型/预处理产物」会在导入时执行文件内嵌代码——神经影像圈互发 `.pkl/.pt` 配值是日常操作，风险长期无人记账。本次双端加固（YAML SafeLoader 白名单＋受限 Unpickler），且**保存格式不变、旧文件照用**。对 lane 读者的迁移意义：**任何接收第三方 EEG/MEG 预处理产物或模型权重的管线都应默认「反序列化＝执行」**——同类问题在 HuggingFace 权重生态已被反复教育，神经影像工具链刚开始补课；MNE/nilearn 用户可对照检查各自 `read_*` 路径。属本 lane「静默失效」系列的安全近亲：**不报错的漏洞比报错的 bug 更危险**。"
     }
   ],
-  "github_path": "docs/bci-cn-daily/2026-12-27.md",
+  "github_path": "docs/bci-cn-daily/2026-12-28.md",
   "items": [
     {
       "type": "Project",
-      "level": "Advanced",
-      "title_zh": "MOABB 数据层审计第三日：Forenzo2023 左右手标签互换、Ma2022 同一记录被当多个独立会话——基准真值本身出错",
-      "title_en": "MOABB Data-Layer Audit Day Three: Forenzo2023 Returned Left and Right Hand Swapped, Ma2022 Exposed One Recording as Several Independent Sessions — Benchmark Ground Truth Itself Was Wrong",
+      "level": "Intermediate",
+      "title_zh": "EEGPrep 转入「智能体流水线」维护：单日合并 7 个 agent/issue-* 修复 PR，PR 号五日从 #1323 飙到 #1808、积压 issue 503",
+      "title_en": "EEGPrep Switches to Agentic-Pipeline Maintenance: Seven Agent/Issue Fix PRs Merged in One Day, PR Numbers Soaring from #1323 to #1808 in Five Days with 503 Open Issues",
       "bullets_zh": [
-        "**#1477：`Forenzo2023` 运动想象数据集目标码读反**——1/2 被映射成左/右手，与数据集描述相反；现按描述改为 1=right_hand、2=left_hand，无 target code 的试次带警告剔除（此前静默保留）。",
-        "**#1474：`Ma2022` 把同一份记录返回成多个「独立会话」**——制造伪重复样本，跨会话泛化评估被虚高。",
-        "同批：MotorImagery 不再接受不含任何所请求事件的数据集（#1470）、固定间隔窗口浮点截断丢一样本（#1472）、`-v/-d` 命令行参数此前无效（#1471）。"
+        "SCCN 的 EEG 预处理仓 EEGPrep（v0.6.0，12-20 发布）12-27 单日合并 **7 个来自 `sccn/agent/issue-*` 分支的修复 PR**（如 #1757「修正 BIDS 电极单位推断」、#1688「空通道索引下保存 MNE」）。",
+        "PR 编号从 12-22 的 ~#1323 涨到 12-27 的 **#1808**（≈485 个 PR/五天），仓库 **open issues 高达 503**——而全仓仅 41★。",
+        "信号：EEG 工具链出现**规模化 AI 生成修复流**，人工评审带宽是否跟得上成新的质控问题。"
       ],
       "bullets_en": [
-        "#1477: the Forenzo2023 motor-imagery dataset's target codes were read inverted — 1/2 mapped to left/right hand, opposite of the dataset description; now 1=right_hand, 2=left_hand, and trials without a target code are dropped with a warning instead of silently kept.",
-        "#1474: Ma2022 returned one recording as several 'independent' sessions — manufactured pseudo-replicates that inflate cross-session generalization scores.",
-        "Same batch: MotorImagery refuses datasets lacking any requested events (#1470), fixed-interval windows lost a sample to floating-point truncation (#1472), and the CLI's -v/-d flags had no effect (#1471)."
+        "SCCN's EEGPrep repo (v0.6.0, released Dec 20) merged seven fix PRs from sccn/agent/issue-* branches on Dec 27 alone — e.g. #1757 'Correct BIDS electrode unit inference' and #1688 'Save MNE recordings with empty channel indices'.",
+        "PR numbers jumped from ~#1323 (Dec 22) to #1808 (Dec 27), roughly 485 PRs in five days, against 503 open issues — on a repo with just 41 stars.",
+        "Signal: scaled AI-generated fix streams have arrived in EEG tooling; whether human review bandwidth keeps up is the new quality-control question."
       ],
-      "url": "https://github.com/NeuroTechX/moabb/pull/1477",
-      "published": "2026-12-26T17:46:00Z",
+      "url": "https://github.com/sccn/eegprep/pull/1757",
+      "published": "2026-12-27T01:18:00Z",
       "source": "github",
       "language": "en",
-      "brief": "MOABB 审计波第三日推进到**基准真值层**，两枚都是结果级重弹：**Forenzo2023 的左右手标签此前整体读反**（PR 原话：按数据集描述 1 应为 right_hand、2 为 left_hand）——凡用该数据集做左右手 MI 解码并报告逐类别结果的论文，**类别解释整体对调而数字看似正常**；**Ma2022 把同一记录复制成多个「会话」**，跨会话评估实为自己测自己、泛化分数虚高。另有窗口浮点截断丢样本、事件全缺仍被接受等四处。**用这两个数据集（或任何 MOABB MI 数据集）发表过逐类别结论的团队应立即按版本复核**——本 lane「静默失效」谱系至此完成最后一环：从导出量化→聚合错值→**真值标签本身**。MOABB 三日连发 22 处修复，密度已成 EEG 开源质控的标杆样本。",
-      "brief_en": "MOABB audit day three hits ground truth: Forenzo2023's left/right hand labels were swapped vs its own description, and Ma2022 duplicated one recording into fake independent sessions inflating cross-session scores; four more fixes shipped.",
+      "brief": "本 lane 连续追踪的 EEGPrep（v0.6.0，12-20 发布）正被**智能体流水线批量维护**：12-27 一天合并 7 个 `agent/issue-*` 分支 PR，PR 号五天内从 #1323 冲到 #1808，open issues 堆到 **503**——而仓库只有 41★。抽样看修复本身是实的（BIDS 电极单位推断、空通道索引保存），但**生成-合并速度远超传统评审节奏**。对使用者：①升级前 diff 关键函数；②「修复多」不等于「质量高」，agent PR 的测试覆盖需逐仓核验——与本周 MOABB 人工审计波恰成对照：**同一周 EEG 生态同时上演人肉深挖真值 bug 与机器海产小修**。观察点：503 积压 issue 的关闭曲线、v0.6.1 是否附完整 changelog。",
+      "brief_en": "SCCN's EEGPrep is now maintained by an agentic pipeline: seven agent/issue-* fix PRs merged Dec 27, PR numbers up ~485 in five days with 503 open issues on a 41-star repo — real fixes but review bandwidth becomes the new QC question.",
       "tags": [
-        "moabb",
-        "label-swap",
-        "pseudo-replication",
-        "motor-imagery",
-        "silent-failure"
+        "eegprep",
+        "agentic-maintenance",
+        "ai-generated-fixes",
+        "quality-control",
+        "preprocessing"
       ],
-      "raw_excerpt": "PR #1477: \"Forenzo2023 now reads target code 1 as right_hand and 2 as left_hand, as the dataset description says... A trial without a target code is left out with a warning. Before, it [was kept]\"; commit 60d818facc \"Fix Ma2022 returning the same recording as several independent sessions (#1474)\".",
-      "fetched_at": "2026-12-27T05:45:00+08:00",
+      "raw_excerpt": "Commits since 2026-12-27: 'Merge pull request #1688 from sccn/agent/issue-1617' … '#1808 from sccn/agent/issue-1679' (seven such merges); PR #1757 title \"Correct BIDS electrode unit inference\"; repo stats via API: open_issues 503, stars 41.",
+      "fetched_at": "2026-12-28T05:45:00+08:00",
       "platform": "github",
       "content_type": "repo",
-      "upstream_id": "NeuroTechX/moabb#1477",
-      "author_handle": "NeuroTechX",
+      "upstream_id": "sccn/eegprep#1757",
+      "author_handle": "sccn",
       "metrics": {
         "play": null,
-        "like": 1105,
-        "collect": null,
-        "comment": null
-      },
-      "quality_score": 8,
-      "why_valuable": "标签互换直接颠倒论文类别解释；伪会话虚高泛化分数。"
-    },
-    {
-      "type": "Tutorial",
-      "level": "Intermediate",
-      "title_zh": "静息态脑电功能连接完整演示（中）：系列第二集上线，继续从预处理到连接指标的逐步实操",
-      "title_en": "Resting-State EEG Functional Connectivity Complete Demo (Part 2 of 3): Series Installment Two Goes Live, Continuing the Step-by-Step Walkthrough from Preprocessing to Connectivity Metrics",
-      "bullets_zh": [
-        "12-26 上线的系列第二集（54 分钟，中文逐句字幕），延续昨日入库的「上」集完整演示。",
-        "出品方茗创科技（NeuroScan/EEGLAB 生态服务商）；配套资料仍走公众号非开放获取，视频本身完整可看。",
-        "系列共三集，「下」集待更新——按标题与简介如实记录，具体指标覆盖以视频为准。"
-      ],
-      "bullets_en": [
-        "Installment two (54 min, sentence-level Chinese subtitles) posted Dec 26, continuing the 'Part 1' demo admitted to this lane yesterday.",
-        "Produced by Mingchuang Tech (NeuroScan/EEGLAB ecosystem vendor); materials remain gated via their WeChat account while the video itself is fully viewable.",
-        "Three parts planned; part three pending — recorded as titled and described, with metric coverage left to the video."
-      ],
-      "url": "https://www.bilibili.com/video/BV1ecSYzsEzW",
-      "published": "2026-12-26T11:40:00Z",
-      "source": "bilibili",
-      "language": "zh",
-      "brief": "昨日本 lane 入库该系列「上」集，今日**「中」集即上线**——静息态功能连接逐步实操演示第二集（54 分钟＋逐句字幕），中文平台稀缺的可持续跟练 EEG 方法课。三集结构对入门者是完整路径：预处理→连接指标计算→（下集待更）；对进阶者可只跳看自己生疏的环节。**注意**：厂商课程、配套资料走公众号非开放获取（视频完整免费）；本条按标题＋页面简介如实记录，未核实的指标细节不做断言。系列日更节奏本身是信号——中文 EEG 方法内容开始有「连载化」生产。",
-      "brief_en": "Installment two of the resting-state EEG functional connectivity hands-on demo series posted Dec 26 (54 min, burned-in subtitles); vendor-produced with WeChat-gated materials but fully viewable video.",
-      "tags": [
-        "tutorial",
-        "resting-state",
-        "functional-connectivity",
-        "eeg",
-        "hands-on"
-      ],
-      "raw_excerpt": "页面标题「静息态脑电功能连接怎么算（完整演示）（中）」；简介原文：\"本课已带中文逐句字幕｜系统课程资料与数据分析服务：公众号 茗创科技\"。发布时刻以采集卡相对时间（12-27 05:40+08 视角「10小时前」）推定为 12-26 晚。",
-      "fetched_at": "2026-12-27T05:45:00+08:00",
-      "platform": "bilibili",
-      "content_type": "video",
-      "upstream_id": "BV1ecSYzsEzW",
-      "author_handle": "BrainScience",
-      "metrics": {
-        "play": 50,
-        "like": null,
+        "like": 41,
         "collect": null,
         "comment": null
       },
       "quality_score": 7,
-      "why_valuable": "系列连载日更；中文完整演示稀缺。"
+      "why_valuable": "AI 批量修复流入 EEG 工具链；评审带宽成新质控瓶颈。"
+    },
+    {
+      "type": "Project",
+      "level": "Advanced",
+      "title_zh": "osl-dynamics 堵上「加载即执行代码」漏洞：保存的模型/预处理数据改用受限加载器，任意对象直接抛错",
+      "title_en": "osl-dynamics Closes the 'Loading Executes Code' Hole: Saved Models and Prepared Data Now Use Restricted Loaders That Raise on Any Arbitrary Object",
+      "bullets_zh": [
+        "**加载已保存模型或预处理数据不再执行文件内代码**：YAML 侧 `NumpyLoader` 基于 `yaml.SafeLoader`，只允许元组/numpy 数组/标量/dtype/TF 张量等白名单对象，其余抛 `ConstructorError`。",
+        "`preparation.pkl` 侧自定义 Unpickler 仅放行内置 Python 类型＋numpy 对象，其他对象一律 `UnpicklingError`；非预处理设置属性（如 store_dir）直接忽略。",
+        "**保存格式不变**——旧文件仍可加载，纯加固无迁移成本。"
+      ],
+      "bullets_en": [
+        "Loading saved models or prepared data no longer runs code embedded in the files: the YAML side uses NumpyLoader on yaml.SafeLoader, whitelisting tuples, numpy arrays/scalars/dtypes and TF tensors while raising ConstructorError for anything else.",
+        "The preparation.pkl side ships a custom Unpickler admitting only built-in Python types plus numpy objects — any other object raises UnpicklingError; non-preparation attributes such as store_dir are ignored.",
+        "Saved formats are unchanged, so old files still load: pure hardening with zero migration cost."
+      ],
+      "url": "https://github.com/OHBA-analysis/osl-dynamics/commit/a07c174b84",
+      "published": "2026-12-27T17:39:00Z",
+      "source": "github",
+      "language": "en",
+      "brief": "脑动态建模工具箱 osl-dynamics（OHBA 出品，MEG/fMRI/EEG 通吃）修掉一类**分享场景下的任意代码执行面**：此前 `torch/pickle` 式加载「别人给的模型/预处理产物」会在导入时执行文件内嵌代码——神经影像圈互发 `.pkl/.pt` 配值是日常操作，风险长期无人记账。本次双端加固（YAML SafeLoader 白名单＋受限 Unpickler），且**保存格式不变、旧文件照用**。对 lane 读者的迁移意义：**任何接收第三方 EEG/MEG 预处理产物或模型权重的管线都应默认「反序列化＝执行」**——同类问题在 HuggingFace 权重生态已被反复教育，神经影像工具链刚开始补课；MNE/nilearn 用户可对照检查各自 `read_*` 路径。属本 lane「静默失效」系列的安全近亲：**不报错的漏洞比报错的 bug 更危险**。",
+      "brief_en": "osl-dynamics hardens deserialization: saved models/prepared data load via yaml.SafeLoader whitelist and a restricted Unpickler that raise on arbitrary objects, closing an embedded-code-execution vector while keeping formats unchanged.",
+      "tags": [
+        "deserialization",
+        "pickle-security",
+        "yaml-safeloader",
+        "meg",
+        "supply-chain"
+      ],
+      "raw_excerpt": "Commit a07c174b84: \"Loading a saved model or prepared data no longer runs code from the files (#459). config.yml: NumpyLoader is based on yaml.SafeLoader and only builds tuples, numpy arrays, scalars and dtypes... any other Python object raises a ConstructorError. preparation.pkl: ... any other object raises an UnpicklingError... The saved formats are unchanged\".",
+      "fetched_at": "2026-12-28T05:45:00+08:00",
+      "platform": "github",
+      "content_type": "repo",
+      "upstream_id": "OHBA-analysis/osl-dynamics@459",
+      "author_handle": "OHBA-analysis",
+      "metrics": {
+        "play": null,
+        "like": 98,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 7,
+      "why_valuable": "互发 pkl/pt 是圈内日常；反序列化即执行的漏洞首次被堵。"
     }
   ],
   "stats": {
     "fetched": 132,
-    "prefiltered": 119,
-    "llm_rows": 23,
+    "prefiltered": 117,
+    "llm_rows": 25,
     "kept": 2,
     "llm_failed": false,
     "llm_skipped_batches": 0,
