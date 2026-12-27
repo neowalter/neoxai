@@ -2,7 +2,7 @@
 
 Open-source **BCI / EEG / agent** GitHub projects whose authors were contacted through neoxai outreach. This folder is a **link + metadata** catalog for [neox-ai.com](https://neox-ai.com). We do **not** vendor their source trees.
 
-Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **784** entries after batch70.
+Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **796** entries after batch71.
 
 | Repo | Author | Description | Last push | Stars |
 | --- | --- | --- | --- | --- |
@@ -790,3 +790,15 @@ Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.co
 | [OpenBioRecorder](https://github.com/Tipusultan199/OpenBioRecorder) | @Tipusultan199 | Free, open-source software to record EEG, EMG and eye tracking to... | 2026-12-24 | 1 |
 | [hearguard](https://github.com/wasimhezam/hearguard) | @wasimhezam | Adversarial robustness audit, red-team benchmark, and runtime gua... | 2026-12-24 | 1 |
 | [oxalis](https://github.com/yutong-ji356/oxalis) | @yutong-ji356 | A wearable AI companion that uses EEG-triggered context capture a... | 2026-12-24 | 2 |
+| [BCI-ClickBench](https://github.com/a564162305-creator/BCI-ClickBench) | @a564162305-creator | Offline SSVEP benchmark for false activations, missed com... | 2026-12-22 | 1 |
+| [Go1_SSVEP](https://github.com/Aaron61073/Go1_SSVEP) | @Aaron61073 | SSVEP brain-computer interface for Unitree Go1, with a lo... | 2026-12-26 | 1 |
+| [bci-ar-closedloop-framework](https://github.com/Azhu666666/bci-ar-closedloop-framework) | @Azhu666666 | Real-time 250 Hz MI/AR-MI closed-loop BCI acquisition, pa... | 2026-12-25 | 1 |
+| [openbci-blink-head-interface](https://github.com/cynarsey/openbci-blink-head-interface) | @cynarsey |  | 2026-12-22 | 1 |
+| [realtime-biomedical-signal-processing](https://github.com/lwyCHLT/realtime-biomedical-signal-processing) | @lwyCHLT | Stateful EEG filtering with EDF and CSV replay, queue str... | 2026-12-27 | 1 |
+| [eeg-realtime-decoder](https://github.com/muhaiminsk/eeg-realtime-decoder) | @muhaiminsk | Streaming EEG motor-imagery decoder with a C filter core,... | 2026-12-25 | 1 |
+| [attnloop](https://github.com/paulacecilia0489/attnloop) | @paulacecilia0489 | Real-time closed-loop EEG attention-state decoding with B... | 2026-12-26 | 1 |
+| [ssvep-artifact-bench](https://github.com/rishav-singh15/ssvep-artifact-bench) | @rishav-singh15 |  | 2026-12-24 | 1 |
+| [eeg-multi-agent](https://github.com/souhail-elbettachi/eeg-multi-agent) | @souhail-elbettachi | Traitement et stockage de flux EEG simulés : agents Pytho... | 2026-12-27 | 1 |
+| [Bio-DSP](https://github.com/ward-abdelhafez/Bio-DSP) | @ward-abdelhafez | Zero-allocation real-time C++20/C99 biosignal DSP library... | 2026-12-27 | 1 |
+| [DSD-DGS](https://github.com/wmxbesokuse/DSD-DGS) | @wmxbesokuse | Continuous SSVEP-BCI Humanoid Robot Control via Dual-Stre... | 2026-12-27 | 1 |
+| [ssvep-benchmark-40](https://github.com/Yuchenorange/ssvep-benchmark-40) | @Yuchenorange | 清华大学 SSVEP Benchmark 四十类脑电目标识别，含通道与时窗对照、个人校准、动态判决和可复现实验结果。 | 2026-12-26 | 1 |
