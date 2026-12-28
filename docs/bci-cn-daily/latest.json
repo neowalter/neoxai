@@ -1,117 +1,117 @@
 {
-  "date": "2026-12-28",
-  "generated_at": "2026-12-27T21:48:33.356Z",
+  "date": "2026-12-29",
+  "generated_at": "2026-12-28T21:49:57.006Z",
   "item_count": 2,
   "types": {
     "Project": 2
   },
   "highlights": [
     {
-      "title_zh": "EEGPrep 转入「智能体流水线」维护：单日合并 7 个 agent/issue-* 修复 PR，PR 号五日从 #1323 飙到 #1808、积压 issue 503",
-      "title_en": "EEGPrep Switches to Agentic-Pipeline Maintenance: Seven Agent/Issue Fix PRs Merged in One Day, PR Numbers Soaring from #1323 to #1808 in Five Days with 503 Open Issues",
-      "url": "https://github.com/sccn/eegprep/pull/1757",
-      "brief": "本 lane 连续追踪的 EEGPrep（v0.6.0，12-20 发布）正被**智能体流水线批量维护**：12-27 一天合并 7 个 `agent/issue-*` 分支 PR，PR 号五天内从 #1323 冲到 #1808，open issues 堆到 **503**——而仓库只有 41★。抽样看修复本身是实的（BIDS 电极单位推断、空通道索引保存），但**生成-合并速度远超传统评审节奏**。对使用者：①升级前 diff 关键函数；②「修复多」不等于「质量高」，agent PR 的测试覆盖需逐仓核验——与本周 MOABB 人工审计波恰成对照：**同一周 EEG 生态同时上演人肉深挖真值 bug 与机器海产小修**。观察点：503 积压 issue 的关闭曲线、v0.6.1 是否附完整 changelog。"
+      "title_zh": "MNE 修正用了多年的电极别名错误：set_montage 此前把 T5/T6 映射到 T9/T10，正确应为 P7/P8",
+      "title_en": "MNE Fixes a Long-Standing Electrode Alias Error: set_montage Mapped T5/T6 to T9/T10 When the Correct Targets Are P7/P8",
+      "url": "https://github.com/mne-tools/mne-python/pull/14792",
+      "brief": "MNE 的 `match_alias=True` 本是为兼容**旧电极命名**（10-10 系统改名前 T5/T6≙P7/P8）而设，但别名表把 **T5 映射到 T9、T6 映射到 T10**——T9/T10 是颞下回新命名位置，与顶叶后位完全错位。也就是说：**凡数据/文献沿用 T5/T6 老名并走 MNE 自动别名匹配，montage→地形图→溯源整条链都在静默错放电极**，且 match_alias 的设计初衷（兼容旧名）恰恰保证它不会报错。修复 PR 由 eeg_positions 作者在 JOSS 投稿准备中撞见并附标准对照出处。**用老数据集（尤其 2010 年前文献配套数据、日本/临床设备导出）跑过 MNE 的用户建议重放 montage 步骤核对 T5/T6 落位**。本 lane「静默失效」第 38 天：别名表这一最不起眼的查表环节，错一行毒一片。"
     },
     {
-      "title_zh": "osl-dynamics 堵上「加载即执行代码」漏洞：保存的模型/预处理数据改用受限加载器，任意对象直接抛错",
-      "title_en": "osl-dynamics Closes the 'Loading Executes Code' Hole: Saved Models and Prepared Data Now Use Restricted Loaders That Raise on Any Arbitrary Object",
-      "url": "https://github.com/OHBA-analysis/osl-dynamics/commit/a07c174b84",
-      "brief": "脑动态建模工具箱 osl-dynamics（OHBA 出品，MEG/fMRI/EEG 通吃）修掉一类**分享场景下的任意代码执行面**：此前 `torch/pickle` 式加载「别人给的模型/预处理产物」会在导入时执行文件内嵌代码——神经影像圈互发 `.pkl/.pt` 配值是日常操作，风险长期无人记账。本次双端加固（YAML SafeLoader 白名单＋受限 Unpickler），且**保存格式不变、旧文件照用**。对 lane 读者的迁移意义：**任何接收第三方 EEG/MEG 预处理产物或模型权重的管线都应默认「反序列化＝执行」**——同类问题在 HuggingFace 权重生态已被反复教育，神经影像工具链刚开始补课；MNE/nilearn 用户可对照检查各自 `read_*` 路径。属本 lane「静默失效」系列的安全近亲：**不报错的漏洞比报错的 bug 更危险**。"
+      "title_zh": "PyPREP 稳健性第二波：RANSAC 电极位置修正并弃用逐通道模式、二次参考/手标坏道修复、近死道插值",
+      "title_en": "PyPREP Robustness Wave Two: RANSAC Electrode-Position Fix and Channel-wise Mode Dropped, Second-Reference and Manually-Marked-Channel Fixes, Near-Dead-Channel Interpolation",
+      "url": "https://github.com/sappelhoff/pyprep/pull/246",
+      "brief": "PyPREP 圣诞波次后的第二连击（单日 9 commit）：**RANSAC 此前电极位置测量基准不对（现改从头中心起算）**——几何偏差会让坏道/异常空间判断系统性偏移；**逐通道 RANSAC 模式被整体砍掉**（作者判定其设计不成立，比修更狠也更诚实）。#245 一次修齐二次参考链、手动标记坏道被忽略、参考通道过少三类边界；#247 给 dropout/近死通道补插值路径。叠加 12-25 的全信号微伏级 MATLAB 对照与今日用户指南，**PyPREP 正从「MATLAB 复刻」转入独立工程成熟期**。用 PyPREP 跑高导联或含手标坏道数据的团队建议升级重跑：RANSAC 几何修正直接影响坏道判定结果。本 lane「静默失效」第 38 天第二例：**空间测量基准错时，算法越自动化错得越整齐**。"
     }
   ],
-  "github_path": "docs/bci-cn-daily/2026-12-28.md",
+  "github_path": "docs/bci-cn-daily/2026-12-29.md",
   "items": [
     {
       "type": "Project",
       "level": "Intermediate",
-      "title_zh": "EEGPrep 转入「智能体流水线」维护：单日合并 7 个 agent/issue-* 修复 PR，PR 号五日从 #1323 飙到 #1808、积压 issue 503",
-      "title_en": "EEGPrep Switches to Agentic-Pipeline Maintenance: Seven Agent/Issue Fix PRs Merged in One Day, PR Numbers Soaring from #1323 to #1808 in Five Days with 503 Open Issues",
+      "title_zh": "MNE 修正用了多年的电极别名错误：set_montage 此前把 T5/T6 映射到 T9/T10，正确应为 P7/P8",
+      "title_en": "MNE Fixes a Long-Standing Electrode Alias Error: set_montage Mapped T5/T6 to T9/T10 When the Correct Targets Are P7/P8",
       "bullets_zh": [
-        "SCCN 的 EEG 预处理仓 EEGPrep（v0.6.0，12-20 发布）12-27 单日合并 **7 个来自 `sccn/agent/issue-*` 分支的修复 PR**（如 #1757「修正 BIDS 电极单位推断」、#1688「空通道索引下保存 MNE」）。",
-        "PR 编号从 12-22 的 ~#1323 涨到 12-27 的 **#1808**（≈485 个 PR/五天），仓库 **open issues 高达 503**——而全仓仅 41★。",
-        "信号：EEG 工具链出现**规模化 AI 生成修复流**，人工评审带宽是否跟得上成新的质控问题。"
+        "**`set_montage(..., match_alias=True)` 下旧命名 T5→T9、T6→T10 的映射是错的**——按标准（A123 等对照）T5/T6 应对应新命名 **P7/P8**；T9/T10 在颞下回位置，与顶叶后位差之千里。",
+        "用旧版 10-10 命名（T5/T6 仍常见于老数据集/文献）的 montage、地形图、溯源**此前会静默放错电极位置而不报错**。",
+        "发现者系 eeg_positions 作者 sappelhoff 在为该仓做 JOSS 投稿时撞见——PR 附标准命名对照出处。"
       ],
       "bullets_en": [
-        "SCCN's EEGPrep repo (v0.6.0, released Dec 20) merged seven fix PRs from sccn/agent/issue-* branches on Dec 27 alone — e.g. #1757 'Correct BIDS electrode unit inference' and #1688 'Save MNE recordings with empty channel indices'.",
-        "PR numbers jumped from ~#1323 (Dec 22) to #1808 (Dec 27), roughly 485 PRs in five days, against 503 open issues — on a repo with just 41 stars.",
-        "Signal: scaled AI-generated fix streams have arrived in EEG tooling; whether human review bandwidth keeps up is the new quality-control question."
+        "Under set_montage(..., match_alias=True), the legacy names T5→T9 and T6→T10 were simply wrong: per standard cross-references T5/T6 correspond to P7/P8; T9/T10 sit on the inferior temporal gyrus, far from the posterior-parietal truth.",
+        "Montages, topographies and source estimates built from datasets or literature still using legacy 10-10 names silently placed electrodes in the wrong spots with no error raised.",
+        "Found by eeg_positions author sappelhoff while preparing that repo's JOSS submission; the PR cites standard-nomenclature sources."
       ],
-      "url": "https://github.com/sccn/eegprep/pull/1757",
-      "published": "2026-12-27T01:18:00Z",
+      "url": "https://github.com/mne-tools/mne-python/pull/14792",
+      "published": "2026-12-28T18:48:00Z",
       "source": "github",
       "language": "en",
-      "brief": "本 lane 连续追踪的 EEGPrep（v0.6.0，12-20 发布）正被**智能体流水线批量维护**：12-27 一天合并 7 个 `agent/issue-*` 分支 PR，PR 号五天内从 #1323 冲到 #1808，open issues 堆到 **503**——而仓库只有 41★。抽样看修复本身是实的（BIDS 电极单位推断、空通道索引保存），但**生成-合并速度远超传统评审节奏**。对使用者：①升级前 diff 关键函数；②「修复多」不等于「质量高」，agent PR 的测试覆盖需逐仓核验——与本周 MOABB 人工审计波恰成对照：**同一周 EEG 生态同时上演人肉深挖真值 bug 与机器海产小修**。观察点：503 积压 issue 的关闭曲线、v0.6.1 是否附完整 changelog。",
-      "brief_en": "SCCN's EEGPrep is now maintained by an agentic pipeline: seven agent/issue-* fix PRs merged Dec 27, PR numbers up ~485 in five days with 503 open issues on a 41-star repo — real fixes but review bandwidth becomes the new QC question.",
+      "brief": "MNE 的 `match_alias=True` 本是为兼容**旧电极命名**（10-10 系统改名前 T5/T6≙P7/P8）而设，但别名表把 **T5 映射到 T9、T6 映射到 T10**——T9/T10 是颞下回新命名位置，与顶叶后位完全错位。也就是说：**凡数据/文献沿用 T5/T6 老名并走 MNE 自动别名匹配，montage→地形图→溯源整条链都在静默错放电极**，且 match_alias 的设计初衷（兼容旧名）恰恰保证它不会报错。修复 PR 由 eeg_positions 作者在 JOSS 投稿准备中撞见并附标准对照出处。**用老数据集（尤其 2010 年前文献配套数据、日本/临床设备导出）跑过 MNE 的用户建议重放 montage 步骤核对 T5/T6 落位**。本 lane「静默失效」第 38 天：别名表这一最不起眼的查表环节，错一行毒一片。",
+      "brief_en": "MNE's match_alias mapped legacy electrode names T5/T6 to the wrong modern labels T9/T10 instead of P7/P8, silently misplacing electrodes in montages, topographies and source estimates for years; fixed with cited nomenclature sources.",
       "tags": [
-        "eegprep",
-        "agentic-maintenance",
-        "ai-generated-fixes",
-        "quality-control",
-        "preprocessing"
+        "mne",
+        "electrode-naming",
+        "montage",
+        "silent-failure",
+        "alias-table"
       ],
-      "raw_excerpt": "Commits since 2026-12-27: 'Merge pull request #1688 from sccn/agent/issue-1617' … '#1808 from sccn/agent/issue-1679' (seven such merges); PR #1757 title \"Correct BIDS electrode unit inference\"; repo stats via API: open_issues 503, stars 41.",
-      "fetched_at": "2026-12-28T05:45:00+08:00",
+      "raw_excerpt": "PR #14792: \"With set_montage(..., match_alias=True), T5 is mapped to T9 and T6 is mapped to T10, but these aliases are wrong: T5 should instead map to P7, and T6 to P8\"; author note: found while preparing eeg_positions for JOSS submission.",
+      "fetched_at": "2026-12-29T05:45:00+08:00",
       "platform": "github",
       "content_type": "repo",
-      "upstream_id": "sccn/eegprep#1757",
-      "author_handle": "sccn",
+      "upstream_id": "mne-tools/mne-python#14792",
+      "author_handle": "mne-tools",
       "metrics": {
         "play": null,
-        "like": 41,
+        "like": 3657,
         "collect": null,
         "comment": null
       },
-      "quality_score": 7,
-      "why_valuable": "AI 批量修复流入 EEG 工具链；评审带宽成新质控瓶颈。"
+      "quality_score": 8,
+      "why_valuable": "旧命名用户整条空间链静默错位；别名表错一行毒一片。"
     },
     {
       "type": "Project",
       "level": "Advanced",
-      "title_zh": "osl-dynamics 堵上「加载即执行代码」漏洞：保存的模型/预处理数据改用受限加载器，任意对象直接抛错",
-      "title_en": "osl-dynamics Closes the 'Loading Executes Code' Hole: Saved Models and Prepared Data Now Use Restricted Loaders That Raise on Any Arbitrary Object",
+      "title_zh": "PyPREP 稳健性第二波：RANSAC 电极位置修正并弃用逐通道模式、二次参考/手标坏道修复、近死道插值",
+      "title_en": "PyPREP Robustness Wave Two: RANSAC Electrode-Position Fix and Channel-wise Mode Dropped, Second-Reference and Manually-Marked-Channel Fixes, Near-Dead-Channel Interpolation",
       "bullets_zh": [
-        "**加载已保存模型或预处理数据不再执行文件内代码**：YAML 侧 `NumpyLoader` 基于 `yaml.SafeLoader`，只允许元组/numpy 数组/标量/dtype/TF 张量等白名单对象，其余抛 `ConstructorError`。",
-        "`preparation.pkl` 侧自定义 Unpickler 仅放行内置 Python 类型＋numpy 对象，其他对象一律 `UnpicklingError`；非预处理设置属性（如 store_dir）直接忽略。",
-        "**保存格式不变**——旧文件仍可加载，纯加固无迁移成本。"
+        "**#246：RANSAC 中电极位置测量改正（从头中心起算）并直接砍掉逐通道 RANSAC 模式**；通道太少时改为跳过而非崩溃。",
+        "#245：二次参考、手动标记坏道、参考通道过少三种边界情形修复；#247：dropout/近死通道可插值处理。",
+        "延续 12-25「与 MATLAB PREP 全信号微伏级对照」波次——同日还上线用户指南＋两示例（主例改用普通录制）。"
       ],
       "bullets_en": [
-        "Loading saved models or prepared data no longer runs code embedded in the files: the YAML side uses NumpyLoader on yaml.SafeLoader, whitelisting tuples, numpy arrays/scalars/dtypes and TF tensors while raising ConstructorError for anything else.",
-        "The preparation.pkl side ships a custom Unpickler admitting only built-in Python types plus numpy objects — any other object raises UnpicklingError; non-preparation attributes such as store_dir are ignored.",
-        "Saved formats are unchanged, so old files still load: pure hardening with zero migration cost."
+        "#246: electrode positions in RANSAC are now measured from the head center and the channel-wise RANSAC mode is dropped outright; too few channels skips RANSAC instead of crashing.",
+        "#245 fixes second-reference handling, manually marked bad channels and too-few reference channels; #247 interpolates dropout and near-dead channels.",
+        "Continues the Dec-25 full-signal MATLAB-PREP parity wave at microvolt tolerance; a user guide plus two examples (main example now uses an ordinary recording) also shipped."
       ],
-      "url": "https://github.com/OHBA-analysis/osl-dynamics/commit/a07c174b84",
-      "published": "2026-12-27T17:39:00Z",
+      "url": "https://github.com/sappelhoff/pyprep/pull/246",
+      "published": "2026-12-28T19:19:00Z",
       "source": "github",
       "language": "en",
-      "brief": "脑动态建模工具箱 osl-dynamics（OHBA 出品，MEG/fMRI/EEG 通吃）修掉一类**分享场景下的任意代码执行面**：此前 `torch/pickle` 式加载「别人给的模型/预处理产物」会在导入时执行文件内嵌代码——神经影像圈互发 `.pkl/.pt` 配值是日常操作，风险长期无人记账。本次双端加固（YAML SafeLoader 白名单＋受限 Unpickler），且**保存格式不变、旧文件照用**。对 lane 读者的迁移意义：**任何接收第三方 EEG/MEG 预处理产物或模型权重的管线都应默认「反序列化＝执行」**——同类问题在 HuggingFace 权重生态已被反复教育，神经影像工具链刚开始补课；MNE/nilearn 用户可对照检查各自 `read_*` 路径。属本 lane「静默失效」系列的安全近亲：**不报错的漏洞比报错的 bug 更危险**。",
-      "brief_en": "osl-dynamics hardens deserialization: saved models/prepared data load via yaml.SafeLoader whitelist and a restricted Unpickler that raise on arbitrary objects, closing an embedded-code-execution vector while keeping formats unchanged.",
+      "brief": "PyPREP 圣诞波次后的第二连击（单日 9 commit）：**RANSAC 此前电极位置测量基准不对（现改从头中心起算）**——几何偏差会让坏道/异常空间判断系统性偏移；**逐通道 RANSAC 模式被整体砍掉**（作者判定其设计不成立，比修更狠也更诚实）。#245 一次修齐二次参考链、手动标记坏道被忽略、参考通道过少三类边界；#247 给 dropout/近死通道补插值路径。叠加 12-25 的全信号微伏级 MATLAB 对照与今日用户指南，**PyPREP 正从「MATLAB 复刻」转入独立工程成熟期**。用 PyPREP 跑高导联或含手标坏道数据的团队建议升级重跑：RANSAC 几何修正直接影响坏道判定结果。本 lane「静默失效」第 38 天第二例：**空间测量基准错时，算法越自动化错得越整齐**。",
+      "brief_en": "PyPREP wave two: RANSAC now measures electrode positions from head center and drops the channel-wise mode entirely; second-reference, manual-mark and few-reference edge cases fixed plus near-dead-channel interpolation.",
       "tags": [
-        "deserialization",
-        "pickle-security",
-        "yaml-safeloader",
-        "meg",
-        "supply-chain"
+        "pyprep",
+        "ransac",
+        "bad-channels",
+        "robustness",
+        "preprocessing"
       ],
-      "raw_excerpt": "Commit a07c174b84: \"Loading a saved model or prepared data no longer runs code from the files (#459). config.yml: NumpyLoader is based on yaml.SafeLoader and only builds tuples, numpy arrays, scalars and dtypes... any other Python object raises a ConstructorError. preparation.pkl: ... any other object raises an UnpicklingError... The saved formats are unchanged\".",
-      "fetched_at": "2026-12-28T05:45:00+08:00",
+      "raw_excerpt": "Commit ed1f099cf9/PR #246: \"Correct electrode positions in RANSAC, and drop channel-wise RANSAC\"; PR #245: \"Fix the second reference, manually marked channels and too few reference channels\"; PR #247: \"Interpolate channels with dropouts and almost dead channels\".",
+      "fetched_at": "2026-12-29T05:45:00+08:00",
       "platform": "github",
       "content_type": "repo",
-      "upstream_id": "OHBA-analysis/osl-dynamics@459",
-      "author_handle": "OHBA-analysis",
+      "upstream_id": "sappelhoff/pyprep#246",
+      "author_handle": "sappelhoff",
       "metrics": {
         "play": null,
-        "like": 98,
+        "like": 184,
         "collect": null,
         "comment": null
       },
       "quality_score": 7,
-      "why_valuable": "互发 pkl/pt 是圈内日常；反序列化即执行的漏洞首次被堵。"
+      "why_valuable": "RANSAC 几何基准修正直接改变坏道判定；边界一次修齐。"
     }
   ],
   "stats": {
     "fetched": 132,
-    "prefiltered": 117,
-    "llm_rows": 25,
+    "prefiltered": 115,
+    "llm_rows": 27,
     "kept": 2,
     "llm_failed": false,
     "llm_skipped_batches": 0,
