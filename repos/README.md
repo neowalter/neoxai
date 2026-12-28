@@ -2,7 +2,7 @@
 
 Open-source **BCI / EEG / agent** GitHub projects whose authors were contacted through neoxai outreach. This folder is a **link + metadata** catalog for [neox-ai.com](https://neox-ai.com). We do **not** vendor their source trees.
 
-Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **796** entries after batch71.
+Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **808** entries after batch72.
 
 | Repo | Author | Description | Last push | Stars |
 | --- | --- | --- | --- | --- |
@@ -802,3 +802,15 @@ Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.co
 | [Bio-DSP](https://github.com/ward-abdelhafez/Bio-DSP) | @ward-abdelhafez | Zero-allocation real-time C++20/C99 biosignal DSP library... | 2026-12-27 | 1 |
 | [DSD-DGS](https://github.com/wmxbesokuse/DSD-DGS) | @wmxbesokuse | Continuous SSVEP-BCI Humanoid Robot Control via Dual-Stre... | 2026-12-27 | 1 |
 | [ssvep-benchmark-40](https://github.com/Yuchenorange/ssvep-benchmark-40) | @Yuchenorange | 清华大学 SSVEP Benchmark 四十类脑电目标识别，含通道与时窗对照、个人校准、动态判决和可复现实验结果。 | 2026-12-26 | 1 |
+| [gaze-contingent-ssvep-keyboard](https://github.com/advaithkatta/gaze-contingent-ssvep-keyboard) | @advaithkatta | Does keyboard flicker distract people more when they comp... | 2026-12-28 | 1 |
+| [EEGAI](https://github.com/CM-Yuktha/EEGAI) | @CM-Yuktha | Real-time sync & ML research platform correlating Muse S ... | 2026-12-28 | 1 |
+| [leadline](https://github.com/draarivpatel-ui/leadline) | @draarivpatel-ui | A browser-only viewer for EEG and sleep recordings (EDF, ... | 2026-12-28 | 2 |
+| [bci-learning-open-data-companion](https://github.com/HZNU-DoC-Lab/bci-learning-open-data-companion) | @HZNU-DoC-Lab | Code and derived results for testing how practice, retent... | 2026-12-28 | 2 |
+| [EEG-ADHD-Classification-GCN](https://github.com/mehrbod442/EEG-ADHD-Classification-GCN) | @mehrbod442 | EEG-based ADHD classification using Graph Convolutional N... | 2026-12-28 | 1 |
+| [Genesis](https://github.com/nicholaskouns-create/Genesis) | @nicholaskouns-create | Open, rerunnable benchmark of whether the Genesis intent ... | 2026-12-28 | 1 |
+| [oscilla-eeg](https://github.com/paul-wolfe/oscilla-eeg) | @paul-wolfe | An extension of Open-Muse including a GUI and more user a... | 2026-12-28 | 1 |
+| [NeuroSpeak](https://github.com/rashmiSahooRanjan/NeuroSpeak) | @rashmiSahooRanjan | NeuroSpeak is a Brain-Computer Interface (BCI) system tha... | 2026-12-28 | 2 |
+| [EEG-based-motor-imagery-classification](https://github.com/Saksham-s-2024/EEG-based-motor-imagery-classification) | @Saksham-s-2024 | Brain-Computer Interface (BCI) framework for real-time EE... | 2026-12-28 | 2 |
+| [spikemoabb](https://github.com/sanjaygrr/spikemoabb) | @sanjaygrr | Spiking neural network pipelines for MOABB EEG/BCI benchm... | 2026-12-28 | 1 |
+| [WanderEEG](https://github.com/StephenDouJ/WanderEEG) | @StephenDouJ | WanderEEG: EEG Decoding of Mind Wandering across Cognitiv... | 2026-12-28 | 2 |
+| [reading-letters-from-brain-signals](https://github.com/TanayMomle/reading-letters-from-brain-signals) | @TanayMomle | A model that guesses which of 31 characters a paralysed m... | 2026-12-28 | 1 |
