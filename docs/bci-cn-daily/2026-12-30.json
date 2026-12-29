@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-30",
+  "generated_at": "2026-12-29T21:51:19.979Z",
+  "item_count": 2,
+  "types": {
+    "Project": 2
+  },
+  "highlights": [
+    {
+      "title_zh": "MOABB 审计第五日：TRCA-R 此前减掉刺激谐波、拿残差噪声当训练目标——与原始文献定义正好相反",
+      "title_en": "MOABB Audit Day Five: TRCA-R Subtracted the Stimulus Harmonics and Trained on Residual Noise — the Opposite of the Original Paper's Definition",
+      "url": "https://github.com/NeuroTechX/moabb/pull/1496",
+      "brief": "MOABB 审计波第五日打到**方法实现层**：SSVEP 主力滤波器 TRCA-R 的 MOABB 版此前**减掉刺激谐波、在残差噪声上训练指纹**——与 Wong et al. 原文及 MetaBCI 参考实现（分子保留参考分量）方向相反，凡用 `SSVEP_TRCA_R` 跑过的基准行都在优化一个错误目标，且分数看着照样能出。**用 TRCA-R 发表过 SSVEP 结果或做过其竞品对比的团队需按版本复核**；同批 P300 跨重复计分、SSVEP 标定预算对齐亦属比较公平性修正。昨日刚坐实数据集标签互换（Forenzo2023），今日即上标签守卫 PR——**MOABB 五日连发约 30 处修复已从『打地鼠』升级为『装护栏』**。本 lane「静默失效」第 39 天：**实现与论文定义相反是谱系中最隐蔽的一档，因为代码、测试、分数全都『正常』**。"
+    },
+    {
+      "title_zh": "MNE 聚类置换检验符号修复：_do_permutations 此前丢最大 |cluster sum| 的正负号，tail=-1/0 场景统计静默失真",
+      "title_en": "MNE Cluster-Permutation Sign Fix: _do_permutations Dropped the Sign of the Largest |Cluster Sum|, Silently Distorting tail=-1/0 Statistics",
+      "url": "https://github.com/mne-tools/mne-python/pull/14761",
+      "brief": "MNE 统计核心今日补上一枚**符号级静默 bug**：两条置换路径本应同构，但 F 检验版 `_do_permutations` 在挑每置换最大团块统计量时**用带符号 argmax、丢了负尾**——单样本版是对的，两相对照才暴露。**tail=0（双尾）与 tail=-1（抑制效应）用户此前零分布被系统性取偏，p 值方向性失真而流程全程无感**。凡用 `permutation_cluster_test`/`permutation_cluster_1samp_test` 跑过双尾或负尾推断（尤其「找显著减弱」类假设）的已发表结果建议按版本重跑。本 lane「静默失效」第 39 天第二例：**同一功能两条代码路径只修一条**是经典回归缺口——测试矩阵必须覆盖每条孪生路径，否则『已修复』只是局部真相。"
+    }
+  ],
+  "github_path": "docs/bci-cn-daily/2026-12-30.md",
+  "items": [
+    {
+      "type": "Project",
+      "level": "Advanced",
+      "title_zh": "MOABB 审计第五日：TRCA-R 此前减掉刺激谐波、拿残差噪声当训练目标——与原始文献定义正好相反",
+      "title_en": "MOABB Audit Day Five: TRCA-R Subtracted the Stimulus Harmonics and Trained on Residual Noise — the Opposite of the Original Paper's Definition",
+      "bullets_zh": [
+        "**#1496：`SSVEP_TRCA_R` 把刺激谐波减掉后在残差上训练**；Wong et al. (2020, TBME) 与 MetaBCI 参考实现都是分子保留参考分量、分母用全试次功率——**此前优化的对象是噪声而非信号**。",
+        "#1503 P300 行列选择改为跨重复计分；#1504 SSVEP 迁移学习改在固定标定预算下比较（消除标定量不对等偏置）。",
+        "延续昨日真值波：#1487 Ma2022 生成摘要报告保留试次数、**#1483 为已发布运动想象标签与会话 ID 加守卫**——防 Forenzo2023 式互换复发。"
+      ],
+      "bullets_en": [
+        "#1496: SSVEP_TRCA_R subtracted the stimulus harmonics and trained on the residual; Wong et al. (2020, TBME) and the MetaBCI reference implementation retain the reference component in the numerator with full-trial power in the denominator — the objective being optimized was noise, not signal.",
+        "#1503 scores P300 row/column selections across repetitions; #1504 compares SSVEP transfer at fixed target calibration budgets, removing unequal-calibration bias.",
+        "Follow-ups to yesterday's ground-truth wave: #1487 reports retained Ma2022 trial counts in generated summaries and #1483 guards published motor-imagery labels and session IDs against Forenzo2023-style swaps recurring."
+      ],
+      "url": "https://github.com/NeuroTechX/moabb/pull/1496",
+      "published": "2026-12-29T16:57:00Z",
+      "source": "github",
+      "language": "en",
+      "brief": "MOABB 审计波第五日打到**方法实现层**：SSVEP 主力滤波器 TRCA-R 的 MOABB 版此前**减掉刺激谐波、在残差噪声上训练指纹**——与 Wong et al. 原文及 MetaBCI 参考实现（分子保留参考分量）方向相反，凡用 `SSVEP_TRCA_R` 跑过的基准行都在优化一个错误目标，且分数看着照样能出。**用 TRCA-R 发表过 SSVEP 结果或做过其竞品对比的团队需按版本复核**；同批 P300 跨重复计分、SSVEP 标定预算对齐亦属比较公平性修正。昨日刚坐实数据集标签互换（Forenzo2023），今日即上标签守卫 PR——**MOABB 五日连发约 30 处修复已从『打地鼠』升级为『装护栏』**。本 lane「静默失效」第 39 天：**实现与论文定义相反是谱系中最隐蔽的一档，因为代码、测试、分数全都『正常』**。",
+      "brief_en": "MOABB audit day five: SSVEP_TRCA_R trained on residual noise after subtracting stimulus harmonics, inverting the original paper's definition; plus P300 repetition scoring, calibration-budget fairness and new label guards.",
+      "tags": [
+        "moabb",
+        "trca-r",
+        "ssvep",
+        "implementation-bug",
+        "silent-failure"
+      ],
+      "raw_excerpt": "PR #1496: \"SSVEP_TRCA_R subtracted the stimulus harmonics and trained on the residual. Wong et al. and MetaBCI TRCAR retain the reference component in the numerator and use full trial power in the den[ominator]\"; same batch #1503/#1504/#1487/#1483.",
+      "fetched_at": "2026-12-30T05:45:00+08:00",
+      "platform": "github",
+      "content_type": "repo",
+      "upstream_id": "NeuroTechX/moabb#1496",
+      "author_handle": "NeuroTechX",
+      "metrics": {
+        "play": null,
+        "like": 1106,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 8,
+      "why_valuable": "实现与论文定义相反最隐蔽；TRCA-R 基准行全部存疑。"
+    },
+    {
+      "type": "Project",
+      "level": "Advanced",
+      "title_zh": "MNE 聚类置换检验符号修复：_do_permutations 此前丢最大 |cluster sum| 的正负号，tail=-1/0 场景统计静默失真",
+      "title_en": "MNE Cluster-Permutation Sign Fix: _do_permutations Dropped the Sign of the Largest |Cluster Sum|, Silently Distorting tail=-1/0 Statistics",
+      "bullets_zh": [
+        "**`_do_permutations`（F 检验路径）此前选 `argmax(perm_clusters_sums)` 而非 `argmax(abs(...))` 并保持符号**，与已正确的 `_do_1samp_permutations` 不一致——**tail=-1 和 tail=0 的零分布统计量取错**。",
+        "影响面：MNE 聚类置换是 MEG/EEG 时频-空间统计的事实标准 API（`permutation_cluster_test`），符号处理错误直接改变 p 值。",
+        "修复附 `tail=-1/0` 的 H0 符号翻转回归测试；同批 #14435 让 dipole fit 基线噪声估计排除坏通道。"
+      ],
+      "bullets_en": [
+        "_do_permutations (the F-test path) selected argmax(perm_clusters_sums) instead of argmax(abs(...)) while preserving the sign, diverging from the already-correct _do_1samp_permutations — the null-distribution statistic was wrong for tail=-1 and tail=0.",
+        "Blast radius: MNE's cluster permutation is the de facto standard API (permutation_cluster_test) for MEG/EEG time-frequency-spatial statistics; a sign-handling error directly changes p-values.",
+        "The fix ships H0 sign-flip regression tests for tail=-1/0; same batch #14435 excludes bad channels from dipole-fit baseline noise estimates."
+      ],
+      "url": "https://github.com/mne-tools/mne-python/pull/14761",
+      "published": "2026-12-29T18:38:00Z",
+      "source": "github",
+      "language": "en",
+      "brief": "MNE 统计核心今日补上一枚**符号级静默 bug**：两条置换路径本应同构，但 F 检验版 `_do_permutations` 在挑每置换最大团块统计量时**用带符号 argmax、丢了负尾**——单样本版是对的，两相对照才暴露。**tail=0（双尾）与 tail=-1（抑制效应）用户此前零分布被系统性取偏，p 值方向性失真而流程全程无感**。凡用 `permutation_cluster_test`/`permutation_cluster_1samp_test` 跑过双尾或负尾推断（尤其「找显著减弱」类假设）的已发表结果建议按版本重跑。本 lane「静默失效」第 39 天第二例：**同一功能两条代码路径只修一条**是经典回归缺口——测试矩阵必须覆盖每条孪生路径，否则『已修复』只是局部真相。",
+      "brief_en": "MNE fixed a sign bug: the F-test permutation path took signed argmax of cluster sums instead of largest absolute value with sign kept, biasing null distributions and p-values for tail=-1/0; twin-path regression tests added.",
+      "tags": [
+        "mne",
+        "cluster-permutation",
+        "statistics",
+        "sign-bug",
+        "silent-failure"
+      ],
+      "raw_excerpt": "PR #14761: \"Updated _do_permutations in mne/stats/cluster_level.py to match _do_1samp_permutations by selecting np.argmax(np.abs(perm_clusters_sums)) and preserving the sign\"; \"Folded the H0 sign-flip check for tail=-1 and tail=0 into test_permutation_cluster_signs\".",
+      "fetched_at": "2026-12-30T05:45:00+08:00",
+      "platform": "github",
+      "content_type": "repo",
+      "upstream_id": "mne-tools/mne-python#14761",
+      "author_handle": "mne-tools",
+      "metrics": {
+        "play": null,
+        "like": 3659,
+        "collect": null,
+        "comment": null
+      },
+      "quality_score": 7,
+      "why_valuable": "双尾/负尾 p 值系统性取偏；孪生路径只修一条是经典缺口。"
+    }
+  ],
+  "stats": {
+    "fetched": 132,
+    "prefiltered": 116,
+    "llm_rows": 26,
+    "kept": 2,
+    "llm_failed": false,
+    "llm_skipped_batches": 0,
+    "conflicts_dropped": 0
+  }
+}
