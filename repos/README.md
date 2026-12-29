@@ -2,7 +2,7 @@
 
 Open-source **BCI / EEG / agent** GitHub projects whose authors were contacted through neoxai outreach. This folder is a **link + metadata** catalog for [neox-ai.com](https://neox-ai.com). We do **not** vendor their source trees.
 
-Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **808** entries after batch72.
+Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **820** entries after batch73.
 
 | Repo | Author | Description | Last push | Stars |
 | --- | --- | --- | --- | --- |
@@ -814,3 +814,15 @@ Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.co
 | [spikemoabb](https://github.com/sanjaygrr/spikemoabb) | @sanjaygrr | Spiking neural network pipelines for MOABB EEG/BCI benchm... | 2026-12-28 | 1 |
 | [WanderEEG](https://github.com/StephenDouJ/WanderEEG) | @StephenDouJ | WanderEEG: EEG Decoding of Mind Wandering across Cognitiv... | 2026-12-28 | 2 |
 | [reading-letters-from-brain-signals](https://github.com/TanayMomle/reading-letters-from-brain-signals) | @TanayMomle | A model that guesses which of 31 characters a paralysed m... | 2026-12-28 | 1 |
+| [CortexLume](https://github.com/inewhero/CortexLume) | @inewhero | A 3D simulation platform to design, visualize, and optimi... | 2026-12-29 | 23 |
+| [NeuroAI](https://github.com/IUGEM-0511/NeuroAI) | @IUGEM-0511 | AI-powered EEG analysis and brain-computer interface rese... | 2026-12-29 | 1 |
+| [MyNur-DSH](https://github.com/Jokersama2021/MyNur-DSH) | @Jokersama2021 | DeepSeek Harness plugin for building offline signal games... | 2026-12-29 | 1 |
+| [BCI_Conference_Deadlines](https://github.com/LarryYiGuo/BCI_Conference_Deadlines) | @LarryYiGuo | Conference deadline countdowns and Journal list for BCI/E... | 2026-12-28 | 15 |
+| [imagined-speech-eeg-floors](https://github.com/liam7green/imagined-speech-eeg-floors) | @liam7green |  | 2026-12-29 | 1 |
+| [EEGBCI-SEF](https://github.com/Masquerade51256/EEGBCI-SEF) | @Masquerade51256 | A Standard Experiment Framework for EEG Based BCI studys | 2026-12-29 | 1 |
+| [ant-eeg-recorder](https://github.com/Maty9018/ant-eeg-recorder) | @Maty9018 | EEG recording and display GUI for the ANT Neuro EE-511 am... | 2026-12-29 | 1 |
+| [fif-info-table](https://github.com/neurosignal/fif-info-table) | @neurosignal | Create FIFF/FIF file info table in a CSV file | 2026-12-29 | 1 |
+| [body-signal-labs](https://github.com/patrickiben/body-signal-labs) | @patrickiben | Three browser experiences turn heart rate, brainwaves and... | 2026-12-29 | 1 |
+| [ENI-BCI-Resilience](https://github.com/slavamikhaylov2024pupsik-coder/ENI-BCI-Resilience) | @slavamikhaylov2024pupsik-coder | Fault-tolerant EEG motor imagery decoding via cross-covar... | 2026-12-29 | 1 |
+| [discovering-stable-EEG-control-states-with-a-self-supervised-CNN-GNN](https://github.com/sxctyuio/discovering-stable-EEG-control-states-with-a-self-supervised-CNN-GNN) | @sxctyuio |  | 2026-12-29 | 1 |
+| [P300_task](https://github.com/zounoogo/P300_task) | @zounoogo | Visual oddball P300 EEG experiment with LSL markers | 2026-12-29 | 1 |
