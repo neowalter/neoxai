@@ -2,7 +2,7 @@
 
 Open-source **BCI / EEG / agent** GitHub projects whose authors were contacted through neoxai outreach. This folder is a **link + metadata** catalog for [neox-ai.com](https://neox-ai.com). We do **not** vendor their source trees.
 
-Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **820** entries after batch73.
+Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **832** entries after batch74.
 
 | Repo | Author | Description | Last push | Stars |
 | --- | --- | --- | --- | --- |
@@ -826,3 +826,15 @@ Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.co
 | [ENI-BCI-Resilience](https://github.com/slavamikhaylov2024pupsik-coder/ENI-BCI-Resilience) | @slavamikhaylov2024pupsik-coder | Fault-tolerant EEG motor imagery decoding via cross-covar... | 2026-12-29 | 1 |
 | [discovering-stable-EEG-control-states-with-a-self-supervised-CNN-GNN](https://github.com/sxctyuio/discovering-stable-EEG-control-states-with-a-self-supervised-CNN-GNN) | @sxctyuio |  | 2026-12-29 | 1 |
 | [P300_task](https://github.com/zounoogo/P300_task) | @zounoogo | Visual oddball P300 EEG experiment with LSL markers | 2026-12-29 | 1 |
+| [eegkit](https://github.com/Amirzamani1l/eegkit) | @Amirzamani1l | EEG motor imagery classification toolkit with CSP, LDA, E... | 2026-12-30 | 4 |
+| [brainlink-realtime-eeg](https://github.com/awakeninglanxin/brainlink-realtime-eeg) | @awakeninglanxin | 脑环实时脑波 · BrainLink Android APK 与内嵌网页（蓝牙修复 + 脑波作画 + Excell... | 2026-12-28 | 1 |
+| [xm20](https://github.com/BenediktusFirstian/xm20) | @BenediktusFirstian | Python tools that turn raw EEG from a one-electrode headb... | 2026-12-30 | 1 |
+| [bci-eeg-project](https://github.com/bzhu-neuro/bci-eeg-project) | @bzhu-neuro | A project which is a companion to the hodgkin-huxley-neur... | 2026-12-26 | 1 |
+| [EEG-motor-imagery-calibration](https://github.com/DennixAI/EEG-motor-imagery-calibration) | @DennixAI | Can one minute of rest EEG calibrate a motor imagery deco... | 2026-12-27 | 1 |
+| [Personalised-EEG-BCI-calibration](https://github.com/kamalesh-n1/Personalised-EEG-BCI-calibration) | @kamalesh-n1 | Personalized EEG-BCI Calibration using Resting-State EEG ... | 2026-12-30 | 1 |
+| [eeg-studio](https://github.com/nagornyydmytro/eeg-studio) | @nagornyydmytro | Open-source platform for EEG, BCI and biosignal research,... | 2026-12-30 | 3 |
+| [EEG-Brain-Signal-Decoding-Into-Text](https://github.com/Saumyathecoder/EEG-Brain-Signal-Decoding-Into-Text) | @Saumyathecoder | Developed a non-invasive Brain–Computer Interface (BCI) p... | 2026-12-30 | 3 |
+| [eeg-motor-imagery-bci](https://github.com/Shabikp/eeg-motor-imagery-bci) | @Shabikp | Decoding left-hand, right-hand, feet and tongue motor ima... | 2026-12-28 | 1 |
+| [HELIQ_NET](https://github.com/SIFAT19/HELIQ_NET) | @SIFAT19 | HELIQ-Net is a self-contained Jupyter notebook for traini... | 2026-12-30 | 1 |
+| [bio-research-memory-agent](https://github.com/suryaanand1/bio-research-memory-agent) | @suryaanand1 | Multi-agent decision memory for synthetic EEG research wo... | 2026-12-25 | 1 |
+| [ssvep-bci](https://github.com/UrszulaDulak/ssvep-bci) | @UrszulaDulak | Detekcja SSVEP w sygnałach EEG w czasie rzeczywistym w ko... | 2026-12-30 | 1 |
