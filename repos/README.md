@@ -2,7 +2,7 @@
 
 Open-source **BCI / EEG / agent** GitHub projects whose authors were contacted through neoxai outreach. This folder is a **link + metadata** catalog for [neox-ai.com](https://neox-ai.com). We do **not** vendor their source trees.
 
-Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **832** entries after batch74.
+Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.contactedAt`, then `id`) — **844** entries after batch75.
 
 | Repo | Author | Description | Last push | Stars |
 | --- | --- | --- | --- | --- |
@@ -838,3 +838,15 @@ Machine-readable index: [`catalog.json`](./catalog.json) (sorted by `outreach.co
 | [HELIQ_NET](https://github.com/SIFAT19/HELIQ_NET) | @SIFAT19 | HELIQ-Net is a self-contained Jupyter notebook for traini... | 2026-12-30 | 1 |
 | [bio-research-memory-agent](https://github.com/suryaanand1/bio-research-memory-agent) | @suryaanand1 | Multi-agent decision memory for synthetic EEG research wo... | 2026-12-25 | 1 |
 | [ssvep-bci](https://github.com/UrszulaDulak/ssvep-bci) | @UrszulaDulak | Detekcja SSVEP w sygnałach EEG w czasie rzeczywistym w ko... | 2026-12-30 | 1 |
+| [dreams-eeg](https://github.com/Bubagna/dreams-eeg) | @Bubagna | Decoding visual content from EEG: experiments on CineBrai... | 2026-12-30 | 1 |
+| [eeg-agent-u049](https://github.com/fanchangxin9-cyber/eeg-agent-u049) | @fanchangxin9-cyber | 一个用真实脑电写报告的智能体：每个数字都有出处，一句假话都没说。可它报出的那个「显著」，是数据里的信号，还是它自己... | 2026-10-10 | 2 |
+| [Neurotchi](https://github.com/GrzegorzSzczepanek/Neurotchi) | @GrzegorzSzczepanek | Neurofeedback alfa na czepku EEG BrainAccess (Flutter: ma... | 2026-12-12 | 1 |
+| [eyeclean](https://github.com/klean2050/eyeclean) | @klean2050 | Ocular artifact correction in EEG | 2026-12-31 | 2 |
+| [NexoBCI](https://github.com/LautaroFrancisconi/NexoBCI) | @LautaroFrancisconi | Interfaz para el control de videojuegos mediante SSVEP | 2026-12-05 | 1 |
+| [RankAlign](https://github.com/MaitreChen/RankAlign) | @MaitreChen | 第十一届全国大学生生物医学工程创新设计竞赛"脑机接口"赛道一等奖 | 2026-12-29 | 5 |
+| [IM-BCI8](https://github.com/maximedemesy/IM-BCI8) | @maximedemesy | A low-cost 8-channel wireless EEG / Brain-Computer Interf... | 2026-11-19 | 1 |
+| [SuddMind](https://github.com/MehmetErdemMorgul/SuddMind) | @MehmetErdemMorgul | An ESP32-based EEG monitoring and neurofeedback system fe... | 2026-12-24 | 1 |
+| [eight-samples-early](https://github.com/nyu-zzc/eight-samples-early) | @nyu-zzc | Eight Samples Early: timing jitter in cross-subject SSVEP... | 2026-12-23 | 2 |
+| [mi_online_classification](https://github.com/Richard6808/mi_online_classification) | @Richard6808 | 大创项目，基于运动想象的脑机接口在线识别系统 | 2026-12-25 | 2 |
+| [eeg-marker-check](https://github.com/Tianlong-Zhang1/eeg-marker-check) | @Tianlong-Zhang1 | Compare stimulus logs with EEG events offline. BrainVisio... | 2026-12-31 | 1 |
+| [SSVEP-Target-Recognition](https://github.com/zhu1xiang/SSVEP-Target-Recognition) | @zhu1xiang | 40-target SSVEP recognition on the Tsinghua Benchmark wit... | 2026-12-28 | 1 |
